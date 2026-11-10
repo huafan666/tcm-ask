@@ -162,6 +162,10 @@ http://127.0.0.1:3090/mech.html
   无法被任何一份真实医案推翻。
 - 左侧「体检」会算出：黑箱节点、孤岛、可观测但没挂症状、关联节点不存在、
   多因汇合却一条必然边都没有、干预节点没写打哪儿。
+- 右侧 **「推演」** 页签能把它跑起来：注入一个起因 → 异常按**轮次**一层层传下去
+  （轮次就是生理过程的先后顺序）→ 填病人观测 → 看假设有没有被证伪 →
+  勾一个方 → 看用药后哪些观测回正常、有没有撞禁忌。
+  引擎在 `js/mech-sim.js`，纯函数，可脱离浏览器测。
 
 接口（都只碰 `data/mechanism/`，绝不写 `plugins/`）：
 
@@ -198,13 +202,13 @@ node dev\checkui.js
 检查 import/export 是否对得上、`getElementById` 用到的 id 是否存在于某个页面里、
 各页面引用的静态资源是否存在——能在打开页面前就抓出大部分低级错误。
 
-因果事件画布的两层自检：
+因果事件画布的三层自检：
 
 ```powershell
-node dev\mech-test.js     # 数据层：normalize 防御、示例自洽、obsRef 锚定、保存往返
-node dev\mech-uitest.js   # 交互层：DOM 仿真跑一遍渲染/选中/拖拽/连线/换逻辑/保存
+node dev\mech-sim-test.js  # 推演引擎：三态传播 / 轮次 / 排除器 / 抑制 / 禁忌 / 用药（35 项）
+node dev\mech-test.js      # 数据层：normalize 防御、示例自洽、obsRef 锚定、保存往返
+node dev\mech-uitest.js    # 交互层：DOM 仿真跑渲染/选中/拖拽/连线/换逻辑/推演面板/保存
 ```
 
-`mech-test.js` 会临时把示例写进 `data/mechanism/graph.json` 再还原，
-所以它跑完后你的空白画布不会被示例覆盖。
+`mech-test.js` 写的是系统临时文件，**不会动你正在画的 `data/mechanism/graph.json`**。
 

@@ -118,6 +118,7 @@
       · 拖节点＝移动 · 从节点<b>右侧圆点</b>拖到另一个节点＝新增因果边
       · 拖连线时按 <kbd>Shift</kbd>＝可能边 · <kbd>Alt</kbd>＝抑制边
       · 点节点/连线＝编辑 · <kbd>Delete</kbd>＝删除 · <kbd>Ctrl+S</kbd>＝保存 · <kbd>F</kbd>＝适应
+      · 想跑推演去右边<b>「推演」</b>页签
     </div>
   </section>
 
@@ -126,10 +127,12 @@
     <nav class="tabs" id="mech-tabs">
       <button class="tab active" data-tab="node">节点</button>
       <button class="tab" data-tab="edge">边</button>
+      <button class="tab" data-tab="sim">推演</button>
       <button class="tab" data-tab="legend">图例</button>
     </nav>
     <div class="tab-body" id="mech-tab-node"></div>
     <div class="tab-body hidden" id="mech-tab-edge"></div>
+    <div class="tab-body hidden" id="mech-tab-sim"></div>
     <div class="tab-body hidden" id="mech-tab-legend"></div>
     <datalist id="dl-obs"></datalist>
     <datalist id="dl-drug"></datalist>

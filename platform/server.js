@@ -40,7 +40,8 @@ const MECH_FILES = {
   'mech.html': 'mech.html',
   'mech.css': 'mech.css',
   'style.css': 'style.css',
-  'js/mech.js': 'js/mech.js'
+  'js/mech.js': 'js/mech.js',
+  'js/mech-sim.js': 'js/mech-sim.js'        // 推演引擎，mech.js 会 import 它
 }
 
 const HOST = process.env.PLATFORM_HOST || '127.0.0.1'

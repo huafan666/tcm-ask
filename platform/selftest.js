@@ -403,7 +403,7 @@ console.log('\n[10] 机制网（管理员专属的因果事件画布）')
     ok('/mech 自动补斜杠（否则相对路径会 404）', aa.status === 302 && aa.headers.get('location') === '/mech/', aa.headers.get('location'))
     const page = await admin.req('/mech/')
     ok('管理员能打开画布页', page.status === 200 && page.text.includes('因果事件画布'), page.status)
-    for (const f of ['/mech/mech.css', '/mech/style.css', '/mech/js/mech.js']) {
+    for (const f of ['/mech/mech.css', '/mech/style.css', '/mech/js/mech.js', '/mech/js/mech-sim.js']) {
       const r = await admin.req(f)
       ok(`GET ${f} 可访问`, r.status === 200, r.status)
     }

@@ -113,15 +113,22 @@ class El {
   click() {}
   querySelector() { return null }
   querySelectorAll() { return [] }
-  /** 只支持属性选择器：[data-node] / [data-edge] / [data-port] / [data-f] … */
+  /** 支持两种选择器：[data-x] 属性和 .class 类名 */
   closest(sel) {
-    const m = /^\[([\w-]+)\]$/.exec(String(sel).trim())
-    if (!m) return null
-    const key = m[1]
+    const s = String(sel).trim()
+    let match = null
+    if (/^\[([\w-]+)\]$/.test(s)) {
+      const key = /^\[([\w-]+)\]$/.exec(s)[1]
+      match = el => (el.dataset && el.dataset[key] !== undefined) || (el.attrs && el.attrs[key] !== undefined)
+    } else if (/^\.[\w-]+$/.test(s)) {
+      const cls = s.slice(1)
+      match = el => !!(el.classList && el.classList.contains(cls))
+    } else {
+      return null
+    }
     let cur = this
     while (cur) {
-      if (cur.dataset && cur.dataset[key] !== undefined) return cur
-      if (cur.attrs && cur.attrs[key] !== undefined) return cur
+      if (match(cur)) return cur
       cur = cur._parent
     }
     return null
@@ -399,6 +406,87 @@ const url = 'file:///' + path.join(__dirname, 'public', 'js', 'mech.js').replace
     withPath('/')
     ok('平台首页 / 上不当成画布页', () => {
       assert(stubEl('btn-goto-plugins').href === './index.html', 'href 是 ' + stubEl('btn-goto-plugins').href)
+    })
+  }
+
+  console.log('\n--- 8. 推演面板 ---')
+  {
+    const tabsEl = stubEl('mech-tabs')
+    const tabSim = stubEl('mech-tab-sim')
+    const idOf = title => {
+      const n = example.nodes.find(x => x.title === title)
+      assert(n, '示例里没有「' + title + '」')
+      return n.id
+    }
+    const clickAt = (host, ds) => {
+      const el = new El('div')
+      // 必须走 setAttribute，仿真器里只有它才会同时写进 dataset 和 attrs，
+      // closest('[data-xxx]') 才认得出（真实 DOM 里两者本来就是同一件事）
+      for (const k of Object.keys(ds)) el.setAttribute('data-' + k, String(ds[k]))
+      fireEl(host, 'click', mouseEv(el))
+    }
+
+    ok('点「推演」页签能打开面板', () => {
+      const btn = new El('button')
+      btn.dataset.tab = 'sim'
+      btn.classList.add('tab')
+      fireEl(tabsEl, 'click', mouseEv(btn))
+      assert(!tabSim.classList.contains('hidden'), '面板还藏着')
+      assert(tabSim.innerHTML.includes('① 假设'), '面板没渲染出来：' + tabSim.innerHTML.slice(0, 120))
+      assert(tabSim.innerHTML.includes('② 观测'), '缺少观测区')
+      assert(tabSim.innerHTML.includes('③ 用药'), '缺少用药区')
+    })
+
+    ok('空跑一次：没有假设 → 全静（这就是「正常」）', () => {
+      clickAt(tabSim, { act: 'run' })
+      assert(tabSim.innerHTML.includes('推演过程'), '没出推演过程')
+      assert(tabSim.innerHTML.includes('全静'), '空跑不该推出任何异常')
+      const live = stubEl('layer-nodes').children.filter(g => g.classList.contains('sim-abnormal'))
+      assert(live.length === 0, live.length + ' 个节点被点亮了')
+    })
+
+    ok('注入「寒邪袭表」后推演，异常按轮次往下传', () => {
+      stubEl('sim-inject-node').value = idOf('寒邪袭表')
+      stubEl('sim-inject-state').value = ''
+      clickAt(tabSim, { act: 'inject' })
+      assert(tabSim.innerHTML.includes('第 1 轮'), '没有轮次')
+      assert(tabSim.innerHTML.includes('第 2 轮'), '没有第 2 轮（传播没走开）')
+      assert(tabSim.innerHTML.includes('腠理开合'), '过程里没有腠理')
+    })
+
+    ok('画布跟着变色：出现 sim-abnormal / sim-normal', () => {
+      const nodes = stubEl('layer-nodes').children
+      const bad = nodes.filter(g => g.classList.contains('sim-abnormal'))
+      const good = nodes.filter(g => g.classList.contains('sim-normal'))
+      assert(bad.length > 0, '没有被标成异常的节点')
+      assert(good.length > 0, '没有被标成正常的节点')
+      assert(bad.length + good.length > 0, '一个都没着色')
+    })
+
+    ok('把「无汗」标成正常 → 报「打脸」（必然的果没出现）', () => {
+      clickAt(tabSim, { ob: idOf('无汗'), val: 'normal' })
+      assert(tabSim.innerHTML.includes('打脸') || tabSim.innerHTML.includes('假设被推翻'),
+        '没报矛盾：' + tabSim.innerHTML.slice(0, 300))
+    })
+
+    ok('观测对照里列出了「无汗」', () => {
+      assert(tabSim.innerHTML.includes('无汗'), '对照表没有无汗')
+    })
+
+    ok('复位后画布回到手动状态（不再有 sim 着色）', () => {
+      clickAt(tabSim, { act: 'reset' })
+      const anySim = stubEl('layer-nodes').children.filter(g =>
+        g.classList.contains('sim-abnormal') || g.classList.contains('sim-possible') || g.classList.contains('sim-normal'))
+      assert(anySim.length === 0, '还有 ' + anySim.length + ' 个节点带着推演着色')
+      assert(tabSim.innerHTML.includes('还没推演'), '复位后面板没回到初始态')
+    })
+
+    ok('撤销假设后不会残留', () => {
+      stubEl('sim-inject-node').value = idOf('寒邪袭表')
+      clickAt(tabSim, { act: 'inject' })
+      assert(tabSim.innerHTML.includes('第 1 轮'), '注入后没出轮次')
+      clickAt(tabSim, { act: 'uninject', i: '0' })
+      assert(tabSim.innerHTML.includes('全静'), '撤销后还有异常')
     })
   }
 

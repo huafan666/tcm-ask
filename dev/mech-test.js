@@ -125,20 +125,31 @@ console.log('\n--- 3. 可观测节点锚定检查（对着真实插件库）---'
 // ---------- 4. 保存 → 读取 无损 ----------
 console.log('\n--- 4. 保存 / 重新读取 ---')
 {
-  const before = fs.existsSync(mech.GRAPH_FILE) ? fs.readFileSync(mech.GRAPH_FILE, 'utf8') : null
-  const r = mech.save(ex)
-  ok('保存成功', r.ok === true)
-  ok('写到了 data/mechanism/graph.json', /data\/mechanism\/graph\.json$/.test(r.file), r.file)
-  const back = mech.load()
-  eq('节点数一致', back.nodes.length, ex.nodes.length)
-  eq('边数一致', back.edges.length, ex.edges.length)
-  eq('第一张节点坐标保留', [back.nodes[0].x, back.nodes[0].y], [ex.nodes[0].x, ex.nodes[0].y])
-  eq('备注保留', back.nodes[0].note, ex.nodes[0].note)
-  ok('updatedAt 被写上', !!back.updatedAt)
-  // 还原成测试前的样子，别把用户的空白画布覆盖成示例
-  if (before !== null) fs.writeFileSync(mech.GRAPH_FILE, before, 'utf8')
-  const restored = mech.load()
-  eq('测试后已还原原本的画布', restored.nodes.length, 0)
+  // 注意：绝不能写 data/mechanism/graph.json —— 那是用户正在画的画布。
+  // 这里写到系统临时目录里，测完删掉。
+  const os = require('node:os')
+  const tmpFile = path.join(os.tmpdir(), 'mech-roundtrip-' + Date.now() + '.json')
+  try {
+    const r = mech.save(ex, { file: tmpFile, by: '自检脚本' })
+    ok('保存成功', r.ok === true)
+    ok('写到了指定文件', fs.existsSync(tmpFile), r.file)
+    ok('记下了保存人', r.savedBy === '自检脚本', r.savedBy)
+    ok('没有动真实画布', mech.GRAPH_FILE !== tmpFile)
+
+    const back = mech.load(tmpFile)
+    eq('节点数一致', back.nodes.length, ex.nodes.length)
+    eq('边数一致', back.edges.length, ex.edges.length)
+    eq('第一张节点坐标保留', [back.nodes[0].x, back.nodes[0].y], [ex.nodes[0].x, ex.nodes[0].y])
+    eq('备注保留', back.nodes[0].note, ex.nodes[0].note)
+    ok('updatedAt 被写上', !!back.updatedAt)
+    // 新增的可计算禁忌字段也要能往返
+    const guardEdge = back.edges.find(e => e.guardNode)
+    ok('禁忌字段 guardNode / guardState 能往返', !!guardEdge && !!guardEdge.guardState,
+      JSON.stringify(back.edges.find(e => e.logic === 'treat')))
+  } finally {
+    try { fs.unlinkSync(tmpFile) } catch (_) {}
+  }
+  ok('临时文件已清理', !fs.existsSync(tmpFile))
 }
 
 console.log('\n============================================')

@@ -20,6 +20,9 @@ const SVGNS = 'http://www.w3.org/2000/svg'
 const NODE_W = 168
 const NODE_H = 54
 
+// 推演引擎（纯函数，见 mech-sim.js）
+import { STATUS, STATUS_LABEL, simulate, analyze } from './mech-sim.js'
+
 // ---------- 节点类型 ----------
 const KINDS = [
   { id: 'event', label: '事件', hint: '机制层的一个环节，多数不可观测' },
@@ -73,6 +76,7 @@ const modal = $('modal')
 const toastHost = $('toast-host')
 const tabNode = $('mech-tab-node')
 const tabEdge = $('mech-tab-edge')
+const tabSim = $('mech-tab-sim')
 const tabLegend = $('mech-tab-legend')
 
 // ---------- 状态 ----------
@@ -93,7 +97,14 @@ const S = {
   drag: null,                     // { id, dx, dy }
   link: null,                     // { from, x1, y1, x2, y2, mode }
   pan: null,                      // { x, y, vx, vy }
-  spot: null                      // 双击处的世界坐标
+  spot: null,                     // 双击处的世界坐标
+  // ---- 推演 ----
+  sim: null,                      // analyze() 的结果；null = 没在推演
+  simCfg: {
+    inject: [],                   // [{ id, state }]  假设
+    observe: {},                  // id -> 'abnormal'|'normal'|'unknown'
+    drugs: new Set()              // 已勾选的方 / 药
+  }
 }
 
 let nodeMap = new Map()
@@ -178,6 +189,9 @@ function adopt(g) {
   S.note = g.note || ''
   S.updatedBy = g.updatedBy || ''
   S.sel = null
+  // 换了图，旧推演结果就没意义了
+  S.sim = null
+  S.simCfg = { inject: [], observe: {}, drugs: new Set() }
   indexNodes()
 }
 
@@ -350,13 +364,21 @@ function render() {
   for (const n of S.nodes) {
     if (!inView(n, vp)) continue
     const st = nodeStyle(n)
-    const abnormal = n.state !== n.states[0]
+    // 在推演时，画布显示的是「推演出来的状态」，不是手工挂的那个
+    const simS = S.sim ? (S.sim.base.status[n.id] || null) : null
+    const shownState = simS ? simS.state : n.state
+    const abnormal = shownState !== n.states[0]
     const dim = highlighted && !highlighted.has(n.id)
+    const simCls = simS
+      ? (simS.status === STATUS.abnormal ? ' sim-abnormal'
+        : simS.status === STATUS.possible ? ' sim-possible' : ' sim-normal')
+      : ''
     const g = mk('g', {
       class: 'mech-node' +
         (S.sel && S.sel.t === 'node' && S.sel.id === n.id ? ' sel' : '') +
         (abnormal && S.opts.state ? ' abnormal' : '') +
         (!abnormal && S.opts.state ? ' normal' : '') +
+        simCls +
         (dim ? ' mech-dim' : ''),
       transform: `translate(${n.x},${n.y})`,
       'data-node': n.id
@@ -373,9 +395,35 @@ function render() {
 
     const t2 = mk('text', { class: 'node-state', x: 12, y: 38 })
     t2.textContent = S.opts.state
-      ? (abnormal ? '● ' : '○ ') + n.state
+      ? (abnormal ? '● ' : '○ ') + shownState
       : KIND_LABEL[n.kind]
     g.appendChild(t2)
+
+    // 推演时：左上角标轮次，左下角标「病人说是/否」
+    if (simS && simS.status !== STATUS.normal && simS.round > 0) {
+      g.appendChild(mk('circle', {
+        class: 'sim-round-badge',
+        cx: 9, cy: -6, r: 9,
+        fill: simS.status === STATUS.abnormal ? '#7f1d1d' : '#4a3103',
+        stroke: simS.status === STATUS.abnormal ? '#f87171' : '#fbbf24',
+        'stroke-width': 1
+      }))
+      const rb = mk('text', {
+        class: 'sim-round-text', x: 9, y: -6,
+        fill: simS.status === STATUS.abnormal ? '#fecaca' : '#fde68a'
+      })
+      rb.textContent = String(simS.round)
+      g.appendChild(rb)
+    }
+    const obsVal = S.sim ? S.simCfg.observe[n.id] : null
+    if (obsVal && obsVal !== 'unknown') {
+      g.appendChild(mk('circle', {
+        class: 'sim-obs-dot',
+        cx: 9, cy: NODE_H + 5, r: 4,
+        fill: obsVal === 'abnormal' ? '#f87171' : '#34d399',
+        stroke: '#0d1218', 'stroke-width': 1
+      }))
+    }
 
     // 角标：观 / 药
     const marks = []
@@ -606,7 +654,9 @@ function switchTab(name) {
   }
   tabNode.classList.toggle('hidden', name !== 'node')
   tabEdge.classList.toggle('hidden', name !== 'edge')
+  tabSim.classList.toggle('hidden', name !== 'sim')
   tabLegend.classList.toggle('hidden', name !== 'legend')
+  if (name === 'sim') renderSim()
 }
 
 function emptyHint(html) {
@@ -824,7 +874,263 @@ function renderLegend() {
         任何一步对不上，就是这张网里有一条知识错了。
       </div>
     </div>
+    <div>
+      <h4>「推演」页签在算三件事</h4>
+      <div class="mf-mono" style="line-height:1.8">
+        <b style="color:var(--accent-text)">① 正常生理过程</b><br>
+        什么都不注入 → 全是常态，一条异常都推不出来。这就是「正常」。<br><br>
+        <b style="color:var(--accent-text)">② 异常怎么传下去</b><br>
+        注入一个起因，按轮次一层层推。每一轮 = 一步传导，<br>
+        轮次就是生理过程的先后顺序。<br><br>
+        <b style="color:var(--accent-text)">③ 药怎么干预</b><br>
+        干预边把靶点推到指定状态；如果上游的因还在，会标「因未除」；<br>
+        禁忌条件命中时（guardNode 处于 guardState），这条干预直接失效。
+      </div>
+    </div>
+    <div>
+      <h4>三态传播规则</h4>
+      <div class="mf-mono" style="line-height:1.8">
+        正常(0) &lt; 可能(1) &lt; 异常(2)<br>
+        <b>可能是会传染的</b>：可能的因推不出确定的果，只能推出「可能」。<br>
+        没有这条规则，模型会把猜测当事实。<br><br>
+        ∧ 汇合取<b>最弱</b>的一环；∨ 汇合取<b>最强</b>的那个；<br>
+        抑制边把已经出现的果往下压一级。
+      </div>
+    </div>
   </div>`
+}
+
+// ============================================================
+// 渲染 —— 推演面板
+// ============================================================
+
+const OBS_VALUES = [
+  { v: 'abnormal', label: '异常' },
+  { v: 'normal', label: '正常' },
+  { v: 'unknown', label: '未问' }
+]
+
+function simObservables() {
+  return S.nodes.filter(n => n.observable)
+}
+function simDrugs() {
+  return S.nodes.filter(n => n.intervenable && (n.kind === 'drug' || n.kind === 'formula'))
+}
+
+function runSim() {
+  const cfg = {
+    inject: S.simCfg.inject.slice(),
+    observe: Object.keys(S.simCfg.observe).map(id => ({ id, value: S.simCfg.observe[id] })),
+    drugs: [...S.simCfg.drugs]
+  }
+  S.sim = analyze({ nodes: S.nodes, edges: S.edges }, cfg)
+  render()
+  renderSim()
+}
+
+function resetSim() {
+  S.sim = null
+  S.simCfg = { inject: [], observe: {}, drugs: new Set() }
+  render()
+  renderSim()
+}
+
+function statusChip(st) {
+  const cls = st === STATUS.abnormal ? 'lv-bad' : st === STATUS.possible ? 'lv-warn' : 'lv-ok'
+  return `<span class="sim-chip ${cls}">${STATUS_LABEL[st]}</span>`
+}
+
+function renderSim() {
+  if (!tabSim || tabSim.classList.contains('hidden')) return
+  if (!S.nodes.length) {
+    tabSim.innerHTML = emptyHint('画布是空的，没有可推演的东西。')
+    return
+  }
+
+  const injectRows = S.simCfg.inject.map((inj, i) => {
+    const n = byId(inj.id)
+    return `<div class="mf-link">
+      <span class="mf-link-logic" style="color:${'#fb923c'}">注入</span>
+      <span class="mf-link-name">${esc(n ? n.title : inj.id)}${inj.state ? ' · ' + esc(inj.state) : ''}</span>
+      <button class="mf-del" data-act="uninject" data-i="${i}" title="撤掉这个假设">✕</button>
+    </div>`
+  }).join('') || '<div class="mf-mono">（还没有假设：点下面的按钮注入一个异常事件）</div>'
+
+  const obsRows = simObservables().map(n => {
+    const cur = S.simCfg.observe[n.id] || 'unknown'
+    const btns = OBS_VALUES.map(o =>
+      `<button class="sim-ob${cur === o.v ? ' on' : ''}" data-ob="${esc(n.id)}" data-val="${o.v}">${o.label}</button>`).join('')
+    return `<div class="sim-row"><span class="sim-row-name">${esc(n.title)}</span>
+      <span class="sim-tri">${btns}</span></div>`
+  }).join('') || '<div class="mf-mono">这张网还没有「可观测」节点，先去节点面板打「观」标</div>'
+
+  const drugRows = simDrugs().map(n =>
+    `<label class="mf-inline"><input type="checkbox" data-drug="${esc(n.id)}"${S.simCfg.drugs.has(n.id) ? ' checked' : ''}>
+      ${esc(n.title)}<span class="mf-mono">${esc(KIND_LABEL[n.kind] || '')}</span></label>`
+  ).join('') || '<div class="mf-mono">这张网还没有可干预的方 / 药</div>'
+
+  const nodeOpts = S.nodes.map(n =>
+    `<option value="${esc(n.id)}">${esc(n.title)}${n.observable ? '（观）' : ''}</option>`).join('')
+
+  tabSim.innerHTML = `<div class="mech-insp">
+    <div class="mf-sec">
+      <div class="mf-sec-head"><span>① 假设：注入一个异常事件</span><span class="mf-mono">起点的错</span></div>
+      <select id="sim-inject-node">${nodeOpts}</select>
+      <div class="mf-row">
+        <select id="sim-inject-state"><option value="">（用默认异常态）</option></select>
+        <button class="btn" data-act="inject" style="flex:0 0 84px">注入</button>
+      </div>
+      ${injectRows}
+    </div>
+
+    <div class="mf-sec">
+      <div class="mf-sec-head"><span>② 观测：病人身上问到的</span><span class="mf-mono">果</span></div>
+      ${obsRows}
+    </div>
+
+    <div class="mf-sec">
+      <div class="mf-sec-head"><span>③ 用药</span><span class="mf-mono">勾了才在推演里生效</span></div>
+      ${drugRows}
+    </div>
+
+    <div class="mf-btns">
+      <button class="btn btn-primary" data-act="run">推演</button>
+      <button class="btn" data-act="reset">复位</button>
+    </div>
+
+    ${S.sim ? renderSimResult() : emptyHint(
+      '还没推演。<br><br>① 注入一个起因（或者先只填观测，让下面「候选起因」倒推）；' +
+      '② 把病人说的情况填上；③ 需要的话勾一个方。<br><br>推演会按<b>轮次</b>把异常一层层传下去，' +
+      '轮次就是生理过程的先后顺序。'
+    )}
+  </div>`
+
+  syncInjectStateOptions()
+}
+
+function syncInjectStateOptions() {
+  const sel = $('sim-inject-node')
+  const stateSel = $('sim-inject-state')
+  if (!sel || !stateSel) return
+  const n = byId(sel.value)
+  const cur = stateSel.value
+  stateSel.innerHTML = '<option value="">（用默认异常态）</option>' +
+    (n ? n.states.map(st => `<option value="${esc(st)}">${esc(st)}</option>`).join('') : '')
+  if (n && n.states.includes(cur)) stateSel.value = cur
+}
+
+function renderSimResult() {
+  const r = S.sim
+  const parts = []
+
+  // ---- 矛盾 ----
+  if (r.contradictions.length) {
+    parts.push(`<div class="mf-sec">
+      <div class="mf-sec-head"><span style="color:var(--danger)">假设被推翻 / 链条不够</span>
+        <span class="mf-mono">${r.contradictions.length} 条</span></div>
+      ${r.contradictions.map(c => `<div class="sim-issue ${c.kind === 'contradiction' ? 'lv-bad' : 'lv-warn'}">
+        <b>${esc(c.title)}</b><div>${esc(c.message)}</div></div>`).join('')}
+    </div>`)
+  }
+
+  // ---- 轮次时间线 ----
+  parts.push(`<div class="mf-sec">
+    <div class="mf-sec-head"><span>推演过程</span>
+      <span class="mf-mono">${r.rounds.length} 轮${r.converged ? '' : ' · 未收敛'}</span></div>
+    ${r.rounds.length ? r.rounds.map(rd => `<div class="sim-round">
+      <div class="sim-round-head">第 ${rd.round} 轮</div>
+      ${rd.added.map(a => {
+        const src = a.why && a.why.length
+          ? a.why.map(w => nodeTitle(w.from) + '·' + (LOGIC_BY_ID[w.logic] || {}).label).join(' + ')
+          : ''
+        return `<div class="sim-round-item">
+          ${statusChip(a.status)}<span class="sim-round-name">${esc(a.title)}</span>
+          <span class="sim-round-state">${esc(a.state)}</span>
+          ${src ? `<span class="mf-mono">${esc(src)}</span>` : ''}
+        </div>`
+      }).join('')}
+    </div>`).join('') : '<div class="mf-mono">全静——没有异常被推出来。这就是「正常」。</div>'}
+  </div>`)
+
+  // ---- 观测对照 ----
+  const obsPred = r.observations.filter(o => o.observed !== 'unknown' || o.predicted !== STATUS.normal)
+  parts.push(`<div class="mf-sec">
+    <div class="mf-sec-head"><span>观测对照（推论 vs 病人）</span></div>
+    ${obsPred.length ? obsPred.map(o => {
+      const icon = o.verdict === 'contradiction' ? '<span style="color:var(--danger)">✗ 打脸</span>'
+        : o.verdict === 'unexplained' ? '<span style="color:var(--warn)">? 解释不了</span>'
+          : o.verdict === 'agree' ? '<span style="color:var(--ok)">✓</span>'
+            : '<span class="mf-mono">未问</span>'
+      const obsText = o.observed === 'abnormal' ? '异常' : o.observed === 'normal' ? '正常' : '—'
+      return `<div class="sim-row"><span class="sim-row-name">${esc(o.title)}</span>
+        <span class="sim-row-val">${statusChip(o.predicted)}</span>
+        <span class="sim-row-val mf-mono">病人：${obsText}</span>
+        <span class="sim-row-val">${icon}</span></div>`
+    }).join('') : '<div class="mf-mono">（没有任何推论，也没有任何观测）</div>'}
+  </div>`)
+
+  // ---- 该问什么 ----
+  if (r.questions.length) {
+    parts.push(`<div class="mf-sec">
+      <div class="mf-sec-head"><span>下一步该问</span><span class="mf-mono">按现在的假设</span></div>
+      ${r.questions.map(q => `<div class="sim-row">
+        <span class="sim-row-name">${esc(q.title)}</span>
+        <span class="sim-row-val">${statusChip(q.predicted)}</span>
+      </div><div class="mf-mono" style="padding:0 0 4px 2px">${esc(q.why)}</div>`).join('')}
+    </div>`)
+  }
+
+  // ---- 候选起因（溯因） ----
+  if (r.candidates.length) {
+    parts.push(`<div class="mf-sec">
+      <div class="mf-sec-head"><span>候选起因（倒推）</span><span class="mf-mono">谁能解释这组观测</span></div>
+      ${r.candidates.slice(0, 6).map(c => `<div class="mf-link" data-act="adopt" data-id="${esc(c.id)}"
+        title="点一下把它当成假设注入">
+        <span class="mf-link-logic">${c.score > 0 ? '+' + c.score : c.score}</span>
+        <span class="mf-link-name">${esc(c.title)}</span>
+        <span class="mf-mono">中${c.hits} 反${c.contradictions} 漏${c.unexplained}</span>
+      </div>`).join('')}
+    </div>`)
+  }
+
+  // ---- 用药效果 ----
+  const eff = r.drugEffects.filter(d => d.applied).slice(0, 6)
+  if (eff.length && r.askedAbnormal.length) {
+    parts.push(`<div class="mf-sec">
+      <div class="mf-sec-head"><span>哪个方能修回来</span><span class="mf-mono">按现有观测</span></div>
+      ${eff.map(d => `<div class="sim-row">
+        <span class="sim-row-name">${esc(d.title)}</span>
+        <span class="sim-row-val mf-mono">修好 ${d.repaired.length} / 还剩 ${d.stillAbnormal.length}</span>
+        ${d.blocked.length ? `<span class="sim-row-val" style="color:var(--danger)">禁忌 ${esc(d.blocked.join('、'))}</span>` : ''}
+      </div>`).join('')}
+    </div>`)
+  }
+
+  // ---- 选定药的用药前后 ----
+  if (r.after) {
+    const rows = r.askedAbnormal.map(id => {
+      const before = r.base.status[id] ? r.base.status[id].status : STATUS.normal
+      const aft = r.after.status[id] ? r.after.status[id].status : STATUS.normal
+      return `<div class="sim-row">
+        <span class="sim-row-name">${esc(nodeTitle(id))}</span>
+        <span class="sim-row-val">${statusChip(before)} → ${statusChip(aft)}</span>
+      </div>`
+    }).join('')
+    const blocked = r.after.blockedTreat
+    const remains = Object.keys(r.after.status).filter(id => r.after.status[id].causeRemains)
+    parts.push(`<div class="mf-sec">
+      <div class="mf-sec-head"><span>用药后预测</span></div>
+      ${rows || '<div class="mf-mono">（还没填任何「异常」的观测）</div>'}
+      ${blocked.length ? `<div class="sim-issue lv-bad"><b>禁忌命中</b><div>${
+        blocked.map(b => `${esc(b.drug)} → ${esc(nodeTitle(b.to))}：${esc(b.guardTitle)}=${esc(b.guardState)}，这条干预不成立`).join('<br>')
+      }</div></div>` : ''}
+      ${remains.length ? `<div class="sim-issue lv-warn"><b>因未除</b><div>这些环节是被药压下去的，不是因消失了：${
+        remains.slice(0, 5).map(id => esc(nodeTitle(id))).join('、')
+      }。静态模型里想表达「汗出邪解」，得在图上再画一条线。</div></div>` : ''}
+    </div>`)
+  }
+
+  return parts.join('')
 }
 
 // ============================================================
@@ -868,6 +1174,7 @@ function createNode(world, title, kind) {
     y: Math.round(world.y - NODE_H / 2)
   }
   S.nodes.push(n)
+  S.sim = null
   setDirty(true)
   selectNode(n.id)
   renderChecks()
@@ -890,6 +1197,7 @@ function createEdge(from, to, logic) {
     note: ''
   }
   S.edges.push(e)
+  S.sim = null
   setDirty(true)
   selectEdge(e.id)
   renderChecks()
@@ -901,6 +1209,7 @@ function deleteNode(id) {
   if (inc.length && !window.confirm(`「${nodeTitle(id)}」上挂着 ${inc.length} 条边，一起删掉？`)) return
   S.nodes = S.nodes.filter(n => n.id !== id)
   S.edges = S.edges.filter(e => e.from !== id && e.to !== id)
+  S.sim = null
   if (S.sel && S.sel.id === id) S.sel = null
   setDirty(true)
   render()
@@ -911,6 +1220,7 @@ function deleteNode(id) {
 
 function deleteEdge(id) {
   S.edges = S.edges.filter(e => e.id !== id)
+  S.sim = null
   if (S.sel && S.sel.id === id) S.sel = null
   setDirty(true)
   render()
@@ -1337,6 +1647,70 @@ tabEdge.addEventListener('click', ev => {
   if (act.dataset.act === 'del-edge') deleteEdge(e.id)
   if (act.dataset.act === 'focus-from') { selectNode(e.from); centerOn(e.from) }
   if (act.dataset.act === 'focus-to') { selectNode(e.to); centerOn(e.to) }
+})
+
+// ---- 推演面板事件 ----
+
+tabSim.addEventListener('change', ev => {
+  const el = ev.target
+  if (el.id === 'sim-inject-node') { syncInjectStateOptions(); return }
+  if (el.dataset && el.dataset.drug) {
+    const id = el.dataset.drug
+    if (el.checked) S.simCfg.drugs.add(id)
+    else S.simCfg.drugs.delete(id)
+    if (S.sim) runSim()
+    else renderSim()
+  }
+})
+
+tabSim.addEventListener('click', ev => {
+  const obBtn = ev.target.closest('[data-ob]')
+  if (obBtn) {
+    const id = obBtn.dataset.ob
+    const val = obBtn.dataset.val
+    if (val === 'unknown') delete S.simCfg.observe[id]
+    else S.simCfg.observe[id] = val
+    if (S.sim) runSim()
+    else renderSim()
+    return
+  }
+
+  const act = ev.target.closest('[data-act]')
+  if (!act) return
+  const a = act.dataset.act
+
+  if (a === 'inject') {
+    const nodeSel = $('sim-inject-node')
+    const stateSel = $('sim-inject-state')
+    if (!nodeSel || !nodeSel.value) return
+    const id = nodeSel.value
+    const state = stateSel ? stateSel.value : ''
+    const n = byId(id)
+    if (!n) return
+    // 同一个节点只保留一条假设，重复注入就替换掉
+    S.simCfg.inject = S.simCfg.inject.filter(x => x.id !== id)
+    S.simCfg.inject.push({ id, state })
+    runSim()
+    return
+  }
+  if (a === 'uninject') {
+    S.simCfg.inject.splice(Number(act.dataset.i), 1)
+    runSim()
+    return
+  }
+  if (a === 'run') { runSim(); return }
+  if (a === 'reset') {
+    resetSim()
+    toast('已复位：全部回到常态')
+    return
+  }
+  if (a === 'adopt') {
+    const id = act.dataset.id
+    if (!id) return
+    S.simCfg.inject = [{ id, state: '' }]
+    runSim()
+    toast('已把「' + nodeTitle(id) + '」当成假设注入')
+  }
 })
 
 // ---- tabs ----

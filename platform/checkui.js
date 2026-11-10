@@ -150,7 +150,19 @@ console.log('\n[6] 机制网 /mech/')
   if (fs.existsSync(MECH_HTML) && fs.existsSync(MECH_JS)) {
     const html = read(MECH_HTML)
     const js = read(MECH_JS)
-    const dynamicOk = new Set(['mn-title', 'mn-states', 'mn-kinds'])
+
+    // mech.js 里 import 的每个相对模块，都必须在白名单里，否则平台上会 404
+    for (const m of js.matchAll(/from\s+'(\.\/[^']+)'/g)) {
+      const rel = 'js/' + m[1].replace(/^\.\//, '')
+      if (!block || !block[1].includes("'" + rel + "'")) {
+        err(`mech.js import 了 ${m[1]}，但 MECH_FILES 没放行 ${rel}（平台上会 404 → 画布白屏）`)
+      }
+    }
+
+    const dynamicOk = new Set([
+      'mn-title', 'mn-states', 'mn-kinds',      // 新建节点弹窗
+      'sim-inject-node', 'sim-inject-state'     // 推演面板（renderSim 里动态生成）
+    ])
     const ids = new Set()
     for (const m of js.matchAll(/getElementById\('([A-Za-z0-9_-]+)'\)/g)) ids.add(m[1])
     for (const m of js.matchAll(/\$\('([A-Za-z0-9_-]+)'\)/g)) ids.add(m[1])

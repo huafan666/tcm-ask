@@ -107,8 +107,12 @@ function normalize(input) {
       from,
       to,
       logic: LOGICS.includes(raw.logic) ? raw.logic : 'necessary',
+      fromState: str(raw.fromState, 60).trim(),
       toState: str(raw.toState, 60).trim(),
       guard: str(raw.guard, 200).trim(),
+      // 可计算的禁忌：guardNode 处于 guardState 时，这条边不成立
+      guardNode: str(raw.guardNode, 40).trim(),
+      guardState: str(raw.guardState, 60).trim(),
       note: str(raw.note, 2000)
     })
   }
@@ -131,11 +135,12 @@ function readJson(file) {
   return JSON.parse(text)
 }
 
-/** 读当前画布。文件不存在 / 坏掉一律返回空白图，不让画布打不开。 */
-function load() {
-  if (!fs.existsSync(GRAPH_FILE)) return Object.assign(blankGraph(), { missing: true })
+/** 读画布。文件不存在 / 坏掉一律返回空白图，不让画布打不开。 */
+function load(file) {
+  const target = file || GRAPH_FILE
+  if (!fs.existsSync(target)) return Object.assign(blankGraph(), { missing: true })
   try {
-    return normalize(readJson(GRAPH_FILE))
+    return normalize(readJson(target))
   } catch (e) {
     return Object.assign(blankGraph(), { error: '画布文件损坏：' + e.message })
   }
@@ -168,9 +173,10 @@ function stamp() {
 }
 
 /**
- * 保存。覆盖 data/mechanism/graph.json。
+ * 保存。默认覆盖 data/mechanism/graph.json。
  * 覆盖前把旧文件备份一份；旧文件为空/不存在就跳过备份。
- * opts.by：谁保存的（开发端不传，平台端传管理员显示名）
+ * opts.by   ：谁保存的（开发端不传，平台端传管理员显示名）
+ * opts.file ：写到别的文件（测试用，避免动到用户正在画的画布）
  */
 function save(input, opts) {
   const g = normalize(input)
@@ -178,11 +184,13 @@ function save(input, opts) {
   const by = str(opts && opts.by, 60).trim()
   if (by) g.updatedBy = by
 
-  if (!fs.existsSync(MECH_DIR)) fs.mkdirSync(MECH_DIR, { recursive: true })
+  const target = (opts && opts.file) ? opts.file : GRAPH_FILE
+  const targetDir = path.dirname(target)
+  if (!fs.existsSync(targetDir)) fs.mkdirSync(targetDir, { recursive: true })
 
   let backup = null
-  if (fs.existsSync(GRAPH_FILE)) {
-    const old = fs.readFileSync(GRAPH_FILE, 'utf8')
+  if (fs.existsSync(target)) {
+    const old = fs.readFileSync(target, 'utf8')
     if (old.trim().length > 2) {
       const dir = path.join(BACKUP_DIR, stamp())
       fs.mkdirSync(dir, { recursive: true })
@@ -192,9 +200,9 @@ function save(input, opts) {
   }
 
   const body = JSON.stringify(g, null, 2) + '\n'
-  const tmp = GRAPH_FILE + '.tmp'
+  const tmp = target + '.tmp'
   fs.writeFileSync(tmp, body, 'utf8')
-  fs.renameSync(tmp, GRAPH_FILE)
+  fs.renameSync(tmp, target)
 
   return {
     ok: true,
@@ -202,7 +210,7 @@ function save(input, opts) {
     savedBy: g.updatedBy,
     counts: counts(g),
     backup,
-    file: path.relative(ROOT, GRAPH_FILE).replace(/\\/g, '/')
+    file: path.relative(ROOT, target).replace(/\\/g, '/')
   }
 }
 

@@ -383,6 +383,118 @@
   border-color:rgba(251,191,36,.45);
 }
 
+/* ===== 推演 ===== */
+.sim-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:3px 2px;
+  font-size:12px;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.sim-row-name{
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:var(--text);
+}
+.sim-row-val{flex:0 0 auto}
+
+.sim-chip{
+  display:inline-block;
+  padding:1px 7px;
+  border-radius:999px;
+  font-size:10.5px;
+  line-height:1.6;
+  border:1px solid var(--border-strong);
+  color:var(--text-2);
+}
+.sim-chip.lv-ok{border-color:rgba(52,211,153,.4);color:#6ee7b7;background:rgba(52,211,153,.10)}
+.sim-chip.lv-warn{border-color:rgba(251,191,36,.4);color:#fcd34d;background:rgba(251,191,36,.10)}
+.sim-chip.lv-bad{border-color:rgba(248,113,113,.45);color:#fca5a5;background:rgba(248,113,113,.12)}
+
+/* 观测三态按钮 */
+.sim-tri{display:flex;gap:3px;flex:0 0 auto}
+.sim-ob{
+  font-size:10.5px;
+  padding:2px 6px;
+  border-radius:var(--r-xs);
+  border:1px solid var(--border-strong);
+  background:var(--card);
+  color:var(--text-3);
+  cursor:pointer;
+}
+.sim-ob:hover{background:var(--hover-strong);color:var(--text)}
+.sim-ob.on{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  color:var(--accent-text);
+  font-weight:600;
+}
+
+/* 轮次时间线 */
+.sim-round{
+  border-left:2px solid var(--border-strong);
+  padding-left:8px;
+  margin-bottom:7px;
+}
+.sim-round-head{
+  font-size:11px;
+  color:var(--text-bright);
+  font-family:var(--font-mono);
+  margin-bottom:3px;
+}
+.sim-round-item{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  padding:2px 0;
+}
+.sim-round-name{color:var(--text)}
+.sim-round-state{
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  color:var(--text-3);
+}
+
+/* 问题提示 */
+.sim-issue{
+  padding:7px 9px;
+  border-radius:var(--r-sm);
+  background:var(--card);
+  border-left:3px solid var(--text-disabled);
+  font-size:12px;
+  line-height:1.55;
+  color:var(--text-2);
+  margin:5px 0;
+}
+.sim-issue b{display:block;color:var(--text);font-size:12px;margin-bottom:2px}
+.sim-issue.lv-warn{border-left-color:var(--warn)}
+.sim-issue.lv-bad{border-left-color:var(--danger)}
+
+/* 画布上的推演着色 */
+.mech-node.sim-normal{opacity:.34}
+.mech-node.sim-possible .node-box{
+  stroke-dasharray:6 4;
+  stroke-width:2;
+  filter:drop-shadow(0 0 5px rgba(251,191,36,.45));
+}
+.mech-node.sim-abnormal .node-box{
+  stroke-width:2.5;
+  filter:drop-shadow(0 0 8px rgba(248,113,113,.6));
+}
+.mech-node .sim-round-text{
+  font-family:var(--font-mono);
+  font-size:9.5px;
+  font-weight:700;
+  dominant-baseline:middle;
+  text-anchor:middle;
+  pointer-events:none;
+}
+
 /* ===== 弹窗里的新建表单 ===== */
 .mech-new{
   display:flex;
