@@ -345,6 +345,11 @@ const url = 'file:///' + path.join(__dirname, 'public', 'js', 'mech.js').replace
     assert(tabEdge.innerHTML.includes('data-logic='), '边的检视器里没有逻辑选择')
     assert(tabEdge.innerHTML.includes('data-f="guard"'), '边的检视器里没有条件字段')
   })
+  ok('边的检视器能设源头状态 / 可计算禁忌', () => {
+    assert(tabEdge.innerHTML.includes('data-f="fromState"'), '缺 fromState（源头状态触发条件）')
+    assert(tabEdge.innerHTML.includes('data-f="guardNode"'), '缺 guardNode（可计算禁忌）')
+    assert(tabEdge.innerHTML.includes('data-f="guardState"'), '缺 guardState')
+  })
 
   console.log('\n--- 5. 换一条边的逻辑 ---')
   ok('切换成「可能」后画布重画且不再抛错', () => {

@@ -795,12 +795,24 @@ function edgeForm(e) {
   const to = byId(e.to)
   const logic = LOGIC_BY_ID[e.logic] || LOGICS[0]
   const toStates = to ? to.states : []
+  const fromStates = from ? from.states : []
   const pills = LOGICS.map(l =>
     `<button class="mech-logic${l.id === e.logic ? ' on' : ''}" data-logic="${l.id}"
       title="${esc(l.hint)}">${l.label}</button>`).join('')
-  const stateOpts = ['<option value="">（不指定）</option>'].concat(
-    toStates.map(s => `<option value="${esc(s)}"${s === e.toState ? ' selected' : ''}>${esc(s)}</option>`)
-  ).join('')
+
+  const opts = (list, cur) => ['<option value="">（不指定）</option>']
+    .concat(list.map(s => `<option value="${esc(s)}"${s === cur ? ' selected' : ''}>${esc(s)}</option>`))
+    .join('')
+
+  const guardNodeOpts = ['<option value="">（不用禁忌条件）</option>']
+    .concat(S.nodes.map(n => `<option value="${esc(n.id)}"${n.id === e.guardNode ? ' selected' : ''}>${esc(n.title)}</option>`))
+    .join('')
+  const guardNode = e.guardNode ? byId(e.guardNode) : null
+  const guardStateOpts = guardNode
+    ? ['<option value="">（不指定）</option>']
+      .concat(guardNode.states.map(s => `<option value="${esc(s)}"${s === e.guardState ? ' selected' : ''}>${esc(s)}</option>`))
+      .join('')
+    : '<option value="">（先选一个节点）</option>'
 
   return `<div class="mech-insp">
     <div class="mf">
@@ -816,13 +828,33 @@ function edgeForm(e) {
     </div>
 
     <div class="mf">
-      <div class="mf-label">把目标推到这个状态<span class="mf-hint">可留空</span></div>
-      <select data-f="toState">${stateOpts}</select>
+      <div class="mf-label">源头处于这个状态才触发<span class="mf-hint">不填＝任意异常态都触发</span></div>
+      <select data-f="fromState">${opts(fromStates, e.fromState)}</select>
     </div>
 
     <div class="mf">
-      <div class="mf-label">条件<span class="mf-hint">这条边只在这个前提下成立，可留空</span></div>
+      <div class="mf-label">把目标推到这个状态<span class="mf-hint">干预边不填＝推回常态</span></div>
+      <select data-f="toState">${opts(toStates, e.toState)}</select>
+    </div>
+
+    <div class="mf">
+      <div class="mf-label">条件说明<span class="mf-hint">给人看的，可留空</span></div>
       <input type="text" data-f="guard" value="${esc(e.guard)}" placeholder="例如：阳虚体质 / 津液未伤">
+    </div>
+
+    <div class="mf-sec">
+      <div class="mf-sec-head"><span>可计算的禁忌</span><span class="mf-mono">推演时真的会失效</span></div>
+      <div class="mf">
+        <div class="mf-label">当这个节点…</div>
+        <select data-f="guardNode">${guardNodeOpts}</select>
+      </div>
+      <div class="mf">
+        <div class="mf-label">…处于这个状态时，这条边不成立</div>
+        <select data-f="guardState">${guardStateOpts}</select>
+      </div>
+      <div class="mf-mono">${e.logic === 'treat'
+        ? '用在干预边上＝这条禁忌命中时，这味药对这个靶点无效'
+        : '用在普通因果边上＝这个前提下这条因果不成立'}</div>
     </div>
 
     <div class="mf">
@@ -1626,7 +1658,14 @@ tabEdge.addEventListener('input', ev => {
 
 tabEdge.addEventListener('change', ev => {
   const f = ev.target.dataset.f
-  if (f === 'toState') render()
+  if (!f || !S.sel || S.sel.t !== 'edge') return
+  if (f === 'guardNode') {
+    // 换了禁忌节点，可选的状态表也换了：清掉旧状态并重建检视器
+    const e = S.edges.find(x => x.id === S.sel.id)
+    if (e) { e.guardState = ''; renderInspector() }
+    return
+  }
+  if (f === 'toState' || f === 'fromState' || f === 'guardState') render()
 })
 
 tabEdge.addEventListener('click', ev => {
