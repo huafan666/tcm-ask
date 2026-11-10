@@ -119,6 +119,7 @@ function normalize(input) {
     name: str(src.name, 80),
     note: str(src.note, 2000),
     updatedAt: str(src.updatedAt, 40),
+    updatedBy: str(src.updatedBy, 60),
     nodes,
     edges,
     view: { k: Math.min(3, Math.max(0.15, num(v.k, 1))), x: num(v.x, 0), y: num(v.y, 0) }
@@ -167,12 +168,15 @@ function stamp() {
 }
 
 /**
- * 保存。overwrite=true 时覆盖 data/mechanism/graph.json。
+ * 保存。覆盖 data/mechanism/graph.json。
  * 覆盖前把旧文件备份一份；旧文件为空/不存在就跳过备份。
+ * opts.by：谁保存的（开发端不传，平台端传管理员显示名）
  */
-function save(input) {
+function save(input, opts) {
   const g = normalize(input)
   g.updatedAt = new Date().toISOString()
+  const by = str(opts && opts.by, 60).trim()
+  if (by) g.updatedBy = by
 
   if (!fs.existsSync(MECH_DIR)) fs.mkdirSync(MECH_DIR, { recursive: true })
 
@@ -195,6 +199,7 @@ function save(input) {
   return {
     ok: true,
     savedAt: g.updatedAt,
+    savedBy: g.updatedBy,
     counts: counts(g),
     backup,
     file: path.relative(ROOT, GRAPH_FILE).replace(/\\/g, '/')

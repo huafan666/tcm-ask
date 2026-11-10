@@ -88,6 +88,7 @@ const S = {
   filters: { text: '', kinds: new Set(), flags: new Set() },
   refs: { symptoms: [], summaries: [], formulas: [] },
   file: '',
+  updatedBy: '',
   examples: [],
   drag: null,                     // { id, dx, dy }
   link: null,                     // { from, x1, y1, x2, y2, mode }
@@ -175,6 +176,7 @@ function adopt(g) {
   S.view = g.view && typeof g.view === 'object' ? { k: g.view.k || 1, x: g.view.x || 0, y: g.view.y || 0 } : { k: 1, x: 0, y: 0 }
   S.name = g.name || ''
   S.note = g.note || ''
+  S.updatedBy = g.updatedBy || ''
   S.sel = null
   indexNodes()
 }
@@ -1525,8 +1527,11 @@ async function save() {
     setDirty(false)
     const c = r.counts || {}
     toast(`已保存到 ${r.file}（${c.nodes} 节点 / ${c.edges} 边）` +
+      (r.savedBy ? `，保存人 ${r.savedBy}` : '') +
       (r.backup ? `，旧版本备份在 ${r.backup}` : ''), 'ok')
-    $('status-left').textContent = '已保存 ' + new Date().toLocaleTimeString()
+    S.updatedBy = r.savedBy || S.updatedBy
+    $('status-left').textContent = '已保存 ' + new Date().toLocaleTimeString() +
+      (S.updatedBy ? ' · ' + S.updatedBy : '')
   } catch (e) {
     toast('保存失败：' + e.message, 'err')
   }
@@ -1545,7 +1550,7 @@ async function load() {
     renderChecks()
     renderLegend()
     fitView()
-    $('status-left').textContent = '已载入 ' + S.file
+    $('status-left').textContent = '已载入 ' + S.file + (S.updatedBy ? ' · 最后保存 ' + S.updatedBy : '')
     if (g.error) toast(g.error, 'err')
     else if (g.missing) toast('还没有画布文件，已经准备了一份空白的', 'warn')
   } catch (e) {
@@ -1568,7 +1573,27 @@ async function loadRefs() {
   }
 }
 
+// 同一个页面有两个入口：
+//   dev 端      /mech.html   （本机开发用，旁边就是插件画布 index.html）
+//   平台管理员端 /mech/       （登录后进，旁边是 /canvas/ 条文画布）
+// 顶栏那个「回上一个画布」的按钮要跟着换地方。
+function adaptHostChrome() {
+  const pluginsBtn = $('btn-goto-plugins')
+  const homeBtn = $('btn-goto-home')
+  const pathname = typeof location !== 'undefined' ? String(location.pathname || '') : ''
+  if (pathname.indexOf('/mech') !== 0) return
+  if (pluginsBtn) {
+    pluginsBtn.href = '/canvas/'
+    pluginsBtn.textContent = '条文画布'
+    pluginsBtn.title = '回到条文画布（医生 / 管理员工作台）'
+  }
+  if (homeBtn) homeBtn.classList.remove('hidden')
+  const badge = $('mech-host')
+  if (badge) badge.textContent = '平台 · 管理员'
+}
+
 async function boot() {
+  adaptHostChrome()
   renderLegend()
   await loadRefs()
   await load()

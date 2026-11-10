@@ -157,6 +157,9 @@ const document = {
 
 global.document = document
 global.window = global
+// 仿真成「平台里的 /mech/」这一入口：页面要据此把顶栏的返回按钮改指 /canvas/，
+// 并亮出「平台首页」。dev 端 /mech.html 走的是 else 分支，保持 ./index.html。
+global.location = { pathname: '/mech/', href: 'http://127.0.0.1:3095/mech/', search: '' }
 global.addEventListener = (t, fn) => { (global.__wl = global.__wl || {}); (global.__wl[t] = global.__wl[t] || []).push(fn) }
 global.removeEventListener = () => {}
 global.confirm = () => true
@@ -261,6 +264,17 @@ const url = 'file:///' + path.join(__dirname, 'public', 'js', 'mech.js').replace
   ok('状态栏写上了节点/边数量', () => {
     const s = stubEl('status-zoom').textContent
     assert(s.includes(String(example.nodes.length)), '状态栏没写节点数：' + s)
+  })
+  ok('在平台的 /mech/ 下，顶栏返回按钮改指条文画布', () => {
+    const b = stubEl('btn-goto-plugins')
+    assert(b.href === '/canvas/', 'href 还是 ' + b.href)
+    assert(b.textContent === '条文画布', '文字还是 ' + b.textContent)
+  })
+  ok('在平台的 /mech/ 下，会亮出「平台首页」', () => {
+    assert(!stubEl('btn-goto-home').classList.contains('hidden'), '还藏着')
+  })
+  ok('在平台的 /mech/ 下，标题标明是平台管理员', () => {
+    assert(stubEl('mech-host').textContent === '平台 · 管理员', '实际是 ' + stubEl('mech-host').textContent)
   })
 
   console.log('\n--- 2. 选中节点 → 生成检视器 ---')

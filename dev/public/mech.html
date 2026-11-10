@@ -14,13 +14,14 @@
   <div class="brand">
     <span class="brand-mark"></span>
     <span class="brand-text">中医辨证助手</span>
-    <span class="brand-sub">因果事件画布 · 管理员</span>
+    <span class="brand-sub">因果事件画布 · <span id="mech-host">管理员</span></span>
   </div>
 
   <div class="topstats" id="mech-stats"></div>
 
   <div class="topactions">
-    <a class="btn btn-ghost" href="./index.html" title="回到插件画布">插件画布</a>
+    <a class="btn btn-ghost hidden" id="btn-goto-home" href="/" title="回到平台首页">平台首页</a>
+    <a class="btn btn-ghost" id="btn-goto-plugins" href="./index.html" title="回到插件画布">插件画布</a>
     <button class="btn" id="btn-mech-reload" title="丢弃未保存的改动，从磁盘重新读取">重新载入</button>
     <button class="btn btn-ghost" id="btn-mech-example" title="载入「麻黄汤 · 太阳伤寒表实证」作为参考">载入示例</button>
     <button class="btn btn-ghost" id="btn-mech-clear" title="清空画布（清空后仍可重新载入示例）">清空</button>

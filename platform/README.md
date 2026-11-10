@@ -27,6 +27,7 @@ node platform/server.js     # 起服务 → http://127.0.0.1:3095
 | `/community` | 所有人（登录才能发帖） | 社区：帖子 / 评论 / 点赞 / 医生认证徽标 |
 | `/doctor` | 医生、管理员 | 条文工作台：进画布、看自己的提交与审核结果、我提供过的条文 |
 | `/canvas` | 医生、管理员 | **就是 `dev/public` 那套画布**，注入了一层平台壳 |
+| `/mech/` | **仅管理员** | **机制网**：因果事件画布（多态 · 多逻辑 · 多事件），和 needs 图是两套东西 |
 | `/review` | 管理员 | 审核台：待审草稿逐行 diff、通过/驳回、医生账号开通、贡献榜 |
 | `/settings` | 登录用户 | 设置：**自己的一套大模型 API 配置**（DeepSeek key / Base URL / 模型 / 开关 / 测试连接） |
 | `/me` | 登录用户 | 我的：资料、辨证记录、帖子、条文贡献 |
@@ -154,6 +155,35 @@ GET /api/consult/chain?sid=…
 改动落在 `llm/` 和 `core/session.js` 上是向后兼容的：`Session` 的 `opts.llm` 不传时
 （命令行 `run-mvp.js`、独立 `server.js`）仍然读环境变量，行为一点没变。
 
+## 6. 机制网：管理员专属的因果事件画布
+
+`/mech/` 是给管理员用的**知识建模**页面，和 `/canvas` 完全是两套东西：
+
+| | `/canvas`（条文画布） | `/mech/`（机制网） |
+|---|---|---|
+| 画的图 | `plugins/*.js` 的 **needs 图**：证据 → 结论 | **机制网**：因 → 果 |
+| 用途 | 诊断索引，少问几个问题就能定方 | 说清为什么会这样、药为什么管用 |
+| 谁能开 | 医生、管理员 | **仅管理员** |
+| 保存后 | 医生=提交草稿等审核；管理员=直接改插件 | 直接写 `data/mechanism/graph.json` |
+
+页面文件就是 `dev/public/mech.html`，**和开发端的 `/mech.html` 是同一个页面**，
+数据也是同一份 `data/mechanism/graph.json`——两个入口，一个知识库。
+进页面时脚本会发现自己在平台里，把顶栏的返回按钮改成「条文画布 →`/canvas/`」，
+并亮出「平台首页」。
+
+几个刻意的做法：
+
+- **只放行白名单里的文件**（`mech.html` / `mech.css` / `style.css` / `js/mech.js`），
+  否则顺着 `/mech/js/app.js` 就能摸到插件画布的脚本。
+- `/mech` 会 302 到 `/mech/`。页面里用的是 `./mech.css` 这种相对路径，
+  不带斜杠的话浏览器会解析到站点根（`/mech.css`）→ 404 → 打开是一片白。
+- 四个接口全部 `auth: 'admin'`：`GET /api/mech/load`、`GET /api/mech/example?id=`、
+  `GET /api/mech/refs`、`POST /api/mech/save`。
+- 保存会把「是谁改的」写进 `updatedBy`，状态栏能看到最后保存人。
+
+节点/边的字段含义、五种边逻辑（必然 / 可能 / 助推 / 抑制 / 干预）为什么必须区分，
+都写在 `data/mechanism/README.md` 里。
+
 ## 目录
 
 ```
@@ -167,8 +197,8 @@ platform/
 ├─ review.js          # 草稿提交 / diff / 通过落盘 / 字段级归属
 ├─ community.js       # 帖子 / 评论 / 点赞
 ├─ seed.js            # 演示数据
-├─ selftest.js        # 端到端自测（89 项断言，需先起服务）
-├─ checkui.js         # 前端静态体检（import / 资源 / DOM id / 接口覆盖 / 画布注入）
+├─ selftest.js        # 端到端自测（132 项断言，需先起服务）
+├─ checkui.js         # 前端静态体检（import / 资源 / DOM id / 接口覆盖 / 画布注入 / 机制网）
 └─ public/            # 前端（原生 ES module，无构建）
    ├─ css/app.css     # 浅色 Instagram 风设计系统
    └─ js/             # api / shell / home / auth / consult / community / doctor / review / settings / profile / canvas-bridge
@@ -179,7 +209,7 @@ platform/
 ```powershell
 node platform\checkui.js     # 静态体检（0 错误）
 node platform\server.js      # 另开一个窗口
-node platform\selftest.js    # 端到端：账号 → 问诊 → 提交 → 审核落盘 → 归属 → 社区 → API 配置隔离（89 通过）
+node platform\selftest.js    # 端到端：账号 → 问诊 → 提交 → 审核落盘 → 归属 → 社区 → API 配置隔离 → 机制网（132 通过）
 ```
 
 `selftest.js` 每轮会用一个临时触发词提交、审核、再还原，可重复执行。

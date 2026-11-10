@@ -108,6 +108,65 @@ else if (!read(path.join(PUBLIC, 'js', 'canvas-bridge.js')).includes("'/canvas/j
 }
 console.log('  完成')
 
+// ---------- 6) 机制网（管理员专属的因果事件画布）----------
+console.log('\n[6] 机制网 /mech/')
+{
+  const DEV_PUBLIC = path.join(__dirname, '..', 'dev', 'public')
+  const MECH_HTML = path.join(DEV_PUBLIC, 'mech.html')
+  const MECH_JS = path.join(DEV_PUBLIC, 'js', 'mech.js')
+
+  if (!serverSrc.includes("'/mech'")) err('server.js 里没有 /mech 路由')
+  if (!serverSrc.includes('MECH_FILES')) err('server.js 里没有 MECH_FILES 白名单（会让人顺着 /mech/ 读到插件画布的 js）')
+
+  // 白名单里每个文件都得真的存在
+  const block = /const MECH_FILES = \{([\s\S]*?)\}/.exec(serverSrc)
+  if (!block) err('读不到 MECH_FILES 定义')
+  else {
+    const pairs = [...block[1].matchAll(/'([^']*)'\s*:\s*'([^']+)'/g)]
+    if (!pairs.length) err('MECH_FILES 是空的')
+    for (const [, , target] of pairs) {
+      if (!fs.existsSync(path.join(DEV_PUBLIC, target))) err(`MECH_FILES 指向了不存在的 ${target}`)
+    }
+    console.log(`  白名单 ${pairs.length} 个文件`)
+  }
+
+  // 页面和脚本必须存在
+  if (!fs.existsSync(MECH_HTML)) err('缺少 dev/public/mech.html')
+  if (!fs.existsSync(MECH_JS)) err('缺少 dev/public/js/mech.js')
+
+  // 只给管理员：页面守卫 + 四个接口的 auth
+  const guard = serverSrc.slice(serverSrc.indexOf("'/mech'"), serverSrc.indexOf("'/mech'") + 700)
+  if (!/user\.role !== 'admin'/.test(guard)) err('/mech 页面没有「只允许管理员」的守卫')
+  for (const p of ['/api/mech/load', '/api/mech/example', '/api/mech/refs', '/api/mech/save']) {
+    const i = serverSrc.indexOf(`'${p}'`)
+    if (i < 0) { err(`缺少接口 ${p}`); continue }
+    // 取这条路由的整段源码（到下一个 add( 为止），再找 auth
+    const next = serverSrc.indexOf('\nadd(', i)
+    const near = serverSrc.slice(i, next < 0 ? i + 2000 : next)
+    if (!/auth: 'admin'/.test(near)) err(`接口 ${p} 没有 auth: 'admin'`)
+  }
+
+  // mech.js 用到的 id 必须在 mech.html 里（弹窗里动态生成的单独放行）
+  if (fs.existsSync(MECH_HTML) && fs.existsSync(MECH_JS)) {
+    const html = read(MECH_HTML)
+    const js = read(MECH_JS)
+    const dynamicOk = new Set(['mn-title', 'mn-states', 'mn-kinds'])
+    const ids = new Set()
+    for (const m of js.matchAll(/getElementById\('([A-Za-z0-9_-]+)'\)/g)) ids.add(m[1])
+    for (const m of js.matchAll(/\$\('([A-Za-z0-9_-]+)'\)/g)) ids.add(m[1])
+    let checked = 0
+    for (const id of ids) {
+      if (dynamicOk.has(id)) continue
+      checked++
+      if (!html.includes('id="' + id + '"')) err(`mech.js 用到了 #${id}，但 mech.html 里没有`)
+    }
+    console.log(`  检查了 ${checked} 个 id`)
+    if (!js.includes("startsWith('/mech')") && !js.includes("indexOf('/mech')")) {
+      note('mech.js 没有识别平台路径（顶栏的返回按钮可能指错地方）')
+    }
+  }
+}
+
 console.log('\n============================================')
 console.log(`体检结果：${errors} 个错误，${notes} 条提示`)
 if (errors) {

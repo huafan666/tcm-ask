@@ -1,6 +1,15 @@
 'use strict'
 // 平台端到端自测：注册/登录 → 问诊 → 医生提交 → 管理员审核落盘 → 归属 → 社区
-const BASE = 'http://127.0.0.1:3095'
+// 用法： node platform/selftest.js
+//   平台跑在别的端口时： $env:PLATFORM_PORT=3096; node platform/selftest.js
+// 这个文件里用了顶层 await，Node 会按 ES module 处理，所以用 import 而不是 require
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const HERE = path.dirname(fileURLToPath(import.meta.url))
+const PORT = Number(process.env.PLATFORM_PORT || 3095)
+const BASE = process.env.PLATFORM_BASE || `http://127.0.0.1:${PORT}`
 
 function jar() {
   let cookie = ''
@@ -335,6 +344,75 @@ console.log('\n[9] 静态页面')
   }
   const app = await anon.req('/consult-app')
   ok('问诊模块（原 web/index.html）可访问', app.status === 200 && app.text.includes('中医辨证助手'), app.status)
+}
+
+console.log('\n[10] 机制网（管理员专属的因果事件画布）')
+{
+  const MECH_FILE = path.join(HERE, '..', 'data', 'mechanism', 'graph.json')
+  const before = fs.existsSync(MECH_FILE) ? fs.readFileSync(MECH_FILE, 'utf8') : null
+  try {
+    // ---- 权限：只给管理员 ----
+    const a1 = await anon.req('/api/mech/load')
+    ok('匿名读机制网被拒（401）', a1.status === 401, a1.status)
+    const p1 = await patient.req('/api/mech/load')
+    ok('患者读机制网被拒（403）', p1.status === 403, p1.status)
+    const d1 = await doctor.req('/api/mech/load')
+    ok('医生也读不了（管理员专属，403）', d1.status === 403, d1.status)
+
+    // ---- 管理员读写 ----
+    const a2 = await admin.req('/api/mech/load')
+    ok('管理员能读机制网', a2.status === 200 && a2.data.ok === true, a2.status)
+    ok('返回带 nodes / edges', Array.isArray(a2.data.nodes) && Array.isArray(a2.data.edges), Object.keys(a2.data || {}))
+    ok('带示例清单', Array.isArray(a2.data.examples) && a2.data.examples.length > 0, a2.data.examples)
+
+    const ex = await admin.req('/api/mech/example?id=mahuang_tang')
+    ok('能取麻黄汤示例', ex.status === 200 && ex.data.nodes.length > 10,
+      { status: ex.status, n: ex.data && ex.data.nodes && ex.data.nodes.length })
+
+    const refs = await admin.req('/api/mech/refs')
+    ok('refs 里有症状（含筛选组，供锚定用）', refs.data.symptoms.length > 250, refs.data.symptoms && refs.data.symptoms.length)
+    ok('refs 里有 no_sweat（示例要用它锚定）', refs.data.symptoms.some(s => s.name === 'no_sweat'))
+    ok('refs 里有方剂', refs.data.formulas.length > 200, refs.data.formulas && refs.data.formulas.length)
+
+    // ---- 保存：落盘 → 读回 → 记录保存人 ----
+    const saved = await admin.req('/api/mech/save', {
+      method: 'POST', body: { graph: { nodes: ex.data.nodes, edges: ex.data.edges } }
+    })
+    ok('管理员保存成功', saved.status === 200 && saved.data.ok === true, saved.data)
+    ok('保存记下了是谁改的', /admin/.test(String(saved.data.savedBy || '')), saved.data.savedBy)
+    const back = await admin.req('/api/mech/load')
+    ok('读回节点数一致', back.data.nodes.length === ex.data.nodes.length,
+      { want: ex.data.nodes.length, got: back.data.nodes.length })
+    ok('读回 updatedBy 是管理员', !!back.data.updatedBy, back.data.updatedBy)
+
+    const bad = await admin.req('/api/mech/save', { method: 'POST', body: { graph: {} } })
+    ok('坏载荷被拒（400）', bad.status === 400, bad.status)
+    const ds = await doctor.req('/api/mech/save', { method: 'POST', body: { graph: { nodes: [], edges: [] } } })
+    ok('医生保存被拒（403）', ds.status === 403, ds.status)
+    const as = await anon.req('/api/mech/save', { method: 'POST', body: { graph: { nodes: [], edges: [] } } })
+    ok('匿名保存被拒（401）', as.status === 401, as.status)
+
+    // ---- 页面路由：管理员专属 + 相对路径要能解析 ----
+    const pa = await anon.req('/mech/')
+    ok('匿名访问 /mech/ 跳登录', pa.status === 302 && String(pa.headers.get('location') || '').includes('/login'), pa.status)
+    const pp = await patient.req('/mech/')
+    ok('患者访问 /mech/ 被拒', pp.status === 302, pp.status)
+    const dd = await doctor.req('/mech/')
+    ok('医生访问 /mech/ 被拒（管理员专属）', dd.status === 302, dd.status)
+    const aa = await admin.req('/mech')
+    ok('/mech 自动补斜杠（否则相对路径会 404）', aa.status === 302 && aa.headers.get('location') === '/mech/', aa.headers.get('location'))
+    const page = await admin.req('/mech/')
+    ok('管理员能打开画布页', page.status === 200 && page.text.includes('因果事件画布'), page.status)
+    for (const f of ['/mech/mech.css', '/mech/style.css', '/mech/js/mech.js']) {
+      const r = await admin.req(f)
+      ok(`GET ${f} 可访问`, r.status === 200, r.status)
+    }
+    const leak = await admin.req('/mech/js/app.js')
+    ok('白名单外的文件读不到（不会漏出插件画布脚本）', leak.status === 404, leak.status)
+  } finally {
+    if (before !== null) fs.writeFileSync(MECH_FILE, before, 'utf8')
+  }
+  ok('测试后画布文件已还原', (fs.existsSync(MECH_FILE) ? fs.readFileSync(MECH_FILE, 'utf8') : '') === (before || ''))
 }
 
 console.log('\n============================================')
