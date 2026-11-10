@@ -3,7 +3,7 @@ module.exports = {
   title: '中气不足',
   kind: 'summary',
   needs: [
-
-    ['xiaobian_dilou.yes']
+    ['xiaobian_dilou.yes'],
+    ['chideduo.yes']
   ]
 }
