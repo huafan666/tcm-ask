@@ -360,6 +360,10 @@ const url = f => 'file:///' + path.join(__dirname, 'public', 'js', f).replace(/\
   canvas.initCanvas()
   ok('画布初始化并渲染（' + EXPECT + ' 节点）', async () => {
     store.loadGraph(g)                 // 回到干净状态：原始节点
+    // 画布现在有视口裁剪 + 缩放分级（为了真实浏览器里拖得动），
+    // 逐张检查卡片要看到全部节点，所以这里关掉
+    canvas.renderOpts.cull = false
+    canvas.renderOpts.lod = false
     canvas.render()
     await new Promise(r => setTimeout(r, 60))
     const layer = document.getElementById('layer-nodes')

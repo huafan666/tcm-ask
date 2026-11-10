@@ -17,6 +17,66 @@ let minimapSvg, minimapView
 let raf = null
 let visible = new Set()
 
+// ------------------------------------------------------------
+// 视口裁剪 + 分级绘制（LOD）
+// ------------------------------------------------------------
+// 为什么要做：图谱现在是 677 个节点 / 4343 条 needs 连线。
+// 每条连线要 1 个 <path> + 1 个 <title>（有的还带 <text> 标签），
+// 每个节点要 8 个左右的子元素 —— 全量重建差不多 **1.8 万个 SVG 元素**，
+// 拖动节点时每帧都重建一次，所以特别卡。
+//
+// 做法：
+//   1. 只画落在当前视口（含一圈余量）里的节点和连线
+//   2. 缩到很小时降级：不画文字/徽标/端口/连线标签（LOD）
+//   3. 拖动节点时只改被拖节点的 transform，不重建整张图，松手才重建
+let lastCullKey = ''
+let viewRenderTimer = null
+const CULL_MARGIN = 500        // 世界坐标下的余量，避免拖动时边缘反复出现/消失
+
+// 视口裁剪 / 分级绘制可以被关掉——只有自动化测试需要（它要逐张检查所有卡片）。
+// 真实浏览器里保持开着，否则拖动时每帧重建上万个 SVG 元素。
+export const renderOpts = { cull: true, lod: true }
+
+/** 当前视口对应的世界坐标矩形（含余量） */
+function viewportWorld() {
+  const r = svg.getBoundingClientRect()
+  const k = S.view.k || 1
+  return {
+    x0: -S.view.x / k - CULL_MARGIN,
+    y0: -S.view.y / k - CULL_MARGIN,
+    x1: (r.width - S.view.x) / k + CULL_MARGIN,
+    y1: (r.height - S.view.y) / k + CULL_MARGIN
+  }
+}
+
+function rectInView(vp, x, y, w, h) {
+  return !(x > vp.x1 || x + w < vp.x0 || y > vp.y1 || y + h < vp.y0)
+}
+
+/** 绘制分级：0=只画色块，1=带标题，2=完整 */
+function levelOfDetail() {
+  const k = S.view.k || 1
+  if (k < 0.3) return 0
+  if (k < 0.55) return 1
+  return 2
+}
+
+/** 视口变化到一定程度才重建，避免平移时每帧都重建 */
+function cullKeyNow() {
+  const r = svg.getBoundingClientRect()
+  const k = S.view.k || 1
+  const step = CULL_MARGIN / 2
+  return [Math.round(S.view.x / step), Math.round(S.view.y / step), Math.round(k * 20), Math.round(r.width), Math.round(r.height)].join(',')
+}
+
+function scheduleViewportRender() {
+  if (viewRenderTimer) return
+  viewRenderTimer = setTimeout(() => {
+    viewRenderTimer = null
+    render()
+  }, 120)
+}
+
 export const hooks = {
   onSelect: null,          // (names) => void
   onLinkDrop: null,        // (fromName, toName, pol) => void
@@ -38,6 +98,8 @@ function applyView() {
   const sz = document.getElementById('status-zoom')
   if (sz) sz.textContent = '缩放 ' + Math.round(S.view.k * 100) + '% · 视图 ' + Math.round(S.view.x) + ',' + Math.round(S.view.y)
   updateMinimapViewport()
+  // 视口挪动到「够远」了才重建（否则平移时每帧重建 1.8 万个元素）
+  if (cullKeyNow() !== lastCullKey) scheduleViewportRender()
 }
 
 export function screenToWorld(clientX, clientY) {
@@ -186,15 +248,23 @@ function el(tag, attrs, text) {
   return e
 }
 
-function renderEdges(nodes) {
+/** 节点名里可能有引号之类，选择器里要转义 */
+function cssEsc(s) {
+  return String(s).replace(/["\\]/g, '\\$&')
+}
+
+function renderEdges(nodes, vp, lod) {
   const byName = new Map(nodes.map(n => [n.name, n]))
   const frag = document.createDocumentFragment()
+  let drawn = 0
 
   for (const n of nodes) {
     if (!visible.has(n.name)) continue
     const tp = S.layout.nodes[n.name]
     if (!tp) continue
     const { w, h } = nodeSize(n)
+    // 目标节点本身在视口外就先跳（省掉后面所有连线的判断）
+    if (!rectInView(vp, tp.x, tp.y, w, h)) continue
     const showPaths = n.needs.length > 1
 
     n.needs.forEach((path, pi) => {
@@ -208,6 +278,9 @@ function renderEdges(nodes) {
         const sy = sp.y + NODE_H / 2
         const tx = tp.x
         const ty = tp.y + h / 2
+        // 连线的包围盒也得和视口相交，否则视口外的长连线照样会把 DOM 撑满
+        if (!rectInView(vp, Math.min(sx, tx), Math.min(sy, ty), Math.abs(tx - sx) || 1, Math.abs(ty - sy) || 1)) return
+        drawn++
         const dx = Math.max(36, Math.min(180, Math.abs(tx - sx) * 0.42))
         const d = `M ${sx} ${sy} C ${sx + dx} ${sy}, ${tx - dx} ${ty}, ${tx} ${ty}`
 
@@ -223,13 +296,17 @@ function renderEdges(nodes) {
           'data-path': pi,
           'data-cond': ci,
           opacity: ev === null ? 1 : (ev === 'ok' ? 1 : (ev === 'unknown' ? 0.7 : 0.22)),
-          'marker-end': S.showArrows ? (c.pol === 'no' ? 'url(#arrow-no)' : 'url(#arrow-yes)') : null
+          'marker-end': (S.showArrows && lod > 0) ? (c.pol === 'no' ? 'url(#arrow-no)' : 'url(#arrow-yes)') : null
         })
         // 悬停原生提示：把「路径序号 + 哪个症状 + 是/非 + 目标方剂」写清楚
-        p.appendChild(el('title', {}, `路径${CIRCLED[pi] || (pi + 1)}：${src.title || c.ref}（${c.pol === 'no' ? '非' : '是'}） → ${n.title}`))
+        // LOD 0 时不加，那个缩放下根本看不清
+        if (lod > 0) {
+          p.appendChild(el('title', {}, `路径${CIRCLED[pi] || (pi + 1)}：${src.title || c.ref}（${c.pol === 'no' ? '非' : '是'}） → ${n.title}`))
+        }
         frag.appendChild(p)
 
-        // 标签：非 / 路径序号
+        // 标签：非 / 路径序号（只在放大到看得清时才画）
+        if (lod < 2) return
         const mx = (sx + tx) / 2
         const my = (sy + ty) / 2 - 4
         const label = []
@@ -247,13 +324,17 @@ function renderEdges(nodes) {
   }
   layerEdges.innerHTML = ''
   layerEdges.appendChild(frag)
+  return drawn
 }
 
-function renderNodes(nodes) {
+function renderNodes(nodes, vp, lod) {
   const frag = document.createDocumentFragment()
+  let drawn = 0
   for (const n of nodes) {
     const p = S.layout.nodes[n.name] || { x: 0, y: 0 }
     const { w, h } = nodeSize(n)
+    if (!rectInView(vp, p.x, p.y, w, h)) continue
+    drawn++
     const st = simStateOf(n.name)
     const cls = ['gnode', 'kind-' + n.kind]
     if (st) cls.push('state-' + st)
@@ -265,17 +346,24 @@ function renderNodes(nodes) {
     const g = el('g', { class: cls.join(' '), transform: `translate(${p.x},${p.y})`, 'data-name': n.name })
     g.appendChild(el('rect', { class: 'node-box', x: 0, y: 0, width: w, height: h, rx: 10 }))
     g.appendChild(el('rect', { class: 'node-accent', x: 0, y: 0, width: 4, height: h, rx: 2 }))
-    // 三行分区（h=70）：标题 11–26 / name 30–41 / 徽标行 46–62，行间各留 4~5px
-    g.appendChild(el('text', { class: 'node-title', x: 14, y: 22 }, n.title || n.name))
-    g.appendChild(el('text', { class: 'node-name', x: 14, y: 38 }, n.name))
+    // LOD 0（缩得很小）：只画色块，文字全是糊的，白费性能
+    if (lod >= 1) {
+      // 三行分区（h=70）：标题 11–26 / name 30–41 / 徽标行 46–62，行间各留 4~5px
+      g.appendChild(el('text', { class: 'node-title', x: 14, y: 22 }, n.title || n.name))
+    }
+    if (lod >= 2) {
+      g.appendChild(el('text', { class: 'node-name', x: 14, y: 38 }, n.name))
+    }
 
     // 徽标：触发词数 / 路径数(OR) / 禁忌数
     const badges = []
-    if (n.trigger && n.trigger.length) badges.push(n.trigger.length + '词')
-    if (n.negate && n.negate.length) badges.push('否' + n.negate.length)
-    if (n.needs.length > 1) badges.push(n.needs.length + '路径')
-    else if (n.needs.length === 1) badges.push(n.needs[0].length + '条件')
-    if (n.contraindications && n.contraindications.length) badges.push('禁忌' + n.contraindications.length)
+    if (lod >= 2) {
+      if (n.trigger && n.trigger.length) badges.push(n.trigger.length + '词')
+      if (n.negate && n.negate.length) badges.push('否' + n.negate.length)
+      if (n.needs.length > 1) badges.push(n.needs.length + '路径')
+      else if (n.needs.length === 1) badges.push(n.needs[0].length + '条件')
+      if (n.contraindications && n.contraindications.length) badges.push('禁忌' + n.contraindications.length)
+    }
     const badgeH = 16
     const badgeY = h - 24
     let bx = 14
@@ -286,7 +374,7 @@ function renderNodes(nodes) {
       bx += bw + 5
     }
 
-    if (st) {
+    if (st && lod >= 1) {
       const label = st === 'yes' ? '是' : (st === 'no' ? '否' : '未知')
       g.appendChild(el('text', {
         class: 'node-state', x: w - 12, y: badgeY + 11.5, 'text-anchor': 'end',
@@ -299,14 +387,17 @@ function renderNodes(nodes) {
       g.appendChild(el('circle', { class: 'dirty-dot', cx: w - 7, cy: 7, r: 4.5 }))
     }
 
-    // 端口
-    g.appendChild(el('circle', { class: 'port port-in', cx: 0, cy: h / 2, r: 6, 'data-port': 'in', 'data-name': n.name }))
-    g.appendChild(el('circle', { class: 'port port-out', cx: w, cy: h / 2, r: 6, 'data-port': 'out', 'data-name': n.name }))
+    // 端口（只有放大到能点得着时才画）
+    if (lod >= 2) {
+      g.appendChild(el('circle', { class: 'port port-in', cx: 0, cy: h / 2, r: 6, 'data-port': 'in', 'data-name': n.name }))
+      g.appendChild(el('circle', { class: 'port port-out', cx: w, cy: h / 2, r: 6, 'data-port': 'out', 'data-name': n.name }))
+    }
 
     frag.appendChild(g)
   }
   layerNodes.innerHTML = ''
   layerNodes.appendChild(frag)
+  return drawn
 }
 
 /**
@@ -388,12 +479,19 @@ function renderLegend(nodes) {
   layerOverlay.appendChild(g)
 }
 
+let lastMinimapKey = ''
+
 function renderMinimap(nodes) {
   if (!minimapSvg) return
   const b = bounds(nodes)
   const pad = 20
   const w = b.x1 - b.x0 + pad * 2
   const h = b.y1 - b.y0 + pad * 2
+  // 小地图只有在布局或筛选变了才需要重画；单纯平移缩放不用（只更新那个视口方框）
+  const key = [Math.round(w), Math.round(h), visible.size,
+    S.kindFilter.size, S.flagFilter.size, S.search || '', S.onlyIssues ? 1 : 0].join(',')
+  if (key === lastMinimapKey) { updateMinimapViewport(); return }
+  lastMinimapKey = key
   minimapSvg.setAttribute('viewBox', `${b.x0 - pad} ${b.y0 - pad} ${w} ${h}`)
   const frag = document.createDocumentFragment()
   for (const n of nodes) {
@@ -447,13 +545,22 @@ export function render() {
       emit('layout-filled')
     }
     computeVisible()
-    renderEdges(nodes)
-    renderNodes(nodes)
+    const vp = renderOpts.cull ? viewportWorld() : { x0: -1e9, y0: -1e9, x1: 1e9, y1: 1e9 }
+    const lod = renderOpts.lod ? levelOfDetail() : 2
+    const drawnEdges = lod === 0 ? 0 : renderEdges(nodes, vp, lod)
+    const drawnNodes = renderNodes(nodes, vp, lod)
     renderLegend(nodes)
     renderMinimap(nodes)
     applyView()
+    lastCullKey = cullKeyNow()
     const sc = document.getElementById('list-count')
-    if (sc) sc.textContent = visible.size === nodes.length ? (nodes.length + ' 个') : (visible.size + ' / ' + nodes.length)
+    if (sc) {
+      const base = visible.size === nodes.length ? (nodes.length + ' 个') : (visible.size + ' / ' + nodes.length)
+      // 把「实际画了多少」也显示出来 —— 卡不卡一眼能看出来
+      sc.textContent = base + '（绘制 ' + drawnNodes + ' 节点 / ' +
+        (lod === 0 ? '缩得太小，暂不画连线' : drawnEdges + ' 连线') +
+        (lod < 2 ? ' · LOD' + lod : '') + '）'
+    }
   })
 }
 
@@ -583,7 +690,16 @@ export function initCanvas() {
         S.layout.nodes[d.name] = { x: Math.round(w.x + d.dx), y: Math.round(w.y + d.dy) }
       }
       S.layoutDirty = true
-      render()
+      // 拖动时**只改被拖节点的 transform**，不重建整张图。
+      // 原来这里每帧调 render()，一次就是 1.8 万个 SVG 元素，所以一拖就卡。
+      // 连线在松手后统一重画（拖动过程中线会短暂"跟不上"，换来的是能流畅拖动）。
+      for (const d of dragOffsets) {
+        const g = layerNodes.querySelector(`g[data-name="${cssEsc(d.name)}"]`)
+        if (g) {
+          const p = S.layout.nodes[d.name]
+          g.setAttribute('transform', `translate(${p.x},${p.y})`)
+        }
+      }
       return
     }
     if (mode === 'link' && linkPath) {
@@ -641,6 +757,8 @@ export function initCanvas() {
       marqueeEl.setAttribute('height', 0)
     }
     if (mode === 'pan') svg.style.cursor = space ? 'grab' : ''
+    // 拖节点松手后统一重建一次：拖动过程中只挪了节点本身，连线还是旧位置
+    if (mode === 'drag' && moved) render()
     mode = null
     start = null
   })
