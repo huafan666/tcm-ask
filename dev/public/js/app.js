@@ -111,10 +111,10 @@ function wireHooks() {
 
   // ------------------------------------------------------------
   // 就地建节点（Blender 式）：双击空白 / 连线拖到空白
-  // 复用「新建节点」弹窗，种类在里面选，位置取鼠标落点
+  // 双击空白先给一个选择：把已有节点搬过来，或者在这里新建
   // ------------------------------------------------------------
   hooks.onCreateAt = (world, clientX, clientY) => {
-    showNewNodeDialog({ world })
+    showSpotDialog({ world })
   }
 
   hooks.onLinkEmptyDrop = (from, world, pol, clientX, clientY) => {
@@ -524,6 +524,122 @@ async function doShowSource(name) {
     if (!r.ok) { toast(r.error || '读取失败', 'err'); return }
     showSourceDialog(r.file + '　（' + name + '）', r.source)
   } catch (e) { toast(e.message, 'err') }
+}
+
+// ------------------------------------------------------------
+// 双击空白处的「放置点」：把已有节点搬过来，或在这里新建
+// ------------------------------------------------------------
+// 起因：节点多了以后，想编辑某个远处的节点，得先在一大片图里找到它、再拖过来。
+// 现在双击空白就能搜到它、直接落到光标位置。
+//
+// 注意：这里搬的只是**画布坐标**（S.layout.nodes），不改插件文件内容；
+// 布局要落盘还是走原来的 Ctrl+S。
+function showSpotDialog(opts) {
+  const o = opts || {}
+  const world = o.world || { x: 0, y: 0 }
+  const LIMIT = 40
+
+  const m = openModal({
+    title: '在这个位置…',
+    width: 'min(720px,95vw)',
+    body: `<div class="modal-note">
+        把一个已有节点<b>搬到这里</b>（只改画布位置，不动插件文件），或者在这里<b>新建</b>一个。
+      </div>
+      <div class="form-row"><div class="form-label">找已有节点（标题 / name / 触发词都行）</div>
+        <input class="input" id="sp-q" placeholder="输入关键词…" autocomplete="off"></div>
+      <div class="hint" id="sp-hint"></div>
+      <div class="node-list" id="sp-list" style="max-height:min(46vh,380px);overflow:auto;margin-top:6px"></div>
+      <div class="form-row" style="margin-top:16px"><div class="form-label">或者在这里新建</div>
+        <div class="radio-row" id="sp-new">
+          <button class="btn btn-ghost" data-kind="symptom">症状</button>
+          <button class="btn btn-ghost" data-kind="pulse">脉象</button>
+          <button class="btn btn-ghost" data-kind="summary">证候</button>
+          <button class="btn btn-ghost" data-kind="formula">方剂</button>
+        </div></div>`,
+    buttons: [{ label: '关闭', onClick: c => c() }]
+  })
+
+  const q = m.body.querySelector('#sp-q')
+  const list = m.body.querySelector('#sp-list')
+  const hint = m.body.querySelector('#sp-hint')
+  let shown = []
+
+  const paintList = () => {
+    const key = q.value.trim().toLowerCase()
+    const all = allNodes().filter(n => {
+      if (!key) return true
+      return (n.title || '').toLowerCase().includes(key) ||
+        (n.name || '').toLowerCase().includes(key) ||
+        (n.trigger || []).some(k => k.toLowerCase().includes(key))
+    })
+    // 有关键词时按「标题完全相等 → 标题开头 → 其余」排，方便回车选中第一个
+    if (key) {
+      const score = n => {
+        const t = (n.title || '').toLowerCase()
+        if (t === key) return 0
+        if (t.startsWith(key)) return 1
+        if (t.includes(key)) return 2
+        return 3
+      }
+      all.sort((a, b) => score(a) - score(b) || String(a.title).localeCompare(String(b.title), 'zh'))
+    }
+    shown = all.slice(0, LIMIT)
+    list.innerHTML = shown.map((n, i) => {
+      const badge = []
+      if (n.needs.length > 1) badge.push(n.needs.length + '路径')
+      else if (n.needs.length === 1) badge.push(n.needs[0].length + '条件')
+      if (n.trigger && n.trigger.length) badge.push(n.trigger.length + '词')
+      return `<div class="node-item kind-${n.kind} ${i === 0 ? 'active' : ''}" data-name="${esc(n.name)}">
+        <span class="dot"></span>
+        <span class="ni-title">${esc(n.title)}</span>
+        <span class="ni-name">${esc(n.name)}</span>
+        <span class="ni-badges">
+          <span class="mini-badge">${esc(KIND_LABEL[n.kind] || n.kind)}</span>
+          ${badge.slice(0, 2).map(b => `<span class="mini-badge">${esc(b)}</span>`).join('')}
+        </span>
+      </div>`
+    }).join('') || '<div class="hint" style="padding:8px 6px">没有匹配的节点</div>'
+
+    hint.textContent = all.length > LIMIT
+      ? `匹配 ${all.length} 个，只显示前 ${LIMIT} 个 —— 再输点关键词缩小范围`
+      : (all.length ? `匹配 ${all.length} 个` : '')
+
+    list.querySelectorAll('.node-item').forEach(it => {
+      it.addEventListener('click', () => placeNode(it.dataset.name))
+    })
+  }
+
+  const placeNode = name => {
+    const n = node(name)
+    if (!n) return
+    S.layout.nodes[name] = { x: Math.round(world.x), y: Math.round(world.y) }
+    S.layoutDirty = true
+    S.sel = new Set([name])
+    S.selEdge = null
+    m.close()
+    render()
+    refreshRight()
+    renderList()          // 左栏列表的选中态跟着变（这是模块级的那个 renderList）
+    toast(`已把「${n.title}」搬到这里（只改画布位置，Ctrl+S 才落盘）`, 'ok', 5000)
+  }
+
+  q.addEventListener('input', paintList)
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.stopPropagation()
+      if (shown.length) placeNode(shown[0].name)
+    }
+  })
+
+  m.body.querySelector('#sp-new').querySelectorAll('button[data-kind]').forEach(b => {
+    b.addEventListener('click', () => {
+      m.close()
+      showNewNodeDialog({ world, kind: b.dataset.kind })
+    })
+  })
+
+  paintList()
+  setTimeout(() => q.focus(), 30)
 }
 
 // ------------------------------------------------------------
