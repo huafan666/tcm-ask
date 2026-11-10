@@ -495,6 +495,58 @@ const url = 'file:///' + path.join(__dirname, 'public', 'js', 'mech.js').replace
     })
   }
 
+  console.log('\n--- 9. 机体状态快照（正常 → 病态 → 药后） ---')
+  {
+    const tabSim = stubEl('mech-tab-sim')
+    const clickAt = (host, ds) => {
+      const el = new El('div')
+      for (const k of Object.keys(ds)) el.setAttribute('data-' + k, String(ds[k]))
+      fireEl(host, 'click', mouseEv(el))
+    }
+
+    ok('示例自带的四个状态都列出来了', () => {
+      assert(example.scenarios && example.scenarios.length === 4,
+        '示例里只有 ' + ((example.scenarios || []).length) + ' 个状态')
+      for (const s of example.scenarios) {
+        assert(tabSim.innerHTML.includes(s.name), '面板上没有状态「' + s.name + '」')
+      }
+    })
+
+    ok('切到「寒邪袭表」→ 画布变成病态', () => {
+      const scn = example.scenarios.find(s => s.name === '寒邪袭表')
+      clickAt(tabSim, { scn: scn.id })
+      const bad = stubEl('layer-nodes').children.filter(g => g.classList.contains('sim-abnormal'))
+      assert(bad.length > 0, '切过去之后没有任何节点异常')
+      assert(tabSim.innerHTML.includes('寒邪袭表'), '状态没高亮')
+    })
+
+    ok('切到「麻黄汤后」→ 异常被扭回来（画布上异常节点变少）', () => {
+      const sick = stubEl('layer-nodes').children.filter(g => g.classList.contains('sim-abnormal')).length
+      const scn = example.scenarios.find(s => s.name === '麻黄汤后')
+      clickAt(tabSim, { scn: scn.id })
+      const after = stubEl('layer-nodes').children.filter(g => g.classList.contains('sim-abnormal')).length
+      assert(after < sick, `病态 ${sick} 个异常 → 药后 ${after} 个，没扭回来`)
+    })
+
+    ok('出现并排对比表，且列出有差异的节点', () => {
+      assert(tabSim.innerHTML.includes('状态对比'), '没有对比表')
+      assert(tabSim.innerHTML.includes('腠理开合'), '对比表里没有腠理')
+      assert(tabSim.innerHTML.includes('cmp-up'), '没有「扭转回来」的 ↑ 标记')
+    })
+
+    ok('四个状态齐全时，对比表每行是 4 列', () => {
+      const m = /class="cmp-row cmp-head">([\s\S]*?)<\/div>/.exec(tabSim.innerHTML)
+      assert(m, '读不到表头')
+      const cols = (m[1].match(/cmp-cell/g) || []).length
+      assert(cols === example.scenarios.length, '表头 ' + cols + ' 列，应该是 ' + example.scenarios.length)
+    })
+
+    ok('复位不影响已经存下来的状态', () => {
+      clickAt(tabSim, { act: 'reset' })
+      assert(tabSim.innerHTML.includes('机体正常'), '复位把状态弄丢了')
+    })
+  }
+
   console.log('\n============================================')
   console.log(`集成测试：${pass} 通过，${failures.length} 失败`)
   if (failures.length) {

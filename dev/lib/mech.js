@@ -26,7 +26,7 @@ const KINDS = ['event', 'factor', 'drug', 'formula']
 const LOGICS = ['necessary', 'possible', 'promote', 'inhibit', 'treat']
 
 function blankGraph() {
-  return { version: 1, updatedAt: '', nodes: [], edges: [], view: { k: 1, x: 0, y: 0 } }
+  return { version: 1, updatedAt: '', nodes: [], edges: [], scenarios: [], view: { k: 1, x: 0, y: 0 } }
 }
 
 function str(v, max) {
@@ -113,7 +113,39 @@ function normalize(input) {
       // 可计算的禁忌：guardNode 处于 guardState 时，这条边不成立
       guardNode: str(raw.guardNode, 40).trim(),
       guardState: str(raw.guardState, 60).trim(),
+      // 主作用 / 副作用（麻黄开毛孔是主作用，伤津是副作用）
+      sideEffect: !!raw.sideEffect,
       note: str(raw.note, 2000)
+    })
+  }
+
+  // ---------- 状态快照 ----------
+  // 一个快照 = 一次推演的完整输入（假设 + 观测 + 用药）。
+  // 「正常 / 病态 / 药后」就是三个快照，切一下就能看出状态被扭转了。
+  const scenarios = []
+  for (const raw of Array.isArray(src.scenarios) ? src.scenarios : []) {
+    if (!raw || typeof raw !== 'object') continue
+    const name = str(raw.name, 40).trim()
+    if (!name) continue
+    const inject = []
+    for (const i of Array.isArray(raw.inject) ? raw.inject : []) {
+      const id = str(i && i.id, 40)
+      if (!seen.has(id)) continue
+      inject.push({ id, state: str(i && i.state, 60).trim() })
+    }
+    const observe = {}
+    const rawObs = raw.observe && typeof raw.observe === 'object' ? raw.observe : {}
+    for (const k of Object.keys(rawObs)) {
+      if (!seen.has(k)) continue
+      const v = String(rawObs[k])
+      if (v === 'abnormal' || v === 'normal') observe[k] = v
+    }
+    const drugs = (Array.isArray(raw.drugs) ? raw.drugs : [])
+      .map(d => str(d, 40)).filter(d => seen.has(d))
+    scenarios.push({
+      id: str(raw.id, 40).trim() || ('s' + (scenarios.length + 1)),
+      name, inject, observe, drugs,
+      note: str(raw.note, 400)
     })
   }
 
@@ -126,6 +158,7 @@ function normalize(input) {
     updatedBy: str(src.updatedBy, 60),
     nodes,
     edges,
+    scenarios,
     view: { k: Math.min(3, Math.max(0.15, num(v.k, 1))), x: num(v.x, 0), y: num(v.y, 0) }
   }
 }

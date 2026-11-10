@@ -61,7 +61,7 @@ console.log('--- 1. normalize 会清掉坏数据 ---')
 console.log('\n--- 2. 麻黄汤示例 ---')
 const ex = mech.loadExample('mahuang_tang')
 ok('节点数 16', ex.nodes.length === 16, String(ex.nodes.length))
-ok('边数 16', ex.edges.length === 16, String(ex.edges.length))
+ok('边数 18', () => eq('18 条边（含两条副作用/护津的干预边）', ex.edges.length, 18))
 
 const nodeIds = new Set(ex.nodes.map(n => n.id))
 const badEdges = ex.edges.filter(e => !nodeIds.has(e.from) || !nodeIds.has(e.to))
@@ -150,6 +150,54 @@ console.log('\n--- 4. 保存 / 重新读取 ---')
     try { fs.unlinkSync(tmpFile) } catch (_) {}
   }
   ok('临时文件已清理', !fs.existsSync(tmpFile))
+}
+
+// ---------- 5. 状态快照 ----------
+console.log('\n--- 5. 状态快照（正常 / 病态 / 药后） ---')
+{
+  ok('示例自带状态', () => eq('4 个状态', (ex.scenarios || []).length, 4))
+  ok('状态名是那三个关键状态', () => {
+    const names = (ex.scenarios || []).map(s => s.name)
+    for (const want of ['机体正常', '寒邪袭表', '麻黄汤后']) {
+      if (!names.some(n => n.includes(want))) throw new Error('缺状态「' + want + '」，实际：' + names.join('、'))
+    }
+  })
+  ok('每个状态引用的节点 / 药都存在', () => {
+    const ids = new Set(ex.nodes.map(n => n.id))
+    for (const s of ex.scenarios || []) {
+      for (const i of s.inject) if (!ids.has(i.id)) throw new Error(`「${s.name}」注入了不存在的 ${i.id}`)
+      for (const k of Object.keys(s.observe)) if (!ids.has(k)) throw new Error(`「${s.name}」观测了不存在的 ${k}`)
+      for (const d of s.drugs) if (!ids.has(d)) throw new Error(`「${s.name}」用了不存在的药 ${d}`)
+    }
+  })
+  ok('「机体正常」是空的（什么都不注入）', () => {
+    const s = ex.scenarios.find(x => x.name === '机体正常')
+    eq('inject / drugs 都为空',
+      [s.inject.length, s.drugs.length, Object.keys(s.observe).length], [0, 0, 0])
+  })
+  ok('悬空引用会被 normalize 丢掉', () => {
+    const g = mech.normalize({
+      nodes: [{ id: 'a', title: 'A', states: ['常态', '异常'] }],
+      edges: [],
+      scenarios: [{ name: 'x', inject: [{ id: 'ghost' }, { id: 'a' }], observe: { ghost: 'abnormal' }, drugs: ['ghost', 'a'] }]
+    })
+    eq('注入只剩真实的那个', g.scenarios[0].inject.length, 1)
+    eq('观测丢掉悬空的', Object.keys(g.scenarios[0].observe).length, 0)
+    eq('用药只剩真实的那个', g.scenarios[0].drugs.length, 1)
+  })
+  ok('保存往返保留状态', () => {
+    const os = require('node:os')
+    const tmp = path.join(os.tmpdir(), 'mech-scn-' + Date.now() + '.json')
+    try {
+      mech.save(ex, { file: tmp })
+      const back = mech.load(tmp)
+      eq('状态数一致', back.scenarios.length, ex.scenarios.length)
+      eq('名字一致', back.scenarios.map(s => s.name), ex.scenarios.map(s => s.name))
+      eq('用药一致', back.scenarios[2].drugs, ex.scenarios[2].drugs)
+    } finally {
+      try { fs.unlinkSync(tmp) } catch (_) {}
+    }
+  })
 }
 
 console.log('\n============================================')

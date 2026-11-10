@@ -104,7 +104,9 @@ const S = {
     inject: [],                   // [{ id, state }]  假设
     observe: {},                  // id -> 'abnormal'|'normal'|'unknown'
     drugs: new Set()              // 已勾选的方 / 药
-  }
+  },
+  scenarios: [],                  // 状态快照：[{ id, name, inject, observe, drugs }]
+  activeScn: ''                   // 当前套用的是哪个快照（只用于高亮）
 }
 
 let nodeMap = new Map()
@@ -192,6 +194,13 @@ function adopt(g) {
   // 换了图，旧推演结果就没意义了
   S.sim = null
   S.simCfg = { inject: [], observe: {}, drugs: new Set() }
+  S.scenarios = (g.scenarios || []).map(x => ({
+    id: x.id, name: x.name, note: x.note || '',
+    inject: (x.inject || []).map(i => ({ id: i.id, state: i.state || '' })),
+    observe: Object.assign({}, x.observe || {}),
+    drugs: (x.drugs || []).slice()
+  }))
+  S.activeScn = ''
   indexNodes()
 }
 
@@ -364,8 +373,10 @@ function render() {
   for (const n of S.nodes) {
     if (!inView(n, vp)) continue
     const st = nodeStyle(n)
-    // 在推演时，画布显示的是「推演出来的状态」，不是手工挂的那个
-    const simS = S.sim ? (S.sim.base.status[n.id] || null) : null
+    // 在推演时，画布显示的是「推演出来的状态」，不是手工挂的那个。
+    // 勾了药就看用药后（after），没勾就看现状（base）——不然后者会把药的效果盖掉。
+    const simRun = S.sim ? (S.sim.after || S.sim.base) : null
+    const simS = simRun ? (simRun.status[n.id] || null) : null
     const shownState = simS ? simS.state : n.state
     const abnormal = shownState !== n.states[0]
     const dim = highlighted && !highlighted.has(n.id)
@@ -827,6 +838,14 @@ function edgeForm(e) {
       <div class="mech-logics">${pills}</div>
     </div>
 
+    ${e.logic === 'treat' ? `
+    <div class="mf-sec">
+      <div class="mf-sec-head"><span>这是主作用还是副作用</span></div>
+      <label class="mf-inline"><input type="checkbox" data-f="sideEffect"${e.sideEffect ? ' checked' : ''}>
+        副作用（药把某个节点推到了不利的一侧，比如麻黄伤津）</label>
+      <div class="mf-mono">副作用也是药的作用，一样生效；标出来是为了让人看见「哪味药在对冲它」。</div>
+    </div>` : ''}
+
     <div class="mf">
       <div class="mf-label">源头处于这个状态才触发<span class="mf-hint">不填＝任意异常态都触发</span></div>
       <select data-f="fromState">${opts(fromStates, e.fromState)}</select>
@@ -960,9 +979,127 @@ function runSim() {
   renderSim()
 }
 
+// ---- 状态快照 ----------------------------------------------------
+// 一个快照 = 一次推演的完整输入（假设 + 观测 + 用药）。
+// 「正常 / 寒邪袭表 / 麻黄汤后」就是三个快照，并排一看就知道状态被扭转了。
+
+function scenarioOf(id) { return S.scenarios.find(s => s.id === id) || null }
+
+function runScenario(scn) {
+  return simulate({ nodes: S.nodes, edges: S.edges }, {
+    inject: scn.inject || [],
+    observe: Object.keys(scn.observe || {}).map(id => ({ id, value: scn.observe[id] })),
+    drugs: scn.drugs || [],
+    lockObservations: false
+  })
+}
+
+function applyScenario(id) {
+  const scn = scenarioOf(id)
+  if (!scn) return
+  S.simCfg = {
+    inject: scn.inject.map(i => ({ id: i.id, state: i.state || '' })),
+    observe: Object.assign({}, scn.observe),
+    drugs: new Set(scn.drugs)
+  }
+  S.activeScn = id
+  runSim()
+  toast('切到状态「' + scn.name + '」')
+}
+
+function saveCurrentAsScenario() {
+  const name = (window.prompt('把这个机体状态叫什么？（例如：寒邪袭表 / 麻黄汤后）') || '').trim()
+  if (!name) return
+  const scn = {
+    id: uid('s'),
+    name: name.slice(0, 40),
+    inject: S.simCfg.inject.map(i => ({ id: i.id, state: i.state || '' })),
+    observe: Object.assign({}, S.simCfg.observe),
+    drugs: [...S.simCfg.drugs]
+  }
+  // 同名就覆盖，避免存出一堆重名状态
+  const old = S.scenarios.findIndex(s => s.name === scn.name)
+  if (old >= 0) { scn.id = S.scenarios[old].id; S.scenarios[old] = scn }
+  else S.scenarios.push(scn)
+  S.activeScn = scn.id
+  setDirty(true)
+  renderSim()
+  toast('已存为状态「' + scn.name + '」' + (S.scenarios.length >= 2 ? '，可以并排对比了' : ''), 'ok')
+}
+
+function deleteScenario(id) {
+  const scn = scenarioOf(id)
+  if (!scn) return
+  if (!window.confirm('删掉状态「' + scn.name + '」？')) return
+  S.scenarios = S.scenarios.filter(s => s.id !== id)
+  if (S.activeScn === id) S.activeScn = ''
+  setDirty(true)
+  renderSim()
+}
+
+function scenarioBar() {
+  const btns = S.scenarios.map(s => `<button class="scn${S.activeScn === s.id ? ' on' : ''}"
+      data-scn="${esc(s.id)}" title="切到这个状态（${s.inject.length} 个假设 / ${s.drugs.length} 味药）">
+      ${esc(s.name)}</button>`).join('')
+  return `<div class="mf-sec">
+    <div class="mf-sec-head"><span>机体状态</span>
+      <span class="mf-mono">${S.scenarios.length ? '点一下切过去' : '先存一个'}</span></div>
+    <div class="scn-bar">
+      ${btns}
+      <button class="scn scn-add" data-act="save-scn">＋ 把当前存成状态</button>
+    </div>
+    ${S.scenarios.length >= 2 ? '' :
+      '<div class="mf-mono">状态 = 一组「假设 + 观测 + 用药」。存出两个以上，下面就会出现并排对比：正常 → 病态 → 药后。</div>'}
+  </div>`
+}
+
+/** 并排对比：每个状态跑一遍推演，只列取值有差异的节点 */
+function scenarioCompare() {
+  if (S.scenarios.length < 2) return ''
+  const runs = S.scenarios.map(s => runScenario(s))
+  const rows = []
+  for (const n of S.nodes) {
+    const vals = runs.map(r => (r.status[n.id] ? r.status[n.id].state : n.states[0]))
+    if (vals.every(v => v === vals[0])) continue
+    rows.push({ n, vals })
+  }
+  if (!rows.length) {
+    return `<div class="mf-sec"><div class="mf-sec-head"><span>状态对比</span></div>
+      <div class="mf-mono">这几个状态下所有节点的取值完全一样——它们其实是同一个状态。</div></div>`
+  }
+
+  const head = `<div class="cmp-row cmp-head">
+    <span class="cmp-name">节点</span>
+    ${S.scenarios.map(s => `<span class="cmp-cell">${esc(s.name)}<button class="mf-del" data-del-scn="${esc(s.id)}" title="删掉这个状态">✕</button></span>`).join('')}
+  </div>`
+
+  const body = rows.map(({ n, vals }) => {
+    const cells = vals.map((v, i) => {
+      const normal = v === n.states[0]
+      // 跟上一个状态比：异常→正常 是「扭转回来了」，正常→异常 是「扭转出去/副作用」
+      let mark = ''
+      if (i > 0) {
+        const prevNormal = vals[i - 1] === n.states[0]
+        if (!prevNormal && normal) mark = '<i class="cmp-up" title="被扭转回来了">↑</i>'
+        else if (prevNormal && !normal) mark = '<i class="cmp-down" title="变成了异常（药把它推到不利的一侧？）">↓</i>'
+      }
+      return `<span class="cmp-cell ${normal ? 'v-ok' : 'v-bad'}">${esc(v)}${mark}</span>`
+    }).join('')
+    return `<div class="cmp-row"><span class="cmp-name">${esc(n.title)}</span>${cells}</div>`
+  }).join('')
+
+  return `<div class="mf-sec">
+    <div class="mf-sec-head"><span>状态对比</span>
+      <span class="mf-mono">${rows.length} 个节点有变化 / 共 ${S.nodes.length}</span></div>
+    <div class="cmp">${head}${body}</div>
+    <div class="mf-mono">↑ 表示比上一个状态扭回常态，↓ 表示被推到了异常。只列有差异的节点。</div>
+  </div>`
+}
+
 function resetSim() {
   S.sim = null
   S.simCfg = { inject: [], observe: {}, drugs: new Set() }
+  S.activeScn = ''
   render()
   renderSim()
 }
@@ -1005,6 +1142,8 @@ function renderSim() {
     `<option value="${esc(n.id)}">${esc(n.title)}${n.observable ? '（观）' : ''}</option>`).join('')
 
   tabSim.innerHTML = `<div class="mech-insp">
+    ${scenarioBar()}
+
     <div class="mf-sec">
       <div class="mf-sec-head"><span>① 假设：注入一个异常事件</span><span class="mf-mono">起点的错</span></div>
       <select id="sim-inject-node">${nodeOpts}</select>
@@ -1035,6 +1174,8 @@ function renderSim() {
       '② 把病人说的情况填上；③ 需要的话勾一个方。<br><br>推演会按<b>轮次</b>把异常一层层传下去，' +
       '轮次就是生理过程的先后顺序。'
     )}
+
+    ${scenarioCompare()}
   </div>`
 
   syncInjectStateOptions()
@@ -1053,6 +1194,8 @@ function syncInjectStateOptions() {
 
 function renderSimResult() {
   const r = S.sim
+  // 勾了药就看「用药后」那一遍；没勾就看现状
+  const shown = r.after || r.base
   const parts = []
 
   // ---- 矛盾 ----
@@ -1066,10 +1209,11 @@ function renderSimResult() {
   }
 
   // ---- 轮次时间线 ----
+  const drugsOn = [...S.simCfg.drugs].length > 0
   parts.push(`<div class="mf-sec">
-    <div class="mf-sec-head"><span>推演过程</span>
-      <span class="mf-mono">${r.rounds.length} 轮${r.converged ? '' : ' · 未收敛'}</span></div>
-    ${r.rounds.length ? r.rounds.map(rd => `<div class="sim-round">
+    <div class="mf-sec-head"><span>推演过程${drugsOn ? '（含用药）' : ''}</span>
+      <span class="mf-mono">${shown.rounds.length} 轮${shown.converged ? '' : ' · 未收敛'}</span></div>
+    ${shown.rounds.length ? shown.rounds.map(rd => `<div class="sim-round">
       <div class="sim-round-head">第 ${rd.round} 轮</div>
       ${rd.added.map(a => {
         const src = a.why && a.why.length
@@ -1081,7 +1225,10 @@ function renderSimResult() {
           ${src ? `<span class="mf-mono">${esc(src)}</span>` : ''}
         </div>`
       }).join('')}
-    </div>`).join('') : '<div class="mf-mono">全静——没有异常被推出来。这就是「正常」。</div>'}
+    </div>`).join('')
+      : (drugsOn
+        ? '<div class="mf-mono">全静——药把异常挡住了，一条都没被推出来。这就是「吃到正常」。</div>'
+        : '<div class="mf-mono">全静——没有异常被推出来。这就是「正常」。</div>')}
   </div>`)
 
   // ---- 观测对照 ----
@@ -1651,6 +1798,11 @@ tabEdge.addEventListener('input', ev => {
   if (!f || !S.sel || S.sel.t !== 'edge') return
   const e = S.edges.find(x => x.id === S.sel.id)
   if (!e) return
+  if (f === 'sideEffect') {
+    e.sideEffect = ev.target.checked
+    setDirty(true)
+    return
+  }
   e[f] = ev.target.value
   setDirty(true)
   render()
@@ -1703,6 +1855,12 @@ tabSim.addEventListener('change', ev => {
 })
 
 tabSim.addEventListener('click', ev => {
+  const delScn = ev.target.closest('[data-del-scn]')
+  if (delScn) { ev.stopPropagation(); deleteScenario(delScn.dataset.delScn); return }
+
+  const scnBtn = ev.target.closest('[data-scn]')
+  if (scnBtn) { applyScenario(scnBtn.dataset.scn); return }
+
   const obBtn = ev.target.closest('[data-ob]')
   if (obBtn) {
     const id = obBtn.dataset.ob
@@ -1738,6 +1896,7 @@ tabSim.addEventListener('click', ev => {
     return
   }
   if (a === 'run') { runSim(); return }
+  if (a === 'save-scn') { saveCurrentAsScenario(); return }
   if (a === 'reset') {
     resetSim()
     toast('已复位：全部回到常态')
@@ -1865,7 +2024,7 @@ $('btn-mech-example').addEventListener('click', async () => {
 $('btn-mech-export').addEventListener('click', () => {
   const data = JSON.stringify({
     version: 1, name: S.name, note: S.note,
-    nodes: S.nodes, edges: S.edges, view: S.view
+    nodes: S.nodes, edges: S.edges, scenarios: S.scenarios, view: S.view
   }, null, 2)
   const blob = new Blob([data], { type: 'application/json' })
   const a = document.createElement('a')
@@ -1934,6 +2093,7 @@ async function save() {
         note: S.note,
         nodes: S.nodes,
         edges: S.edges,
+        scenarios: S.scenarios,
         view: S.view
       }
     })
