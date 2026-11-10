@@ -221,6 +221,8 @@ const url = 'file:///' + path.join(__dirname, 'public', 'js', 'mech.js').replace
   console.log('=== 因果事件画布 · 交互集成测试（DOM 仿真，无浏览器）===\n')
 
   await import(url)
+  // 顶层写的是 export，所以这里能拿到命名导出；画布的路径识别单独测（见第 7 段）
+  const mod = await import(url)
   // boot() 里有两层 await，让出几个 tick 等它跑完
   for (let i = 0; i < 8; i++) await new Promise(r => setTimeout(r, 5))
 
@@ -359,6 +361,46 @@ const url = 'file:///' + path.join(__dirname, 'public', 'js', 'mech.js').replace
   ok('F 适应窗口不抛错', () => {
     fireWin('keydown', mouseEv(new El('div'), { key: 'f' }))
   })
+
+  console.log('\n--- 7. 开发端入口 /mech.html 不能被误当成平台 ---')
+  // 这里有个真实的坑：/mech.html 也以 '/mech' 开头，
+  // 早期用 startsWith('/mech') 判断，会把开发端的返回按钮错指到平台上才有的 /canvas/。
+  {
+    ok('导出了 adaptHostChrome（供测试直接喂路径）', () => {
+      assert(typeof mod.adaptHostChrome === 'function', '没有导出 adaptHostChrome')
+    })
+    const withPath = p => {
+      global.location.pathname = p
+      mod.adaptHostChrome()
+    }
+
+    withPath('/mech.html')
+    ok('开发端 /mech.html：返回按钮仍指插件画布', () => {
+      const b = stubEl('btn-goto-plugins')
+      assert(b.href === './index.html', 'href 变成了 ' + b.href)
+      assert(b.textContent === '插件画布', '文字变成了 ' + b.textContent)
+    })
+    ok('开发端 /mech.html：隐藏「平台首页」', () => {
+      assert(stubEl('btn-goto-home').classList.contains('hidden'), '平台首页没藏起来')
+    })
+    ok('开发端 /mech.html：标题不写平台', () => {
+      assert(stubEl('mech-host').textContent === '管理员', '实际是 ' + stubEl('mech-host').textContent)
+    })
+
+    withPath('/mech')
+    ok('平台 /mech（不带斜杠）也认得出是平台', () => {
+      assert(stubEl('btn-goto-plugins').href === '/canvas/', 'href 是 ' + stubEl('btn-goto-plugins').href)
+      assert(!stubEl('btn-goto-home').classList.contains('hidden'), '平台首页没亮出来')
+    })
+    withPath('/mech/')
+    ok('平台 /mech/ 认得出是平台', () => {
+      assert(stubEl('mech-host').textContent === '平台 · 管理员', '实际是 ' + stubEl('mech-host').textContent)
+    })
+    withPath('/')
+    ok('平台首页 / 上不当成画布页', () => {
+      assert(stubEl('btn-goto-plugins').href === './index.html', 'href 是 ' + stubEl('btn-goto-plugins').href)
+    })
+  }
 
   console.log('\n============================================')
   console.log(`集成测试：${pass} 通过，${failures.length} 失败`)

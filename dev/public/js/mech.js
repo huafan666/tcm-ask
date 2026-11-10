@@ -1577,19 +1577,30 @@ async function loadRefs() {
 //   dev 端      /mech.html   （本机开发用，旁边就是插件画布 index.html）
 //   平台管理员端 /mech/       （登录后进，旁边是 /canvas/ 条文画布）
 // 顶栏那个「回上一个画布」的按钮要跟着换地方。
-function adaptHostChrome() {
-  const pluginsBtn = $('btn-goto-plugins')
-  const homeBtn = $('btn-goto-home')
+//
+// 注意别用 startsWith('/mech') 判断——开发端自己的 /mech.html 也满足，
+// 会把按钮错指到平台上才有的 /canvas/。平台入口只有 /mech 和 /mech/… 两种。
+// 导出它只为了测试能直接喂不同的 pathname 进来（见 dev/mech-uitest.js）。
+export function adaptHostChrome() {
   const pathname = typeof location !== 'undefined' ? String(location.pathname || '') : ''
-  if (pathname.indexOf('/mech') !== 0) return
+  const onPlatform = pathname === '/mech' || pathname.indexOf('/mech/') === 0
+
+  const pluginsBtn = $('btn-goto-plugins')
   if (pluginsBtn) {
-    pluginsBtn.href = '/canvas/'
-    pluginsBtn.textContent = '条文画布'
-    pluginsBtn.title = '回到条文画布（医生 / 管理员工作台）'
+    if (onPlatform) {
+      pluginsBtn.href = '/canvas/'
+      pluginsBtn.textContent = '条文画布'
+      pluginsBtn.title = '回到条文画布（医生 / 管理员工作台）'
+    } else {
+      pluginsBtn.href = './index.html'
+      pluginsBtn.textContent = '插件画布'
+      pluginsBtn.title = '回到插件画布'
+    }
   }
-  if (homeBtn) homeBtn.classList.remove('hidden')
-  const badge = $('mech-host')
-  if (badge) badge.textContent = '平台 · 管理员'
+  const homeBtn = $('btn-goto-home')
+  if (homeBtn) homeBtn.classList.toggle('hidden', !onPlatform)
+  const host = $('mech-host')
+  if (host) host.textContent = onPlatform ? '平台 · 管理员' : '管理员'
 }
 
 async function boot() {
