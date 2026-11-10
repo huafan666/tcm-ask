@@ -128,15 +128,50 @@
 | 项 | 位置 / 值 |
 |---|---|
 | 开发端服务 | `dev/server.js`，只监听 `127.0.0.1:3090`（`DEV_PORT` 可改） |
-| 页面 | `dev/public/` （`index.html` / `style.css` / `js/*`，纯原生 ES module，无 CDN） |
+| 插件画布页面 | `dev/public/index.html` + `style.css` + `js/*`（纯原生 ES module，无 CDN） |
+| 因果事件画布页面 | `dev/public/mech.html` + `mech.css` + `js/mech.js`（同一个服务，另一份数据） |
 | 布局文件 | `plugins/.layout.json`（只存坐标，不污染插件数据） |
-| 备份 | `dev/.backups/<时间戳>/` |
+| 备份 | `dev/.backups/<时间戳>/`（插件画布）、`dev/.backups/mech/<时间戳>/`（机制网） |
 | 主服务 | `127.0.0.1:3088`（`PORT` 可改；开发端用 `MAIN_PORT` 指向它） |
 | 打包 | **`dev/` 永远不会进入 `dist`**（`打包.ps1` 只复制明确的文件清单，并额外清理 `.layout.json`） |
 
 ---
 
-## 七、自测与回归
+## 七、因果事件画布（`/mech.html`）
+
+另一个页面，另一份数据，和插件画布**互不影响**：
+
+```
+http://127.0.0.1:3090/mech.html
+```
+
+插件画布画的是 `plugins/*.js` 里那张 **needs 图**（证据 → 结论，用来诊断）；
+这个页面画的是 **机制网**（因 → 果，用来解释为什么会这样、药为什么管用）。
+两者的优化目标相反（一个要问得少，一个要说全），所以刻意分成两套。
+
+- 打开时是**空白画布**，双击空白处新建事件节点。
+- 顶栏「载入示例」会载入麻黄汤的 16 节点 / 16 边示范链，看完可以「清空」。
+- 数据存在 `data/mechanism/graph.json`，进 git，可 diff、可回溯。
+- 节点是多态的（「腠理」有 `开 / 闭塞` 两个值），边有五种逻辑
+  （必然 / 可能 / 助推 / 抑制 / 干预）——字段含义见 `data/mechanism/README.md`。
+- 节点可以打「观」（可观测，要挂到真实症状节点上）和「药」（药作用在它上面）两个标。
+  两个都打不上的**黑箱节点**照样能画，但左侧体检会点名——因为那种节点
+  无法被任何一份真实医案推翻。
+- 左侧「体检」会算出：黑箱节点、孤岛、可观测但没挂症状、关联节点不存在、
+  多因汇合却一条必然边都没有、干预节点没写打哪儿。
+
+接口（都只碰 `data/mechanism/`，绝不写 `plugins/`）：
+
+| 接口 | 作用 |
+|---|---|
+| `GET /api/mech/load` | 读当前画布 |
+| `GET /api/mech/example?id=mahuang_tang` | 读示例 |
+| `GET /api/mech/refs` | 现有症状 / 证候 / 方剂清单，供输入补全和锚定检查 |
+| `POST /api/mech/save` | 写回 `data/mechanism/graph.json`（先备份旧版本） |
+
+---
+
+## 八、自测与回归
 
 ```powershell
 node dev\selftest.js
@@ -145,17 +180,28 @@ node dev\selftest.js
 覆盖：插件解析、**无损回灌（必须 262/262 字节一致）**、定点改写、多路径 OR 往返、
 新文件生成可被 loader 接受、改名时的全局引用改写、结构问题统计（悬空引用 / 孤立症状 / 自相矛盾）。
 
-当前状态：**571 项断言全部通过**。
+当前状态：**1519 项断言全部通过**。
 
 另外原有的 7 个引擎测试（`test-mvp.js`、`test-yangming.js`、`test-jueyin.js`、`test-taiyin-shaoyin.js`、
 `test-undo.js`、`test-asker.js`、`test-hotreload.js`）仍可用 `node test-xxx.js` 单独跑，
 用来确认你的条文改动没有破坏既有判定。
 
-前端静态体检（不需要浏览器）：
+前端静态体检（不需要浏览器，覆盖 `index.html` 和 `mech.html` 两个页面）：
 
 ```powershell
 node dev\checkui.js
 ```
 
-检查 import/export 是否对得上、`getElementById` 用到的 id 是否都在 `index.html` 里、
-引用的静态资源是否存在——能在打开页面前就抓出大部分低级错误。
+检查 import/export 是否对得上、`getElementById` 用到的 id 是否存在于某个页面里、
+各页面引用的静态资源是否存在——能在打开页面前就抓出大部分低级错误。
+
+因果事件画布的两层自检：
+
+```powershell
+node dev\mech-test.js     # 数据层：normalize 防御、示例自洽、obsRef 锚定、保存往返
+node dev\mech-uitest.js   # 交互层：DOM 仿真跑一遍渲染/选中/拖拽/连线/换逻辑/保存
+```
+
+`mech-test.js` 会临时把示例写进 `data/mechanism/graph.json` 再还原，
+所以它跑完后你的空白画布不会被示例覆盖。
+

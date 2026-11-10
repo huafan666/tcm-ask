@@ -1,0 +1,1578 @@
+'use strict'
+// ============================================================
+// dev/public/js/mech.js
+// 因果事件画布（管理员）
+//
+// 这张图刻意和 plugins/ 的 needs 图完全分开：
+//
+//   needs 图      ：证据 ⇒ 结论，是「诊断索引」，为了少问问题
+//   这张图        ：因 ⇒ 果，是「机制网」，为了说清为什么会这样
+//
+// 所以这里的每一个节点都是**事件**，不是症状也不是方剂。症状是事件的
+// 一次观测（打「观」标），药是作用在事件上的算子（打「药」标）。
+// 既观测不到、也没有药作用在其上的节点（黑箱）照样能画，但会在左边的
+// 体检里被点名——因为那种节点无法被任何病例推翻。
+//
+// 数据落在 data/mechanism/graph.json，纯 JSON，进 git。
+// ============================================================
+
+const SVGNS = 'http://www.w3.org/2000/svg'
+const NODE_W = 168
+const NODE_H = 54
+
+// ---------- 节点类型 ----------
+const KINDS = [
+  { id: 'event', label: '事件', hint: '机制层的一个环节，多数不可观测' },
+  { id: 'factor', label: '起因', hint: '起始条件：六淫、体质、情志、误治…' },
+  { id: 'formula', label: '方', hint: '一组药合起来的干预' },
+  { id: 'drug', label: '药', hint: '单味药，作用在某个事件上' }
+]
+const KIND_LABEL = {}
+for (const k of KINDS) KIND_LABEL[k.id] = k.label
+
+// ---------- 边的逻辑（多逻辑的核心）----------
+// 「必然」和「可能」的区别，决定了这张网到底能不能当诊断用：
+//   必然边是排除器 —— 果不出现，因就可以划掉
+//   可能边只能是削弱 —— 果不出现，什么也说明不了
+// 一条链如果全是「可能」，它什么都能解释，也就什么都没说。
+const LOGICS = [
+  {
+    id: 'necessary', label: '必然', color: '#5eead4', dash: '', arrow: 'mk-necessary',
+    hint: '因成立，此果一定出现。果不出现 → 可反过来排除这个因'
+  },
+  {
+    id: 'possible', label: '可能', color: '#93a4b8', dash: '6 4', arrow: 'mk-possible',
+    hint: '因成立，此果可出现也可不出现。果不出现，不能反推'
+  },
+  {
+    id: 'promote', label: '助推', color: '#fbbf24', dash: '2 4', arrow: 'mk-promote',
+    hint: '让此果更重、更难退'
+  },
+  {
+    id: 'inhibit', label: '抑制', color: '#f87171', dash: '7 3 2 3', arrow: 'mk-inhibit',
+    hint: '压制此果。用来解释「该出现的却没出现」'
+  },
+  {
+    id: 'treat', label: '干预', color: '#34d399', dash: '9 4', arrow: 'mk-treat', start: 'mk-treat-start',
+    hint: '药作用于此节点，把它推回常态'
+  }
+]
+const LOGIC_BY_ID = {}
+for (const l of LOGICS) LOGIC_BY_ID[l.id] = l
+
+// ---------- DOM ----------
+function $(id) { return document.getElementById(id) }
+
+const svg = $('mech-canvas')
+const root = $('mech-root')
+const layerEdges = $('layer-edges')
+const layerNodes = $('layer-nodes')
+const layerOverlay = $('layer-overlay')
+const modalHost = $('modal-host')
+const modal = $('modal')
+const toastHost = $('toast-host')
+const tabNode = $('mech-tab-node')
+const tabEdge = $('mech-tab-edge')
+const tabLegend = $('mech-tab-legend')
+
+// ---------- 状态 ----------
+const S = {
+  nodes: [],
+  edges: [],
+  view: { k: 1, x: 0, y: 0 },
+  name: '',
+  note: '',
+  sel: null,                      // { t:'node'|'edge', id }
+  dirty: false,
+  opts: { edges: true, state: true, path: true, guard: true },
+  filters: { text: '', kinds: new Set(), flags: new Set() },
+  refs: { symptoms: [], summaries: [], formulas: [] },
+  file: '',
+  examples: [],
+  drag: null,                     // { id, dx, dy }
+  link: null,                     // { from, x1, y1, x2, y2, mode }
+  pan: null,                      // { x, y, vx, vy }
+  spot: null                      // 双击处的世界坐标
+}
+
+let nodeMap = new Map()
+let lastStatsKey = ''
+
+// ---------- 工具 ----------
+function esc(s) {
+  return String(s === undefined || s === null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+}
+function mk(tag, attrs) {
+  const e = document.createElementNS(SVGNS, tag)
+  if (attrs) for (const k of Object.keys(attrs)) {
+    if (attrs[k] === undefined || attrs[k] === null) continue
+    e.setAttribute(k, attrs[k])
+  }
+  return e
+}
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v }
+function uid(prefix) {
+  let n = 1
+  const used = new Set(S.nodes.map(x => x.id).concat(S.edges.map(x => x.id)))
+  while (used.has(prefix + n)) n++
+  return prefix + n
+}
+function truncate(s, n) {
+  const t = String(s || '')
+  return t.length > n ? t.slice(0, n - 1) + '…' : t
+}
+function byId(id) { return nodeMap.get(id) || null }
+function nodeTitle(id) { const n = byId(id); return n ? n.title : id }
+
+function toast(msg, kind) {
+  const d = document.createElement('div')
+  d.className = 'toast' + (kind ? ' toast-' + kind : '')
+  d.textContent = msg
+  toastHost.appendChild(d)
+  setTimeout(() => {
+    d.style.opacity = '0'
+    d.style.transition = 'opacity .25s'
+    setTimeout(() => d.remove(), 300)
+  }, kind === 'err' ? 5200 : 2400)
+}
+
+// 屏幕坐标 → 世界坐标
+function toWorld(clientX, clientY) {
+  const r = svg.getBoundingClientRect()
+  return {
+    x: (clientX - r.left - S.view.x) / S.view.k,
+    y: (clientY - r.top - S.view.y) / S.view.k
+  }
+}
+function localPoint(clientX, clientY) {
+  const r = svg.getBoundingClientRect()
+  return { x: clientX - r.left, y: clientY - r.top }
+}
+
+// ---------- 接口 ----------
+async function apiGet(url) {
+  const r = await fetch(url, { cache: 'no-store' })
+  const j = await r.json()
+  if (!j.ok) throw new Error(j.error || '请求失败')
+  return j
+}
+async function apiPost(url, body) {
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body || {})
+  })
+  const j = await r.json()
+  if (!j.ok) throw new Error(j.error || '请求失败')
+  return j
+}
+
+function adopt(g) {
+  S.nodes = (g.nodes || []).map(n => Object.assign({}, n))
+  S.edges = (g.edges || []).map(e => Object.assign({}, e))
+  S.view = g.view && typeof g.view === 'object' ? { k: g.view.k || 1, x: g.view.x || 0, y: g.view.y || 0 } : { k: 1, x: 0, y: 0 }
+  S.name = g.name || ''
+  S.note = g.note || ''
+  S.sel = null
+  indexNodes()
+}
+
+function indexNodes() {
+  nodeMap = new Map()
+  for (const n of S.nodes) nodeMap.set(n.id, n)
+}
+
+function setDirty(v) {
+  S.dirty = !!v
+  const b = $('dirty-count')
+  if (b) {
+    b.textContent = S.dirty ? '●' : '0'
+    b.classList.toggle('badge-dirty', S.dirty)
+  }
+  $('btn-mech-save').classList.toggle('btn-primary', true)
+}
+
+// ============================================================
+// 渲染 —— 画布
+// ============================================================
+
+function nodeStyle(n) {
+  if (n.observable) return { stroke: '#38bdf8', fill: 'rgba(56,189,248,.11)', dash: '' }
+  if (n.intervenable) {
+    return n.kind === 'drug'
+      ? { stroke: '#6ee7b7', fill: 'rgba(110,231,183,.09)', dash: '' }
+      : { stroke: '#34d399', fill: 'rgba(52,211,153,.11)', dash: '' }
+  }
+  if (n.kind === 'factor') return { stroke: '#fb923c', fill: 'rgba(251,146,60,.09)', dash: '5 4' }
+  return { stroke: '#6b7f96', fill: 'rgba(148,163,184,.07)', dash: '5 4' }
+}
+
+function anchorsOf(a, b) {
+  const ac = { x: a.x + NODE_W / 2, y: a.y + NODE_H / 2 }
+  const bc = { x: b.x + NODE_W / 2, y: b.y + NODE_H / 2 }
+  const dx = bc.x - ac.x
+  const dy = bc.y - ac.y
+  if (dx > 30) return { x1: a.x + NODE_W, y1: ac.y, x2: b.x, y2: bc.y, kind: 'h' }
+  if (dx < -30) return { x1: a.x, y1: ac.y, x2: b.x + NODE_W, y2: bc.y, kind: 'back' }
+  if (dy >= 0) return { x1: ac.x, y1: a.y + NODE_H, x2: bc.x, y2: b.y, kind: 'v' }
+  return { x1: ac.x, y1: a.y, x2: bc.x, y2: b.y + NODE_H, kind: 'v' }
+}
+
+function pathOf(A) {
+  const { x1, y1, x2, y2, kind } = A
+  if (kind === 'h') {
+    const c = clamp(Math.abs(x2 - x1) * 0.45, 50, 170)
+    return `M${x1},${y1} C${x1 + c},${y1} ${x2 - c},${y2} ${x2},${y2}`
+  }
+  if (kind === 'back') {
+    const c = clamp(Math.abs(x2 - x1) * 0.5, 70, 200)
+    const bow = 76
+    return `M${x1},${y1} C${x1 - c},${y1 + bow} ${x2 + c},${y2 + bow} ${x2},${y2}`
+  }
+  const c = clamp(Math.abs(y2 - y1) * 0.5, 40, 140)
+  return `M${x1},${y1} C${x1},${y1 + c} ${x2},${y2 - c} ${x2},${y2}`
+}
+
+function viewportWorld() {
+  const w = svg.clientWidth || 1200
+  const h = svg.clientHeight || 800
+  const k = S.view.k
+  return {
+    x0: (-S.view.x) / k - NODE_W,
+    y0: (-S.view.y) / k - NODE_H,
+    x1: (w - S.view.x) / k + NODE_W,
+    y1: (h - S.view.y) / k + NODE_H
+  }
+}
+
+function inView(n, vp) {
+  return n.x + NODE_W >= vp.x0 && n.x <= vp.x1 && n.y + NODE_H >= vp.y0 && n.y <= vp.y1
+}
+
+/** 选中节点时，把它的上下游路径算出来，其余压暗 */
+function pathKeep(id) {
+  const keep = new Set([id])
+  const up = new Map()
+  const down = new Map()
+  for (const e of S.edges) {
+    if (!down.has(e.from)) down.set(e.from, [])
+    down.get(e.from).push(e.to)
+    if (!up.has(e.to)) up.set(e.to, [])
+    up.get(e.to).push(e.from)
+  }
+  const walk = map => {
+    const stack = [id]
+    while (stack.length) {
+      const cur = stack.pop()
+      for (const nx of (map.get(cur) || [])) {
+        if (keep.has(nx)) continue
+        keep.add(nx)
+        stack.push(nx)
+      }
+    }
+  }
+  walk(up)
+  walk(down)
+  return keep
+}
+
+function render() {
+  indexNodes()
+
+  const vp = viewportWorld()
+  const highlighted = S.opts.path && S.sel && S.sel.t === 'node' ? pathKeep(S.sel.id) : null
+
+  root.setAttribute('transform', `translate(${S.view.x},${S.view.y}) scale(${S.view.k})`)
+
+  // ---- 连线 ----
+  layerEdges.textContent = ''
+  let drawnEdges = 0
+  if (S.opts.edges) {
+    const frag = document.createDocumentFragment()
+    for (const e of S.edges) {
+      const a = byId(e.from)
+      const b = byId(e.to)
+      if (!a || !b) continue
+      if (!inView(a, vp) && !inView(b, vp)) continue
+      const logic = LOGIC_BY_ID[e.logic] || LOGICS[0]
+      const A = anchorsOf(a, b)
+      const d = pathOf(A)
+      const dim = highlighted && !(highlighted.has(e.from) && highlighted.has(e.to))
+
+      const g = mk('g', { class: 'mech-edge-g' + (dim ? ' mech-dim' : '') })
+      const hit = mk('path', { class: 'mech-edge-hit', d })
+      hit.setAttribute('data-edge', e.id)
+      const p = mk('path', {
+        class: 'mech-edge' + (S.sel && S.sel.t === 'edge' && S.sel.id === e.id ? ' sel' : ''),
+        d,
+        stroke: logic.color,
+        'stroke-width': e.logic === 'necessary' ? 2 : 1.6,
+        'stroke-dasharray': logic.dash || '',
+        'marker-end': `url(#${logic.arrow})`,
+        'data-edge': e.id
+      })
+      if (logic.start) p.setAttribute('marker-start', `url(#${logic.start})`)
+      const t = mk('title')
+      t.textContent = `${nodeTitle(e.from)} → ${nodeTitle(e.to)}｜${logic.label}` +
+        (e.guard ? `｜条件：${e.guard}` : '') + (e.note ? `\n${e.note}` : '')
+      p.appendChild(t)
+      g.appendChild(hit)
+      g.appendChild(p)
+
+      // 边上的小标签：非「必然」标逻辑名，有条件的标条件
+      const lx = (A.x1 + A.x2) / 2
+      const ly = (A.y1 + A.y2) / 2 - 7
+      const parts = []
+      if (e.logic !== 'necessary') parts.push(logic.label)
+      if (S.opts.guard && e.guard) parts.push('〔' + e.guard + '〕')
+      if (parts.length) {
+        const lab = mk('text', { class: 'mech-edge-label' + (e.guard ? ' guard' : ''), x: lx, y: ly, 'text-anchor': 'middle' })
+        lab.textContent = parts.join(' ')
+        g.appendChild(lab)
+      }
+      frag.appendChild(g)
+      drawnEdges++
+    }
+    layerEdges.appendChild(frag)
+  }
+
+  // ---- 节点 ----
+  layerNodes.textContent = ''
+  const incCount = new Map()
+  for (const e of S.edges) incCount.set(e.to, (incCount.get(e.to) || 0) + 1)
+
+  let drawnNodes = 0
+  const frag = document.createDocumentFragment()
+  for (const n of S.nodes) {
+    if (!inView(n, vp)) continue
+    const st = nodeStyle(n)
+    const abnormal = n.state !== n.states[0]
+    const dim = highlighted && !highlighted.has(n.id)
+    const g = mk('g', {
+      class: 'mech-node' +
+        (S.sel && S.sel.t === 'node' && S.sel.id === n.id ? ' sel' : '') +
+        (abnormal && S.opts.state ? ' abnormal' : '') +
+        (!abnormal && S.opts.state ? ' normal' : '') +
+        (dim ? ' mech-dim' : ''),
+      transform: `translate(${n.x},${n.y})`,
+      'data-node': n.id
+    })
+
+    g.appendChild(mk('rect', {
+      class: 'node-box', x: 0, y: 0, width: NODE_W, height: NODE_H, rx: 9,
+      fill: st.fill, stroke: st.stroke, 'stroke-dasharray': st.dash
+    }))
+
+    const t1 = mk('text', { class: 'node-title', x: 12, y: 19 })
+    t1.textContent = truncate(n.title, 11)
+    g.appendChild(t1)
+
+    const t2 = mk('text', { class: 'node-state', x: 12, y: 38 })
+    t2.textContent = S.opts.state
+      ? (abnormal ? '● ' : '○ ') + n.state
+      : KIND_LABEL[n.kind]
+    g.appendChild(t2)
+
+    // 角标：观 / 药
+    const marks = []
+    if (n.observable) marks.push('观')
+    if (n.intervenable) marks.push('药')
+    if (marks.length) {
+      const label = marks.join('')
+      const w = label.length * 12 + 8
+      g.appendChild(mk('rect', {
+        class: 'node-badge-bg', x: NODE_W - w - 4, y: -7, width: w, height: 15, rx: 4,
+        fill: n.observable ? '#0c4a6e' : '#064e3b',
+        stroke: n.observable ? '#38bdf8' : '#34d399',
+        'stroke-width': 1
+      }))
+      const tb = mk('text', {
+        class: 'node-badge', x: NODE_W - w / 2 - 4, y: 0,
+        fill: n.observable ? '#7dd3fc' : '#6ee7b7'
+      })
+      tb.textContent = label
+      g.appendChild(tb)
+    }
+
+    // 汇合逻辑：入边 > 1 才显示
+    if ((incCount.get(n.id) || 0) > 1) {
+      g.appendChild(mk('circle', {
+        cx: -9, cy: NODE_H / 2, r: 8,
+        fill: '#0f2b33', stroke: '#14b8a6', 'stroke-width': 1
+      }))
+      const tc = mk('text', { class: 'node-combine', x: -9, y: NODE_H / 2 })
+      tc.textContent = n.combine === 'or' ? '∨' : '∧'
+      g.appendChild(tc)
+    }
+
+    // 右侧连接点
+    g.appendChild(mk('circle', { class: 'node-port', cx: NODE_W, cy: NODE_H / 2, r: 5, 'data-port': n.id }))
+
+    const tt = mk('title')
+    tt.textContent = n.title + (n.note ? `\n${n.note}` : '')
+    g.appendChild(tt)
+
+    frag.appendChild(g)
+    drawnNodes++
+  }
+  layerNodes.appendChild(frag)
+
+  // ---- 拖拽预览线 ----
+  layerOverlay.textContent = ''
+  if (S.link) {
+    const a = byId(S.link.from)
+    if (a) {
+      const A = anchorsOf(a, { x: S.link.wx - NODE_W / 2, y: S.link.wy - NODE_H / 2 })
+      layerOverlay.appendChild(mk('path', {
+        id: 'mech-templine',
+        d: `M${A.x1},${A.y1} L${S.link.wx},${S.link.wy}`,
+        stroke: (LOGIC_BY_ID[S.link.mode] || LOGICS[0]).color
+      }))
+    }
+  }
+
+  // ---- 状态栏 ----
+  $('zoom-label').textContent = Math.round(S.view.k * 100) + '%'
+  $('status-zoom').textContent = `缩放 ${Math.round(S.view.k * 100)}% · 绘制 ${drawnNodes}/${S.nodes.length} 节点 · ${drawnEdges}/${S.edges.length} 边`
+  $('status-sel').textContent = S.sel
+    ? (S.sel.t === 'node'
+      ? '选中节点：' + nodeTitle(S.sel.id)
+      : '选中连线：' + nodeTitle((S.edges.find(e => e.id === S.sel.id) || {}).from) +
+        ' → ' + nodeTitle((S.edges.find(e => e.id === S.sel.id) || {}).to))
+    : ''
+  const obsN = S.nodes.filter(n => n.observable).length
+  const intN = S.nodes.filter(n => n.intervenable).length
+  const statsKey = `${S.nodes.length}/${S.edges.length}/${obsN}/${intN}`
+  if (statsKey !== lastStatsKey) {
+    lastStatsKey = statsKey
+    $('mech-stats').innerHTML =
+      `<span class="pill">节点 <b>${S.nodes.length}</b></span>` +
+      `<span class="pill">连线 <b>${S.edges.length}</b></span>` +
+      `<span class="pill">可观测 <b>${obsN}</b></span>` +
+      `<span class="pill">可干预 <b>${intN}</b></span>`
+  }
+}
+
+// ============================================================
+// 渲染 —— 左侧清单与体检
+// ============================================================
+
+function passesFilter(n) {
+  const f = S.filters
+  if (f.kinds.size && !f.kinds.has(n.kind)) return false
+  if (f.flags.has('observable') && !n.observable) return false
+  if (f.flags.has('intervenable') && !n.intervenable) return false
+  if (f.flags.has('bare') && (n.observable || n.intervenable)) return false
+  const q = f.text.trim().toLowerCase()
+  if (!q) return true
+  const hay = [n.title, n.kind, n.state, n.note, n.obsRef, n.drugRef]
+    .concat(n.states).join(' ').toLowerCase()
+  return hay.indexOf(q) !== -1
+}
+
+function renderList() {
+  const list = $('mech-node-list')
+  const shown = S.nodes.filter(passesFilter)
+  $('mech-list-count').textContent = shown.length + '/' + S.nodes.length
+  if (!shown.length) {
+    list.innerHTML = '<div class="mech-empty">' + (S.nodes.length ? '没有匹配的节点' : '画布还是空的。<b>双击空白处</b>开始建第一个事件。') + '</div>'
+    return
+  }
+  const inDeg = new Map()
+  const outDeg = new Map()
+  for (const e of S.edges) {
+    outDeg.set(e.from, (outDeg.get(e.from) || 0) + 1)
+    inDeg.set(e.to, (inDeg.get(e.to) || 0) + 1)
+  }
+  const html = shown.map(n => {
+    const st = nodeStyle(n)
+    const dashed = st.dash ? ' dashed' : ''
+    const color = st.stroke
+    const counts = `${inDeg.get(n.id) || 0}←${outDeg.get(n.id) || 0}→`
+    return `<div class="mech-item${S.sel && S.sel.t === 'node' && S.sel.id === n.id ? ' active' : ''}" data-node="${esc(n.id)}">
+      <span class="mech-item-dot${dashed}" style="color:${color};background:${dashed ? 'transparent' : color}"></span>
+      <span class="mech-item-title">${esc(n.title)}</span>
+      <span class="mech-item-sub">${esc(counts)}</span>
+    </div>`
+  }).join('')
+  list.innerHTML = html
+}
+
+/** 体检：把「这张网最容易被自己骗到的地方」算出来 */
+function runChecks() {
+  const inDeg = new Map()
+  const outDeg = new Map()
+  const incEdges = new Map()
+  for (const e of S.edges) {
+    outDeg.set(e.from, (outDeg.get(e.from) || 0) + 1)
+    inDeg.set(e.to, (inDeg.get(e.to) || 0) + 1)
+    if (!incEdges.has(e.to)) incEdges.set(e.to, [])
+    incEdges.get(e.to).push(e)
+  }
+  const symptoms = new Set(S.refs.symptoms.map(s => s.name))
+  const out = []
+
+  const bare = S.nodes.filter(n => !n.observable && !n.intervenable)
+  out.push({
+    lv: bare.length ? 'warn' : 'ok',
+    label: '黑箱节点',
+    n: bare.length,
+    why: '既观测不到、也没有药作用在上面。这种节点无法被任何病例推翻',
+    ids: bare.map(n => n.id)
+  })
+
+  const iso = S.nodes.filter(n => !inDeg.get(n.id) && !outDeg.get(n.id))
+  out.push({
+    lv: iso.length ? 'warn' : 'ok',
+    label: '孤岛',
+    n: iso.length,
+    why: '一条边都没有，挂在网上但不参与任何推理',
+    ids: iso.map(n => n.id)
+  })
+
+  const obsNoRef = S.nodes.filter(n => n.observable && !n.obsRef)
+  out.push({
+    lv: obsNoRef.length ? 'warn' : 'ok',
+    label: '可观测但未挂节点',
+    n: obsNoRef.length,
+    why: '可观测节点要和现有症状/脉象对上，否则说不清病人身上怎么看出来',
+    ids: obsNoRef.map(n => n.id)
+  })
+
+  const badRef = S.refs.symptoms.length
+    ? S.nodes.filter(n => n.observable && n.obsRef && !symptoms.has(n.obsRef))
+    : []
+  out.push({
+    lv: badRef.length ? 'bad' : 'ok',
+    label: '关联节点不存在',
+    n: badRef.length,
+    why: '填了 obsRef，但现有症状库里没有这个节点名',
+    ids: badRef.map(n => n.id)
+  })
+
+  const noNecessary = S.nodes.filter(n => {
+    const inc = incEdges.get(n.id) || []
+    return inc.length >= 2 && !inc.some(e => e.logic === 'necessary' || e.logic === 'treat')
+  })
+  out.push({
+    lv: noNecessary.length ? 'warn' : 'ok',
+    label: '多因汇合但无一必然',
+    n: noNecessary.length,
+    why: '好几个因指向它，却全是可能边——这种地方永远解释得通，也就不挑方',
+    ids: noNecessary.map(n => n.id)
+  })
+
+  const drugNoTarget = S.nodes.filter(n => n.intervenable && !outDeg.get(n.id) && !(inDeg.get(n.id) >= 1 && n.kind !== 'drug'))
+  out.push({
+    lv: drugNoTarget.length ? 'warn' : 'ok',
+    label: '干预节点没说打哪',
+    n: drugNoTarget.length,
+    why: '药/方没有任何出边，说明它作用在哪个事件上还没写出来',
+    ids: drugNoTarget.map(n => n.id)
+  })
+
+  return out
+}
+
+function renderChecks() {
+  const box = $('mech-checks')
+  const rows = runChecks()
+  if (!S.nodes.length) {
+    box.innerHTML = '<div class="mech-empty">画布为空，体检无从谈起。</div>'
+    return
+  }
+  box.innerHTML = rows.map(r => {
+    const names = r.ids.slice(0, 3).map(id => esc(nodeTitle(id))).join('、')
+    const more = r.ids.length > 3 ? ` 等 ${r.ids.length} 个` : ''
+    return `<div class="mech-check lv-${r.lv}${r.n ? ' mech-check-click' : ''}"
+      ${r.n ? `data-ids="${esc(r.ids.join(','))}" title="${esc(r.why)}"` : ''}>
+      <b>${r.n}</b>
+      <span>${esc(r.label)}${r.n ? '：' + names + more : ''}</span>
+    </div>`
+  }).join('')
+}
+
+// ============================================================
+// 渲染 —— 右侧检视器
+// ============================================================
+
+function switchTab(name) {
+  for (const b of $('mech-tabs').querySelectorAll('.tab')) {
+    b.classList.toggle('active', b.dataset.tab === name)
+  }
+  tabNode.classList.toggle('hidden', name !== 'node')
+  tabEdge.classList.toggle('hidden', name !== 'edge')
+  tabLegend.classList.toggle('hidden', name !== 'legend')
+}
+
+function emptyHint(html) {
+  return `<div class="mech-empty">${html}</div>`
+}
+
+function renderInspector() {
+  if (!S.sel) {
+    tabNode.innerHTML = emptyHint(
+      '没有选中任何东西。<br><br>' +
+      '<b>双击画布空白处</b>新建一个事件节点；<br>' +
+      '从节点右侧的<b>圆点</b>拖到另一个节点，就能连出一条因果边。<br><br>' +
+      '先想清楚一件事：这个环节，<b>病人身上看得出来吗</b>？看得出来就打「观」，' +
+      '有药作用在它上面就打「药」。两个都打不上的节点照样能画，但左边体检会点名它。'
+    )
+    tabEdge.innerHTML = emptyHint('点一条连线来编辑它的逻辑。')
+    return
+  }
+
+  if (S.sel.t === 'node') {
+    const n = byId(S.sel.id)
+    if (!n) { S.sel = null; renderInspector(); return }
+    switchTab('node')
+    tabNode.innerHTML = nodeForm(n)
+    return
+  }
+
+  const e = S.edges.find(x => x.id === S.sel.id)
+  if (!e) { S.sel = null; renderInspector(); return }
+  switchTab('edge')
+  tabEdge.innerHTML = edgeForm(e)
+}
+
+function nodeForm(n) {
+  const inc = S.edges.filter(e => e.to === n.id)
+  const outg = S.edges.filter(e => e.from === n.id)
+  const kindOpts = KINDS.map(k =>
+    `<option value="${k.id}"${k.id === n.kind ? ' selected' : ''}>${k.label} —— ${esc(k.hint)}</option>`).join('')
+  const stateOpts = n.states.map(s =>
+    `<option value="${esc(s)}"${s === n.state ? ' selected' : ''}>${esc(s)}</option>`).join('')
+
+  const linkRows = (arr, dir) => arr.length
+    ? arr.map(e => {
+      const other = dir === 'in' ? e.from : e.to
+      const lg = LOGIC_BY_ID[e.logic] || LOGICS[0]
+      return `<div class="mf-link" data-goto="${esc(other)}">
+        <span class="mf-link-logic" style="color:${lg.color}">${dir === 'in' ? lg.label + '→' : '→' + lg.label}</span>
+        <span class="mf-link-name">${esc(nodeTitle(other))}</span>
+        <button class="mf-del" data-del-edge="${esc(e.id)}" title="删除这条边">✕</button>
+      </div>`
+    }).join('')
+    : '<div class="mf-mono">（无）</div>'
+
+  return `<div class="mech-insp">
+    <div class="mf">
+      <div class="mf-label">名称</div>
+      <input type="text" data-f="title" value="${esc(n.title)}" placeholder="例如：腠理闭塞">
+    </div>
+
+    <div class="mf">
+      <div class="mf-label">类型</div>
+      <select data-f="kind">${kindOpts}</select>
+    </div>
+
+    <div class="mf">
+      <div class="mf-label">状态<span class="mf-hint">逗号分隔，第一个＝常态</span></div>
+      <input type="text" data-f="states" value="${esc(n.states.join(', '))}" placeholder="开, 闭">
+    </div>
+
+    <div class="mf">
+      <div class="mf-label">当前状态<span class="mf-hint">演示用，不影响推理</span></div>
+      <select data-f="state">${stateOpts}</select>
+    </div>
+
+    <div class="mf-sec">
+      <div class="mf-sec-head"><span>可观测</span><span class="mf-mono">病人身上看得出来</span></div>
+      <label class="mf-inline"><input type="checkbox" data-f="observable"${n.observable ? ' checked' : ''}> 标记成可观测节点</label>
+      ${n.observable ? `
+      <div class="mf-row">
+        <div class="mf">
+          <div class="mf-label">关联现有节点<span class="mf-hint">症状/脉象 name</span></div>
+          <input type="text" data-f="obsRef" list="dl-obs" value="${esc(n.obsRef)}" placeholder="no_sweat">
+        </div>
+        <div class="mf" style="flex:0 0 90px">
+          <div class="mf-label">问诊成本</div>
+          <input type="number" data-f="cost" min="0" step="1" value="${n.cost}">
+        </div>
+      </div>` : ''}
+    </div>
+
+    <div class="mf-sec">
+      <div class="mf-sec-head"><span>可干预</span><span class="mf-mono">有药作用在这个事件上</span></div>
+      <label class="mf-inline"><input type="checkbox" data-f="intervenable"${n.intervenable ? ' checked' : ''}> 标记成可干预节点</label>
+      ${n.intervenable ? `
+      <div class="mf">
+        <div class="mf-label">关联药 / 方</div>
+        <input type="text" data-f="drugRef" list="dl-drug" value="${esc(n.drugRef)}" placeholder="mahuang">
+      </div>` : ''}
+    </div>
+
+    <div class="mf-sec">
+      <div class="mf-sec-head">
+        <span>汇合逻辑</span>
+        <span class="mf-mono">入边 ${inc.length} 条</span>
+      </div>
+      <div class="mech-logics">
+        <button class="mech-logic${n.combine === 'and' ? ' on' : ''}" data-combine="and">∧ 全部满足</button>
+        <button class="mech-logic${n.combine === 'or' ? ' on' : ''}" data-combine="or">∨ 任一满足</button>
+      </div>
+      <div class="mf-mono">${inc.length > 1
+        ? '多条边指向这个节点时，按这里选的方式合并'
+        : '只有一条入边时，这个选择暂时不起作用'}</div>
+    </div>
+
+    <div class="mf">
+      <div class="mf-label">备注<span class="mf-hint">为什么这么连？依据是哪一条原文？</span></div>
+      <textarea data-f="note" placeholder="写下这一环的生理过程，或者「原文第35条」。将来这张网要靠给人看、被人推翻。">${esc(n.note)}</textarea>
+    </div>
+
+    <div class="mf-sec">
+      <div class="mf-sec-head"><span>入边（谁导致它）</span></div>
+      ${linkRows(inc, 'in')}
+      <div class="mf-sec-head"><span>出边（它导致谁）</span></div>
+      ${linkRows(outg, 'out')}
+    </div>
+
+    <div class="mf-btns">
+      <button class="btn" data-act="focus-node">居中</button>
+      <button class="btn btn-danger" data-act="del-node">删除节点</button>
+    </div>
+  </div>`
+}
+
+function edgeForm(e) {
+  const from = byId(e.from)
+  const to = byId(e.to)
+  const logic = LOGIC_BY_ID[e.logic] || LOGICS[0]
+  const toStates = to ? to.states : []
+  const pills = LOGICS.map(l =>
+    `<button class="mech-logic${l.id === e.logic ? ' on' : ''}" data-logic="${l.id}"
+      title="${esc(l.hint)}">${l.label}</button>`).join('')
+  const stateOpts = ['<option value="">（不指定）</option>'].concat(
+    toStates.map(s => `<option value="${esc(s)}"${s === e.toState ? ' selected' : ''}>${esc(s)}</option>`)
+  ).join('')
+
+  return `<div class="mech-insp">
+    <div class="mf">
+      <div class="mf-label">这条边</div>
+      <div class="mf-mono" style="font-size:13px;color:var(--text)">
+        ${esc(from ? from.title : e.from)}　→　${esc(to ? to.title : e.to)}
+      </div>
+    </div>
+
+    <div class="mf">
+      <div class="mf-label">逻辑<span class="mf-hint">${esc(logic.hint)}</span></div>
+      <div class="mech-logics">${pills}</div>
+    </div>
+
+    <div class="mf">
+      <div class="mf-label">把目标推到这个状态<span class="mf-hint">可留空</span></div>
+      <select data-f="toState">${stateOpts}</select>
+    </div>
+
+    <div class="mf">
+      <div class="mf-label">条件<span class="mf-hint">这条边只在这个前提下成立，可留空</span></div>
+      <input type="text" data-f="guard" value="${esc(e.guard)}" placeholder="例如：阳虚体质 / 津液未伤">
+    </div>
+
+    <div class="mf">
+      <div class="mf-label">备注</div>
+      <textarea data-f="note" placeholder="为什么是「必然」而不是「可能」？原文依据？">${esc(e.note)}</textarea>
+    </div>
+
+    <div class="mf-btns">
+      <button class="btn" data-act="focus-from">看起点</button>
+      <button class="btn" data-act="focus-to">看终点</button>
+      <button class="btn btn-danger" data-act="del-edge">删除这条边</button>
+    </div>
+  </div>`
+}
+
+function renderLegend() {
+  tabLegend.innerHTML = `<div class="mech-legend">
+    <div>
+      <h4>节点</h4>
+      <div class="mech-legend-row"><span class="mech-legend-swatch" style="background:rgba(56,189,248,.11);border:1.5px solid #38bdf8"></span>可观测（打「观」标）——病人身上能看出来</div>
+      <div class="mech-legend-row"><span class="mech-legend-swatch" style="background:rgba(52,211,153,.11);border:1.5px solid #34d399"></span>可干预（打「药」标）——有药作用在它上面</div>
+      <div class="mech-legend-row"><span class="mech-legend-swatch" style="background:rgba(251,146,60,.09);border:1.5px dashed #fb923c"></span>起因——六淫、体质、情志、误治</div>
+      <div class="mech-legend-row"><span class="mech-legend-swatch" style="background:rgba(148,163,184,.07);border:1.5px dashed #6b7f96"></span>黑箱——既看不见、也没药能到</div>
+      <div class="mech-legend-row"><span class="mf-mono">∧ / ∨</span>多条入边按「全部满足」还是「任一满足」合并</div>
+    </div>
+    <div>
+      <h4>边的逻辑</h4>
+      ${LOGICS.map(l => `<div class="mech-legend-row">
+        <span class="mech-legend-line" style="border-color:${l.color};border-top-style:${l.dash ? 'dashed' : 'solid'}"></span>
+        <span><b style="color:${l.color}">${l.label}</b> ${esc(l.hint)}</span>
+      </div>`).join('')}
+    </div>
+    <div>
+      <h4>为什么要区分必然 / 可能</h4>
+      <div class="mf-mono" style="line-height:1.75">
+        必然边是<b style="color:var(--accent-text)">排除器</b>：果不出现，因就可以划掉。<br>
+        可能边只是削弱：果不出现，什么也说明不了。<br>
+        一条链全是「可能」，它什么都能解释，也就什么都没说。
+      </div>
+    </div>
+    <div>
+      <h4>这张网怎么才算立住了</h4>
+      <div class="mf-mono" style="line-height:1.75">
+        拿一份真实医案：<br>
+        ① 从症状点亮可观测节点<br>
+        ② 往上溯因，得到异常事件集<br>
+        ③ 看这些异常事件的靶点，是否能唯一指向开出去的那个方<br>
+        ④ 给药后，观测应当消失<br>
+        任何一步对不上，就是这张网里有一条知识错了。
+      </div>
+    </div>
+  </div>`
+}
+
+// ============================================================
+// 编辑操作
+// ============================================================
+
+function selectNode(id) {
+  S.sel = id ? { t: 'node', id } : null
+  render()
+  renderInspector()
+  renderList()
+}
+function selectEdge(id) {
+  S.sel = id ? { t: 'edge', id } : null
+  render()
+  renderInspector()
+  renderList()
+}
+
+function createNode(world, title, kind) {
+  const defaults = {
+    event: ['常态', '异常'],
+    factor: ['无', '有'],
+    formula: ['未用', '已用'],
+    drug: ['未用', '已用']
+  }
+  const n = {
+    id: uid('n'),
+    title: title || '新事件',
+    kind: kind || 'event',
+    states: (defaults[kind] || defaults.event).slice(),
+    state: (defaults[kind] || defaults.event)[0],
+    observable: false,
+    obsRef: '',
+    cost: kind === 'event' ? 0 : 0,
+    intervenable: kind === 'formula' || kind === 'drug',
+    drugRef: '',
+    combine: 'and',
+    note: '',
+    x: Math.round(world.x - NODE_W / 2),
+    y: Math.round(world.y - NODE_H / 2)
+  }
+  S.nodes.push(n)
+  setDirty(true)
+  selectNode(n.id)
+  renderChecks()
+  return n
+}
+
+function createEdge(from, to, logic) {
+  if (from === to) return null
+  if (S.edges.some(e => e.from === from && e.to === to && e.logic === (logic || 'necessary'))) {
+    toast('这条边已经有了')
+    return null
+  }
+  const e = {
+    id: uid('e'),
+    from,
+    to,
+    logic: logic || 'necessary',
+    toState: '',
+    guard: '',
+    note: ''
+  }
+  S.edges.push(e)
+  setDirty(true)
+  selectEdge(e.id)
+  renderChecks()
+  return e
+}
+
+function deleteNode(id) {
+  const inc = S.edges.filter(e => e.from === id || e.to === id)
+  if (inc.length && !window.confirm(`「${nodeTitle(id)}」上挂着 ${inc.length} 条边，一起删掉？`)) return
+  S.nodes = S.nodes.filter(n => n.id !== id)
+  S.edges = S.edges.filter(e => e.from !== id && e.to !== id)
+  if (S.sel && S.sel.id === id) S.sel = null
+  setDirty(true)
+  render()
+  renderInspector()
+  renderList()
+  renderChecks()
+}
+
+function deleteEdge(id) {
+  S.edges = S.edges.filter(e => e.id !== id)
+  if (S.sel && S.sel.id === id) S.sel = null
+  setDirty(true)
+  render()
+  renderInspector()
+  renderList()
+  renderChecks()
+}
+
+// ============================================================
+// 新建节点弹窗
+// ============================================================
+
+function openNewNodeDialog(world) {
+  S.spot = world
+  let kind = 'event'
+  modalHost.classList.remove('hidden')
+  modal.innerHTML = `
+    <div class="modal-head"><span>新建事件节点</span>
+      <button class="modal-x" data-act="cancel">✕</button></div>
+    <div class="modal-body">
+      <div class="mech-new">
+        <div class="mf">
+          <div class="mf-label">名称</div>
+          <input type="text" id="mn-title" placeholder="例如：腠理闭塞" autocomplete="off">
+        </div>
+        <div class="mf">
+          <div class="mf-label">类型</div>
+          <div class="mech-new-kinds" id="mn-kinds">
+            ${KINDS.map(k => `<button class="mech-new-kind${k.id === kind ? ' on' : ''}" data-kind="${k.id}">
+              <b>${k.label}</b><span>${esc(k.hint)}</span></button>`).join('')}
+          </div>
+        </div>
+        <div class="mf">
+          <div class="mf-label">状态<span class="mf-hint">逗号分隔，第一个是常态。例如「开, 闭」</span></div>
+          <input type="text" id="mn-states" placeholder="常态, 异常" autocomplete="off">
+        </div>
+        <div class="mf-btns">
+          <button class="btn" data-act="cancel">取消</button>
+          <button class="btn btn-primary" data-act="ok">创建</button>
+        </div>
+      </div>
+    </div>`
+  const input = $('mn-title')
+  input.focus()
+
+  const pickKind = k => {
+    kind = k
+    for (const b of $('mn-kinds').querySelectorAll('.mech-new-kind')) {
+      b.classList.toggle('on', b.dataset.kind === k)
+    }
+    const dflt = { event: '常态, 异常', factor: '无, 有', formula: '未用, 已用', drug: '未用, 已用' }[k]
+    $('mn-states').value = dflt
+    $('mn-states').placeholder = dflt
+  }
+  pickKind('event')
+
+  const close = () => {
+    modalHost.classList.add('hidden')
+    modal.innerHTML = ''
+    modal.onclick = null
+    modal.onkeydown = null
+  }
+
+  $('mn-kinds').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-kind]')
+    if (b) pickKind(b.dataset.kind)
+  })
+
+  const ok = () => {
+    const title = input.value.trim()
+    if (!title) { input.focus(); return }
+    const raw = $('mn-states').value.split(/[,，、\s]+/).filter(Boolean)
+    const n = createNode(S.spot, title, kind)
+    if (raw.length >= 1) {
+      const states = raw.length >= 2 ? raw : [raw[0], '异常']
+      n.states = states
+      n.state = states[0]
+      // 新建后默认落在「异常」这一态，方便直接看效果
+      n.state = states[1]
+    }
+    close()
+    setDirty(true)
+    render()
+    renderInspector()
+    renderList()
+    renderChecks()
+    input.value = ''
+  }
+
+  // 用 onclick / onkeydown 赋值（而不是 addEventListener），
+  // 这样反复打开弹窗不会累积监听器
+  modal.onclick = ev => {
+    const b = ev.target.closest('[data-act]')
+    if (!b) return
+    if (b.dataset.act === 'cancel') close()
+    if (b.dataset.act === 'ok') ok()
+  }
+  modal.onkeydown = ev => {
+    if (ev.key === 'Enter') { ev.preventDefault(); ok() }
+    if (ev.key === 'Escape') close()
+  }
+}
+
+// ============================================================
+// 交互
+// ============================================================
+
+function fitView() {
+  if (!S.nodes.length) {
+    S.view = { k: 1, x: 40, y: 40 }
+    render()
+    return
+  }
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
+  for (const n of S.nodes) {
+    x0 = Math.min(x0, n.x)
+    y0 = Math.min(y0, n.y)
+    x1 = Math.max(x1, n.x + NODE_W)
+    y1 = Math.max(y1, n.y + NODE_H)
+  }
+  const w = svg.clientWidth || 1200
+  const h = svg.clientHeight || 800
+  const pad = 60
+  const k = clamp(Math.min((w - pad * 2) / Math.max(1, x1 - x0), (h - pad * 2) / Math.max(1, y1 - y0)), 0.15, 1.6)
+  S.view.k = k
+  S.view.x = (w - (x1 - x0) * k) / 2 - x0 * k
+  S.view.y = (h - (y1 - y0) * k) / 2 - y0 * k
+  render()
+}
+
+function centerOn(id) {
+  const n = byId(id)
+  if (!n) return
+  const w = svg.clientWidth || 1200
+  const h = svg.clientHeight || 800
+  S.view.x = w / 2 - (n.x + NODE_W / 2) * S.view.k
+  S.view.y = h / 2 - (n.y + NODE_H / 2) * S.view.k
+  render()
+}
+
+function zoomAt(clientX, clientY, factor) {
+  const p = localPoint(clientX, clientY)
+  const k2 = clamp(S.view.k * factor, 0.15, 3)
+  const wx = (p.x - S.view.x) / S.view.k
+  const wy = (p.y - S.view.y) / S.view.k
+  S.view.k = k2
+  S.view.x = p.x - wx * k2
+  S.view.y = p.y - wy * k2
+  render()
+}
+
+/** 分层整理：按因果深度从左到右排，断开的分量上下叠放 */
+function tidy() {
+  indexNodes()
+  const inc = new Map()
+  const outg = new Map()
+  for (const e of S.edges) {
+    if (!outg.has(e.from)) outg.set(e.from, [])
+    outg.get(e.from).push(e.to)
+    if (!inc.has(e.to)) inc.set(e.to, [])
+    inc.get(e.to).push(e.from)
+  }
+  const depth = new Map()
+  const roots = S.nodes.filter(n => !(inc.get(n.id) || []).length)
+  const queue = roots.map(n => n.id)
+  for (const id of queue) depth.set(id, 0)
+  let guard = 0
+  while (queue.length && guard++ < 50000) {
+    const cur = queue.shift()
+    const d = depth.get(cur) || 0
+    for (const nx of (outg.get(cur) || [])) {
+      if (depth.has(nx)) continue
+      depth.set(nx, d + 1)
+      queue.push(nx)
+    }
+  }
+  // 没被遍历到的（成环的部分）：按已有深度倒推一个
+  for (const n of S.nodes) if (!depth.has(n.id)) depth.set(n.id, 0)
+
+  // 按深度分列；每列内保持原有纵向顺序
+  const cols = new Map()
+  for (const n of S.nodes) {
+    const d = depth.get(n.id)
+    if (!cols.has(d)) cols.set(d, [])
+    cols.get(d).push(n)
+  }
+  const order = [...cols.keys()].sort((a, b) => a - b)
+  let yCursor = 0
+  for (const d of order) {
+    const items = cols.get(d).sort((a, b) => a.y - b.y)
+    items.forEach((n, i) => {
+      n.x = 40 + d * (NODE_W + 120)
+      n.y = yCursor + i * (NODE_H + 34)
+    })
+    yCursor += items.length * (NODE_H + 34) + 50
+  }
+  setDirty(true)
+  fitView()
+  toast('已按因果深度重排', 'ok')
+}
+
+// ---- 画布事件 ----
+
+svg.addEventListener('wheel', ev => {
+  ev.preventDefault()
+  zoomAt(ev.clientX, ev.clientY, ev.deltaY < 0 ? 1.12 : 1 / 1.12)
+}, { passive: false })
+
+svg.addEventListener('mousedown', ev => {
+  const portEl = ev.target.closest ? ev.target.closest('[data-port]') : null
+  const nodeEl = ev.target.closest ? ev.target.closest('[data-node]') : null
+  const edgeEl = ev.target.closest ? ev.target.closest('[data-edge]') : null
+
+  if (ev.button === 1 || (ev.button === 0 && ev.target === svg) ||
+      (ev.button === 0 && ev.target.id === 'grid-rect')) {
+    // 平移
+    S.pan = { x: ev.clientX, y: ev.clientY, vx: S.view.x, vy: S.view.y }
+    svg.classList.add('panning')
+    ev.preventDefault()
+    return
+  }
+
+  if (portEl) {
+    const n = byId(portEl.dataset.port)
+    if (!n) return
+    const mode = ev.altKey ? 'inhibit' : ev.shiftKey ? 'possible' : 'necessary'
+    const w = toWorld(ev.clientX, ev.clientY)
+    S.link = { from: n.id, wx: w.x, wy: w.y, mode }
+    svg.classList.add('linking')
+    render()
+    ev.preventDefault()
+    return
+  }
+
+  if (nodeEl) {
+    const n = byId(nodeEl.dataset.node)
+    if (!n) return
+    const w = toWorld(ev.clientX, ev.clientY)
+    S.drag = { id: n.id, dx: n.x - w.x, dy: n.y - w.y }
+    if (!S.sel || S.sel.t !== 'node' || S.sel.id !== n.id) selectNode(n.id)
+    ev.preventDefault()
+    return
+  }
+
+  if (edgeEl) {
+    selectEdge(edgeEl.dataset.edge)
+    ev.preventDefault()
+  }
+})
+
+svg.addEventListener('dblclick', ev => {
+  const nodeEl = ev.target.closest ? ev.target.closest('[data-node]') : null
+  if (nodeEl) {
+    const n = byId(nodeEl.dataset.node)
+    if (n) { centerOn(n.id); return }
+  }
+  const edgeEl = ev.target.closest ? ev.target.closest('[data-edge]') : null
+  if (edgeEl) return
+  openNewNodeDialog(toWorld(ev.clientX, ev.clientY))
+})
+
+window.addEventListener('mousemove', ev => {
+  if (S.pan) {
+    S.view.x = S.pan.vx + (ev.clientX - S.pan.x)
+    S.view.y = S.pan.vy + (ev.clientY - S.pan.y)
+    render()
+    return
+  }
+  if (S.drag) {
+    const n = byId(S.drag.id)
+    if (!n) return
+    const w = toWorld(ev.clientX, ev.clientY)
+    n.x = Math.round(w.x + S.drag.dx)
+    n.y = Math.round(w.y + S.drag.dy)
+    setDirty(true)
+    render()
+    return
+  }
+  if (S.link) {
+    const w = toWorld(ev.clientX, ev.clientY)
+    S.link.wx = w.x
+    S.link.wy = w.y
+    if (ev.shiftKey) S.link.mode = 'possible'
+    else if (ev.altKey) S.link.mode = 'inhibit'
+    render()
+  }
+})
+
+window.addEventListener('mouseup', ev => {
+  if (S.pan) {
+    S.pan = null
+    svg.classList.remove('panning')
+    return
+  }
+  if (S.drag) {
+    S.drag = null
+    setDirty(true)
+    renderList()
+    return
+  }
+  if (S.link) {
+    const el = document.elementFromPoint(ev.clientX, ev.clientY)
+    const nodeEl = el && el.closest ? el.closest('[data-node]') : null
+    const from = S.link.from
+    const mode = S.link.mode
+    S.link = null
+    svg.classList.remove('linking')
+    if (nodeEl && nodeEl.dataset.node !== from) {
+      createEdge(from, nodeEl.dataset.node, mode)
+    } else {
+      render()
+    }
+  }
+})
+
+// ---- 检视器事件（委托）----
+
+function onNodeFieldInput(ev) {
+  const el = ev.target
+  const f = el.dataset.f
+  if (!f || !S.sel || S.sel.t !== 'node') return
+  const n = byId(S.sel.id)
+  if (!n) return
+
+  if (f === 'observable' || f === 'intervenable') {
+    n[f] = el.checked
+    setDirty(true)
+    render()
+    renderInspector()
+    renderChecks()
+    return
+  }
+  if (f === 'cost') {
+    n.cost = Math.max(0, Number(el.value) || 0)
+    setDirty(true)
+    return
+  }
+  if (f === 'states') {
+    n.states = el.value.split(/[,，、\s]+/).filter(Boolean)
+    if (n.states.length < 2) n.states = n.states.length ? [n.states[0], '异常'] : ['常态', '异常']
+    if (!n.states.includes(n.state)) n.state = n.states[1] || n.states[0]
+    setDirty(true)
+    render()
+    renderChecks()
+    return
+  }
+  n[f] = el.value
+  setDirty(true)
+  render()
+  if (f === 'title') renderList()
+  if (f === 'obsRef' || f === 'drugRef') renderChecks()
+}
+
+tabNode.addEventListener('input', onNodeFieldInput)
+tabNode.addEventListener('change', ev => {
+  const f = ev.target.dataset && ev.target.dataset.f
+  if (f === 'kind' || f === 'state' || f === 'states') {
+    const n = byId(S.sel.id)
+    if (n && f === 'kind') {
+      const dflt = { event: ['常态', '异常'], factor: ['无', '有'], formula: ['未用', '已用'], drug: ['未用', '已用'] }[n.kind]
+      if (dflt && n.states.join() !== dflt.join()) { n.states = dflt.slice(); n.state = dflt[0] }
+      if (n.kind === 'drug' || n.kind === 'formula') n.intervenable = true
+    }
+    render()
+    renderInspector()
+    renderChecks()
+  }
+})
+
+tabNode.addEventListener('click', ev => {
+  const delEdgeBtn = ev.target.closest('[data-del-edge]')
+  if (delEdgeBtn) { ev.stopPropagation(); deleteEdge(delEdgeBtn.dataset.delEdge); return }
+
+  const goto = ev.target.closest('[data-goto]')
+  if (goto) { selectNode(goto.dataset.goto); centerOn(goto.dataset.goto); return }
+
+  const comb = ev.target.closest('[data-combine]')
+  if (comb && S.sel && S.sel.t === 'node') {
+    const n = byId(S.sel.id)
+    if (!n) return
+    n.combine = comb.dataset.combine
+    setDirty(true)
+    render()
+    renderInspector()
+    return
+  }
+
+  const act = ev.target.closest('[data-act]')
+  if (!act) return
+  if (act.dataset.act === 'del-node') deleteNode(S.sel.id)
+  if (act.dataset.act === 'focus-node') centerOn(S.sel.id)
+})
+
+tabEdge.addEventListener('input', ev => {
+  const f = ev.target.dataset.f
+  if (!f || !S.sel || S.sel.t !== 'edge') return
+  const e = S.edges.find(x => x.id === S.sel.id)
+  if (!e) return
+  e[f] = ev.target.value
+  setDirty(true)
+  render()
+})
+
+tabEdge.addEventListener('change', ev => {
+  const f = ev.target.dataset.f
+  if (f === 'toState') render()
+})
+
+tabEdge.addEventListener('click', ev => {
+  const lp = ev.target.closest('[data-logic]')
+  if (lp) {
+    const e = S.edges.find(x => x.id === S.sel.id)
+    if (!e) return
+    e.logic = lp.dataset.logic
+    setDirty(true)
+    render()
+    renderInspector()
+    return
+  }
+  const act = ev.target.closest('[data-act]')
+  if (!act) return
+  const e = S.edges.find(x => x.id === S.sel.id)
+  if (!e) return
+  if (act.dataset.act === 'del-edge') deleteEdge(e.id)
+  if (act.dataset.act === 'focus-from') { selectNode(e.from); centerOn(e.from) }
+  if (act.dataset.act === 'focus-to') { selectNode(e.to); centerOn(e.to) }
+})
+
+// ---- tabs ----
+$('mech-tabs').addEventListener('click', ev => {
+  const b = ev.target.closest('.tab')
+  if (b) switchTab(b.dataset.tab)
+})
+
+// ---- 左侧清单 / 体检 ----
+$('mech-node-list').addEventListener('click', ev => {
+  const row = ev.target.closest('[data-node]')
+  if (!row) return
+  selectNode(row.dataset.node)
+  centerOn(row.dataset.node)
+})
+
+$('mech-search').addEventListener('input', ev => {
+  S.filters.text = ev.target.value
+  renderList()
+})
+
+$('mech-kind-filters').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-kind]')
+  if (!b) return
+  const k = b.dataset.kind
+  if (S.filters.kinds.has(k)) S.filters.kinds.delete(k)
+  else S.filters.kinds.add(k)
+  b.classList.toggle('on', S.filters.kinds.has(k))
+  renderList()
+})
+
+$('mech-flag-filters').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-flag]')
+  if (!b) return
+  const k = b.dataset.flag
+  if (S.filters.flags.has(k)) S.filters.flags.delete(k)
+  else S.filters.flags.add(k)
+  b.classList.toggle('on', S.filters.flags.has(k))
+  renderList()
+})
+
+$('mech-checks').addEventListener('click', ev => {
+  const row = ev.target.closest('[data-ids]')
+  if (!row) return
+  const ids = row.dataset.ids.split(',').filter(Boolean)
+  if (!ids.length) return
+  S.filters.kinds.clear()
+  S.filters.flags.clear()
+  for (const b of $('mech-kind-filters').querySelectorAll('.seg')) b.classList.remove('on')
+  for (const b of $('mech-flag-filters').querySelectorAll('.seg')) b.classList.remove('on')
+  S.filters.text = ''
+  $('mech-search').value = ''
+  // 用「黑箱 / 可观测 / 可干预」的标记无法精确复现任意集合，
+  // 所以这里直接跳到第一个，并在清单里高亮它
+  selectNode(ids[0])
+  centerOn(ids[0])
+  if (ids.length > 1) toast(`共 ${ids.length} 个，先跳到第一个`)
+})
+
+// ---- 工具栏 ----
+$('btn-zoom-in').addEventListener('click', () => {
+  const r = svg.getBoundingClientRect()
+  zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.2)
+})
+$('btn-zoom-out').addEventListener('click', () => {
+  const r = svg.getBoundingClientRect()
+  zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.2)
+})
+$('btn-fit').addEventListener('click', fitView)
+$('btn-tidy').addEventListener('click', () => {
+  if (S.nodes.length && !window.confirm('重新排布会覆盖手动拖出来的位置，继续？')) return
+  tidy()
+})
+$('chk-edges').addEventListener('change', ev => { S.opts.edges = ev.target.checked; render() })
+$('chk-state').addEventListener('change', ev => { S.opts.state = ev.target.checked; render() })
+$('chk-path').addEventListener('change', ev => { S.opts.path = ev.target.checked; render() })
+$('chk-guard').addEventListener('change', ev => { S.opts.guard = ev.target.checked; render() })
+
+// ---- 顶栏 ----
+$('btn-mech-save').addEventListener('click', save)
+$('btn-mech-reload').addEventListener('click', () => {
+  if (S.dirty && !window.confirm('有未保存的改动，确定丢弃并重新载入？')) return
+  load()
+})
+$('btn-mech-clear').addEventListener('click', () => {
+  if (!S.nodes.length) { toast('画布已经是空的'); return }
+  if (!window.confirm(`清空画布上全部 ${S.nodes.length} 个节点、${S.edges.length} 条边？\n（清空后要先保存才会写盘，也可以重新载入示例）`)) return
+  S.nodes = []
+  S.edges = []
+  S.sel = null
+  setDirty(true)
+  render()
+  renderInspector()
+  renderList()
+  renderChecks()
+})
+$('btn-mech-example').addEventListener('click', async () => {
+  if (S.dirty && !window.confirm('有未保存的改动，载入示例会覆盖当前画布。继续？')) return
+  try {
+    const g = await apiGet('/api/mech/example?id=mahuang_tang')
+    adopt(g)
+    setDirty(true)
+    render()
+    renderInspector()
+    renderList()
+    renderChecks()
+    fitView()
+    toast('已载入麻黄汤示例（记得保存才会写盘）', 'ok')
+  } catch (e) {
+    toast('载入示例失败：' + e.message, 'err')
+  }
+})
+$('btn-mech-export').addEventListener('click', () => {
+  const data = JSON.stringify({
+    version: 1, name: S.name, note: S.note,
+    nodes: S.nodes, edges: S.edges, view: S.view
+  }, null, 2)
+  const blob = new Blob([data], { type: 'application/json' })
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = 'mechanism-graph.json'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+})
+
+// ---- 键盘 ----
+window.addEventListener('keydown', ev => {
+  const tag = (ev.target.tagName || '').toLowerCase()
+  const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || ev.target.isContentEditable
+
+  if (ev.key === 'Escape') {
+    if (!modalHost.classList.contains('hidden')) return
+    S.sel = null
+    S.link = null
+    svg.classList.remove('linking')
+    render()
+    renderInspector()
+    renderList()
+    return
+  }
+  if (typing) return
+
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 's') {
+    ev.preventDefault()
+    save()
+    return
+  }
+  if (ev.key === 'Delete' || ev.key === 'Backspace') {
+    if (!S.sel) return
+    ev.preventDefault()
+    if (S.sel.t === 'node') deleteNode(S.sel.id)
+    else deleteEdge(S.sel.id)
+    return
+  }
+  if (ev.key === 'f' || ev.key === 'F') { fitView(); return }
+  if (ev.key === '+' || ev.key === '=') {
+    const r = svg.getBoundingClientRect()
+    zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.2)
+  }
+  if (ev.key === '-') {
+    const r = svg.getBoundingClientRect()
+    zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.2)
+  }
+})
+
+window.addEventListener('beforeunload', ev => {
+  if (!S.dirty) return
+  ev.preventDefault()
+  ev.returnValue = ''
+})
+
+// ============================================================
+// 保存 / 载入 / 启动
+// ============================================================
+
+async function save() {
+  try {
+    const r = await apiPost('/api/mech/save', {
+      graph: {
+        version: 1,
+        name: S.name,
+        note: S.note,
+        nodes: S.nodes,
+        edges: S.edges,
+        view: S.view
+      }
+    })
+    setDirty(false)
+    const c = r.counts || {}
+    toast(`已保存到 ${r.file}（${c.nodes} 节点 / ${c.edges} 边）` +
+      (r.backup ? `，旧版本备份在 ${r.backup}` : ''), 'ok')
+    $('status-left').textContent = '已保存 ' + new Date().toLocaleTimeString()
+  } catch (e) {
+    toast('保存失败：' + e.message, 'err')
+  }
+}
+
+async function load() {
+  try {
+    const g = await apiGet('/api/mech/load')
+    adopt(g)
+    S.file = g.file || ''
+    S.examples = g.examples || []
+    setDirty(false)
+    render()
+    renderInspector()
+    renderList()
+    renderChecks()
+    renderLegend()
+    fitView()
+    $('status-left').textContent = '已载入 ' + S.file
+    if (g.error) toast(g.error, 'err')
+    else if (g.missing) toast('还没有画布文件，已经准备了一份空白的', 'warn')
+  } catch (e) {
+    toast('载入失败：' + e.message, 'err')
+    $('status-left').textContent = '载入失败'
+  }
+}
+
+async function loadRefs() {
+  try {
+    const r = await apiGet('/api/mech/refs')
+    S.refs = { symptoms: r.symptoms || [], summaries: r.summaries || [], formulas: r.formulas || [] }
+    $('dl-obs').innerHTML = S.refs.symptoms
+      .map(s => `<option value="${esc(s.name)}">${esc(s.title)}</option>`).join('')
+    $('dl-drug').innerHTML = S.refs.formulas
+      .map(s => `<option value="${esc(s.name)}">${esc(s.title)}</option>`).join('')
+    renderChecks()
+  } catch (e) {
+    // 拿不到就只是少了补全和「关联节点不存在」这一项检查，不影响画布
+  }
+}
+
+async function boot() {
+  renderLegend()
+  await loadRefs()
+  await load()
+  window.addEventListener('resize', () => render())
+}
+
+boot()

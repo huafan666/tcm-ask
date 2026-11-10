@@ -12,7 +12,17 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const JS_DIR = path.join(__dirname, 'public', 'js')
-const HTML = path.join(__dirname, 'public', 'index.html')
+
+// 开发端现在是多个页面：插件画布 index.html + 因果事件画布 mech.html。
+// getElementById 检查按「所有页面 id 的并集」来做——一个 id 只要在某个页面里
+// 存在就算通过（同一个 js 模块只服务一个页面，不需要知道是哪个）。
+const PAGES = [
+  { html: 'index.html', js: 'js/app.js' },
+  { html: 'mech.html', js: 'js/mech.js' }
+].map(p => Object.assign({}, p, { abs: path.join(__dirname, 'public', p.html) }))
+  .filter(p => fs.existsSync(p.abs))
+
+const HTML = PAGES.length ? PAGES[0].abs : path.join(__dirname, 'public', 'index.html')
 
 let errors = 0
 let warns = 0
@@ -118,12 +128,13 @@ for (const need of [
   }
 }
 
-console.log('\n--- 3. getElementById 的 id 是否都存在于 index.html ---')
-const html = read(HTML)
+console.log('\n--- 3. getElementById 的 id 是否都存在于某个页面里 ---')
 const ids = new Set()
-let m
-const reId = /\sid="([^"]+)"/g
-while ((m = reId.exec(html))) ids.add(m[1])
+for (const page of PAGES) {
+  let mm
+  const reId = /\sid="([^"]+)"/g
+  while ((mm = reId.exec(read(page.abs)))) ids.add(mm[1])
+}
 const usedIds = new Map()
 for (const f of files) {
   const re = /getElementById\(\s*['"]([^'"]+)['"]\s*\)/g
@@ -133,17 +144,29 @@ for (const f of files) {
     usedIds.get(mm[1]).add(f)
   }
 }
-// 动态创建的 id（JS 自己塞进弹窗的，不在 index.html 里）单独放行
-const dynamicOk = new Set(['pd-input', 'pd-err', 'nn-kind', 'nn-name', 'nn-title', 'nn-trigger', 'nn-ask', 'nn-contra', 'nn-err', 'lp-path', 'layer-edge-labels'])
+// 动态创建的 id（JS 自己塞进弹窗的，不在任何 html 里）单独放行
+const dynamicOk = new Set([
+  'pd-input', 'pd-err', 'nn-kind', 'nn-name', 'nn-title', 'nn-trigger', 'nn-ask', 'nn-contra', 'nn-err',
+  'lp-path', 'layer-edge-labels',
+  'mn-title', 'mn-states', 'mn-kinds'
+])
 for (const [id, where] of usedIds) {
   if (dynamicOk.has(id)) continue
-  if (!ids.has(id)) fail(`index.html 里没有 id="${id}"（被 ${[...where].join(', ')} 使用）`)
+  if (!ids.has(id)) fail(`没有页面含有 id="${id}"（被 ${[...where].join(', ')} 使用）`)
 }
 
-console.log('\n--- 4. index.html 引用的资源是否存在 ---')
-for (const ref of ['style.css', 'js/app.js']) {
-  const p = path.join(__dirname, 'public', ref)
-  if (!fs.existsSync(p)) fail(`index.html 引用了不存在的 ${ref}`)
+console.log('\n--- 4. 各页面引用的资源是否存在 ---')
+for (const page of PAGES) {
+  const h = read(page.abs)
+  const refs = new Set()
+  let mm
+  const reRef = /(?:href|src)="\.\/([^"]+)"/g
+  while ((mm = reRef.exec(h))) refs.add(mm[1])
+  if (!refs.has(page.js)) fail(`${page.html} 没有引用 ${page.js}`)
+  for (const ref of refs) {
+    const p = path.join(__dirname, 'public', ref)
+    if (!fs.existsSync(p)) fail(`${page.html} 引用了不存在的 ${ref}`)
+  }
 }
 
 console.log('\n--- 5. 导出未使用提示（不影响运行）---')

@@ -1,0 +1,416 @@
+/* ==========================================================================
+   中医辨证助手 · 因果事件画布（管理员）  mech.css
+   只放这一页新增的东西。基础组件（顶栏/侧栏/按钮/输入/状态栏/弹窗）
+   全部复用 style.css，避免两套主题慢慢跑偏。
+   ========================================================================== */
+
+/* ===== 左侧面板里嵌的小节标题 ===== */
+.panel-head-inline{
+  border-top:1px solid var(--border);
+  margin-top:10px;
+}
+
+/* ===== 左：事件清单行 ===== */
+.mech-item{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 8px;
+  border-radius:var(--r-sm);
+  cursor:pointer;
+  border:1px solid transparent;
+}
+.mech-item:hover{background:var(--hover)}
+.mech-item.active{
+  background:var(--active-row);
+  border-color:var(--accent-ring);
+}
+.mech-item-dot{
+  width:9px;height:9px;border-radius:50%;
+  flex:0 0 auto;
+  box-shadow:0 0 0 3px rgba(255,255,255,.04);
+}
+.mech-item-dot.dashed{
+  background:transparent !important;
+  border:1.5px dashed currentColor;
+}
+.mech-item-title{
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:var(--text);
+}
+.mech-item-sub{
+  flex:0 0 auto;
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--text-3);
+}
+
+/* ===== 左：体检 ===== */
+.mech-checks{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:2px 0 8px;
+}
+.mech-check{
+  display:flex;
+  align-items:baseline;
+  gap:7px;
+  padding:5px 8px;
+  border-radius:var(--r-sm);
+  background:var(--card);
+  border-left:2px solid var(--text-disabled);
+  font-size:12px;
+  color:var(--text-2);
+  line-height:1.45;
+}
+.mech-check b{color:var(--text);font-variant-numeric:tabular-nums}
+.mech-check.lv-ok{border-left-color:var(--ok)}
+.mech-check.lv-warn{border-left-color:var(--warn)}
+.mech-check.lv-bad{border-left-color:var(--danger)}
+.mech-check-click{cursor:pointer}
+.mech-check-click:hover{background:var(--hover-strong)}
+
+/* ===== 画布 ===== */
+#mech-canvas{
+  width:100%;
+  height:100%;
+  display:block;
+  cursor:default;
+  background:var(--bg-canvas);
+  user-select:none;
+}
+#mech-canvas.panning{cursor:grabbing}
+#mech-canvas.linking{cursor:crosshair}
+
+/* 节点 ==================================================== */
+.mech-node{cursor:pointer}
+.mech-node .node-box{
+  stroke-width:1.5;
+  transition:filter .12s ease;
+}
+.mech-node:hover .node-box{filter:brightness(1.22)}
+.mech-node.sel .node-box{
+  stroke-width:2.5;
+  filter:drop-shadow(0 0 6px rgba(94,234,212,.55));
+}
+.mech-node .node-title{
+  font-family:var(--font-sans);
+  font-size:13px;
+  font-weight:600;
+  fill:var(--text);
+  pointer-events:none;
+  dominant-baseline:middle;
+}
+.mech-node .node-state{
+  font-family:var(--font-sans);
+  font-size:11px;
+  fill:var(--text-2);
+  pointer-events:none;
+  dominant-baseline:middle;
+}
+.mech-node.abnormal .node-state{fill:var(--warn)}
+.mech-node.normal .node-box{opacity:.72}
+.mech-node .node-badge{
+  font-family:var(--font-sans);
+  font-size:10px;
+  font-weight:700;
+  dominant-baseline:middle;
+  text-anchor:middle;
+  pointer-events:none;
+}
+.mech-node .node-combine{
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:700;
+  fill:var(--accent-text);
+  dominant-baseline:middle;
+  text-anchor:middle;
+  pointer-events:none;
+}
+.mech-node .node-port{
+  fill:var(--accent);
+  stroke:var(--bg-canvas);
+  stroke-width:1;
+  cursor:crosshair;
+  opacity:0;
+  transition:opacity .1s ease;
+}
+.mech-node:hover .node-port,
+.mech-node.sel .node-port{opacity:1}
+
+/* 连线 ==================================================== */
+.mech-edge{
+  fill:none;
+  cursor:pointer;
+}
+.mech-edge-hit{
+  fill:none;
+  stroke:transparent;
+  stroke-width:12;
+  cursor:pointer;
+}
+.mech-edge.sel{
+  filter:drop-shadow(0 0 5px rgba(94,234,212,.5));
+}
+.mech-edge-label{
+  font-family:var(--font-sans);
+  font-size:10px;
+  fill:var(--edge-label);
+  pointer-events:none;
+  paint-order:stroke;
+  stroke:var(--bg-canvas);
+  stroke-width:3px;
+  stroke-linejoin:round;
+}
+.mech-edge-label.guard{fill:var(--warn)}
+
+/* 压暗（高亮路径时不在链上的东西） */
+.mech-dim{opacity:.14;transition:opacity .12s ease}
+.mech-focus{opacity:1}
+
+/* 拖拽中的临时线 */
+#mech-templine{
+  fill:none;
+  stroke:var(--accent-text);
+  stroke-width:2;
+  stroke-dasharray:5 4;
+  pointer-events:none;
+}
+
+/* ===== 右：检视器 ===== */
+.mech-insp{
+  padding:10px 12px 22px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.mech-empty{
+  padding:22px 14px;
+  color:var(--text-3);
+  font-size:12px;
+  line-height:1.7;
+}
+.mech-empty b{color:var(--text-2)}
+
+.mf{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.mf-label{
+  font-size:11px;
+  color:var(--text-bright);
+  letter-spacing:.02em;
+}
+.mf-label .mf-hint{
+  color:var(--text-disabled);
+  font-weight:400;
+  margin-left:4px;
+}
+.mf input[type=text],
+.mf input[type=number],
+.mf select,
+.mf textarea{
+  width:100%;
+  background:var(--input);
+  color:var(--text);
+  border:1px solid var(--border-input);
+  border-radius:var(--r-sm);
+  padding:5px 7px;
+  font-family:var(--font-sans);
+  font-size:12px;
+  outline:none;
+}
+.mf textarea{
+  resize:vertical;
+  min-height:62px;
+  line-height:1.55;
+}
+.mf input:focus,
+.mf select:focus,
+.mf textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px var(--accent-ring);
+}
+.mf-row{
+  display:flex;
+  gap:8px;
+}
+.mf-row > *{flex:1 1 0;min-width:0}
+.mf-inline{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:12px;
+  color:var(--text-2);
+  cursor:pointer;
+}
+.mf-inline input[type=checkbox]{
+  width:14px;height:14px;accent-color:var(--accent);cursor:pointer;
+}
+.mf-mono{font-family:var(--font-mono);font-size:11px;color:var(--text-3)}
+
+.mf-sec{
+  border-top:1px solid var(--border);
+  padding-top:10px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.mf-sec-head{
+  font-size:11px;
+  color:var(--text-bright);
+  display:flex;
+  justify-content:space-between;
+}
+.mf-link{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 7px;
+  border-radius:var(--r-xs);
+  background:var(--card);
+  font-size:12px;
+  color:var(--text-2);
+  cursor:pointer;
+}
+.mf-link:hover{background:var(--hover-strong);color:var(--text)}
+.mf-link .mf-link-logic{
+  font-size:10px;
+  font-family:var(--font-mono);
+  color:var(--text-3);
+  flex:0 0 auto;
+}
+.mf-link .mf-link-name{
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+ text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.mf-del{
+  flex:0 0 auto;
+  background:none;
+  border:none;
+  color:var(--text-disabled);
+  cursor:pointer;
+  font-size:13px;
+  line-height:1;
+  padding:2px 4px;
+  border-radius:var(--r-xs);
+}
+.mf-del:hover{color:var(--danger);background:rgba(248,113,113,.12)}
+
+.mf-btns{
+  display:flex;
+  gap:8px;
+  margin-top:4px;
+}
+.mf-btns .btn{flex:1 1 0}
+.btn-danger{
+  color:#fecaca;
+  border-color:rgba(248,113,113,.35);
+  background:rgba(248,113,113,.10);
+}
+.btn-danger:hover{background:rgba(248,113,113,.18)}
+
+/* 逻辑选择：五选一 */
+.mech-logics{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+}
+.mech-logic{
+  padding:4px 9px;
+  font-size:11px;
+  border-radius:999px;
+  border:1px solid var(--border-strong);
+  background:var(--card);
+  color:var(--text-2);
+  cursor:pointer;
+}
+.mech-logic:hover{background:var(--hover-strong)}
+.mech-logic.on{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  color:var(--accent-text);
+}
+
+/* ===== 图例 ===== */
+.mech-legend{
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  font-size:12px;
+  color:var(--text-2);
+  line-height:1.6;
+}
+.mech-legend h4{
+  margin:0 0 4px;
+  font-size:11px;
+  font-weight:600;
+  color:var(--text-bright);
+  letter-spacing:.04em;
+}
+.mech-legend-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:2px 0;
+}
+.mech-legend-swatch{
+  flex:0 0 auto;
+  width:24px;height:12px;
+  border-radius:3px;
+}
+.mech-legend-line{
+  flex:0 0 auto;
+  width:26px;height:0;
+  border-top-width:2px;
+  border-top-style:solid;
+}
+
+/* 顶栏保存按钮上的未保存标记 */
+.badge-dirty{
+  background:rgba(251,191,36,.18);
+  color:var(--warn);
+  border-color:rgba(251,191,36,.45);
+}
+
+/* ===== 弹窗里的新建表单 ===== */
+.mech-new{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:360px;
+  max-width:520px;
+}
+.mech-new-kinds{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+}
+.mech-new-kind{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  padding:8px 10px;
+  border-radius:var(--r);
+  border:1px solid var(--border-strong);
+  background:var(--card);
+  cursor:pointer;
+  text-align:left;
+}
+.mech-new-kind:hover{background:var(--hover-strong)}
+.mech-new-kind.on{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+}
+.mech-new-kind b{font-size:12px;color:var(--text);font-weight:600}
+.mech-new-kind span{font-size:11px;color:var(--text-3)}
