@@ -8,9 +8,9 @@
 //   2) needs 全部满足：引擎按依赖算出 yes
 //
 // needs 语法（两层）：
-//   'fever.yes'   → 对象 fever 必须为 yes
-//   'fever.no'    → 对象 fever 必须为 no
-//   'fever'       → 简写，等价 fever.yes
+//   '发热.yes'   → 对象 发热 必须为 yes
+//   '发热.no'    → 对象 发热 必须为 no
+//   '发热'       → 简写，等价 发热.yes
 //   ['a','b']            → 单路径，路径内 AND
 //   [['a','b'],['c','d']]  → 多路径 OR，每条路径内 AND
 //
@@ -20,7 +20,7 @@
 const { MUTEX, COMPLEMENT, SPECIALIZE, PARENT_OF } = require('../data/symptom-relations')
 
 // 医案里极常见的阴性表述（「无汗」「没有腹泻」「不渴」「未见发热」「否认腹痛」）。
-// 以前只有 negate() 里手写过的词才认得，于是「无腹泻」会把 diarrhea 判成 yes，
+// 以前只有 negate() 里手写过的词才认得，于是「无腹泻」会把 下利 判成 yes，
 // 进而误点亮葛根汤/小青龙汤这类依赖下利的方子。这里在引擎层统一兜一层否定前缀。
 const NEG_CUE_END = /(否认|未见|无明显|没有|无|沒|没|未|不|非)$/
 const NEG_CUE_NEAR = /(否认|未见|无明显|没有)[^，。；,.;、:：\n]{0,4}$/
@@ -50,7 +50,7 @@ function keywordsOf(def, which = 'trigger') {
 
 /**
  * negate() 命中了才算「明确没有」。
- * 但 negate 词自己也可能是被否定的：「没有汗」里的「有汗」是 no_sweat 的否定词，
+ * 但 negate 词自己也可能是被否定的：「没有汗」里的「有汗」是 无汗 的否定词，
  * 这里不能因为字面上有「有汗」就判「有汗」。所以逐次命中都过一遍否定前缀检查。
  */
 function negateHit(def, text) {
@@ -95,6 +95,12 @@ class Engine {
   constructor(registry) {
     this.registry = registry
     this.state = {}
+    // 名字就是中文名，title 字段已废弃 —— 这里统一兜底成 name，
+    // 下游（asker / session / 界面）读 def.title 时不用再判空
+    for (const n of Object.keys(registry)) {
+      const d = registry[n]
+      if (d && !d.title) d.title = n
+    }
     // 关系约束（互补 / 互斥 / 上位下位），由 data/symptom-relations.js 提供
     this.complement = COMPLEMENT || []
     this.mutex = MUTEX || []
@@ -294,8 +300,8 @@ class Engine {
     //
     // 三态可回退（这条也是实跑逼出来的）：
     // 中间某一步可能把某个症状暂时置成 no，稍后又被关系约束翻回来
-    //（例：出汗闸门答「否」→ 先把 no_sweat 置 no → 麻黄汤三条路径全断 → 判 no；
-    //  紧接着「互补」约束把 no_sweat 翻回 yes，可麻黄汤已经卡在 no 上回不来了）。
+    //（例：出汗闸门答「否」→ 先把 无汗 置 no → 麻黄汤三条路径全断 → 判 no；
+    //  紧接着「互补」约束把 无汗 翻回 yes，可麻黄汤已经卡在 no 上回不来了）。
     // 所以这里必须允许 no → unknown 回退，否则节点会被一个瞬时状态永久判死。
     const next = anyPathOk ? 'yes' : (allPathsBlocked ? 'no' : 'unknown')
     if (this.state[name] !== next) this.state[name] = next

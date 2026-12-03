@@ -70,7 +70,7 @@ function hasQuestionShape(q) {
   // ---- 3. 定向回答直到收敛 ----
   console.log('\n[3] POST /api/input  按症状定向回答，直到出结论')
   // 扮演一个「太阳伤寒」病人：这些症状答「是」，其它一律答「否」
-  const WANT = new Set(['no_sweat', 'wind_aversion', 'cold_aversion', 'fever', 'body_pain', 'chuan', 'vomiting'])
+  const WANT = new Set(['无汗', '恶风', '恶寒', '发热', '体痛', '喘', '呕逆'])
   let finished = false
   let result = null
   let r = r1

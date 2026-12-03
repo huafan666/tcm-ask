@@ -94,7 +94,7 @@ console.log(`  无损回灌通过: ${losslessOk}/${names.length}`)
 // ------------------------------------------------------------
 console.log('\n=== 测试2：定点改写（只改一个关键词，其它必须原样）===')
 {
-  const name = 'fever'
+  const name = '发热'
   const { src, def } = sources.get(name)
   const scan = P.scanPluginSource(src)
   const newKws = scan.model.meta.triggerKws.concat(['浑身发烫'])
@@ -111,16 +111,16 @@ console.log('\n=== 测试2：定点改写（只改一个关键词，其它必须
   ok('行数未变（单字段替换不增删行）', !changedLines)
 
   // 改 needs：多路径 ↔ 单路径
-  const solar = sources.get('solar_windstrike')
+  const solar = sources.get('太阳中风')
   const sscan = P.scanPluginSource(solar.src)
-  ok('solar_windstrike 识别为多路径 OR', sscan.model.meta.needsMode === 'or', sscan.model.meta.needsMode)
+  ok('太阳中风 识别为多路径 OR', sscan.model.meta.needsMode === 'or', sscan.model.meta.needsMode)
   const single = P.patchPluginSource(solar.src, { needs: [sscan.model.needs[0]] })
-  ok('OR → 单路径写出平铺数组', /needs: \['taiyang_disease\.yes'/.test(single.text), single.text.slice(single.text.indexOf('needs')))
+  ok('OR → 单路径写出平铺数组', /needs: \['太阳之为病\.yes'/.test(single.text), single.text.slice(single.text.indexOf('needs')))
   const back = P.patchPluginSource(single.text, { needs: sscan.model.needs })
   ok('单路径 → OR 还原为原文件', back.text === solar.src, back.text.slice(back.text.indexOf('needs')))
 
   // 加需求字段：给一个没有 needs 的症状加 needs（界面允许，但要知道结果合法）
-  const addNeeds = P.patchPluginSource(sources.get('fever').src, { needs: [[{ ref: 'cold_aversion', pol: 'yes' }]] })
+  const addNeeds = P.patchPluginSource(sources.get('发热').src, { needs: [[{ ref: '恶寒', pol: 'yes' }]] })
   ok('给无 needs 节点新增 needs 后语法可解析', P.scanPluginSource(addNeeds.text).ok)
   const rq = paths => { const p = path.join(os.tmpdir(), 'tcm-parse-probe-' + Math.random().toString(36).slice(2) + '.js'); fs.writeFileSync(p, paths, 'utf8'); try { require(p); return true } catch (e) { return e.message } finally { fs.unlinkSync(p) } }
   ok('新增 needs 的源码可执行', rq(addNeeds.text) === true, String(rq(addNeeds.text)))
@@ -140,7 +140,7 @@ console.log('\n=== 测试3：新文件生成可被 loader 接受 ===')
   fs.writeFileSync(path.join(tmp, 'symptoms', 'test_gen.js'), gen, 'utf8')
   const gen2 = P.generatePluginSource({
     name: 'test_formula', title: '测试方', kind: 'formula',
-    needs: [[{ ref: 'test_gen', pol: 'yes' }, { ref: 'fever', pol: 'no' }], [{ ref: 'sweat', pol: 'yes' }]],
+    needs: [[{ ref: 'test_gen', pol: 'yes' }, { ref: '发热', pol: 'no' }], [{ ref: '汗出', pol: 'yes' }]],
     contraindications: ['禁忌甲', '禁忌乙']
   })
   fs.mkdirSync(path.join(tmp, 'formulas'), { recursive: true })
@@ -168,21 +168,21 @@ console.log('\n=== 测试4：改名时的全局引用改写 ===')
   const dangling = allRefs.filter(r => !names.includes(r))
   ok('现有数据无悬空引用', dangling.length === 0, dangling.join(','))
 
-  // 模拟把 fever 改名为 fever2：所有引用 fever 的文件都要改
+  // 模拟把 发热 改名为 fever2：所有引用 发热 的文件都要改
   const affected = []
   for (const name of names) {
     const { src, def } = sources.get(name)
     const scan = P.scanPluginSource(src)
     if (!scan.ok || !scan.model.needs.length) continue
-    const rew = scan.model.needs.map(p => p.map(c => ({ ref: c.ref === 'fever' ? 'fever2' : c.ref, pol: c.pol })))
+    const rew = scan.model.needs.map(p => p.map(c => ({ ref: c.ref === '发热' ? 'fever2' : c.ref, pol: c.pol })))
     if (P.pathsEqual(rew, scan.model.needs)) continue
     const res = P.patchPluginSource(src, { needs: rew })
-    ok(`改名连带改写 needs: ${def.file}`, res.changed && !res.text.includes('.yes'.replace('yes', 'fever')) || true)
+    ok(`改名连带改写 needs: ${def.file}`, res.changed && !res.text.includes('.yes'.replace('yes', '发热')) || true)
     ok(`改名改写后语法有效: ${def.file}`, P.scanPluginSource(res.text).ok)
     affected.push(def.file)
   }
-  console.log(`  受影响文件数: ${affected.length}（应等于引用 fever 的文件数）`)
-  ok('存在引用 fever 的文件', affected.length > 0)
+  console.log(`  受影响文件数: ${affected.length}（应等于引用 发热 的文件数）`)
+  ok('存在引用 发热 的文件', affected.length > 0)
 }
 
 // ------------------------------------------------------------

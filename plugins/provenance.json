@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-10T03:44:36.599Z",
+  "generatedAt": "2026-12-03T09:17:11.399Z",
   "sources": {
     "shanghanlun": {
       "label": "伤寒论原方",
@@ -31,746 +31,746 @@
     }
   },
   "nodes": {
-    "abdominal_fullness": {
+    "腹胀满": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "abdominal_pain": {
+    "腹痛(时痛)": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "alternating_cold_heat": {
+    "往来寒热": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "auto_sweat": {
+    "自汗出": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "baifa": {
+    "白发": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "belching": {
+    "噫气": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "belch_food_smell": {
+    "干噫食臭": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "below_palp": {
+    "脐下悸": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "ben_tun": {
+    "奔豚": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "blood_pus_stool": {
+    "便脓血": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "body_ache_stiff": {
+    "身体疼烦不能转侧": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "body_heavy": {
+    "身重": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "body_pain": {
+    "体痛": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "borborygmus": {
+    "腹中雷鸣": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "burning": {
+    "身体灼热": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "buyun": {
+    "不孕": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "chest_fullness": {
+    "胸满": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "chest_lump_hard": {
+    "胸中痞硬": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "chongji": {
+    "虫积": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "chronic_diarrhea": {
+    "久利(拉肚子久)": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "chuan": {
+    "喘": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "clear_grain_diarrhea": {
+    "下利清谷": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "cold_aversion": {
+    "恶寒": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "cold_drink_desire": {
+    "喜冷饮或吃冰": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "cold_extremities": {
+    "手足逆冷": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "constipation": {
+    "便秘": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "cough": {
+    "咳": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "dahan": {
+    "打鼾或鼾声": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "dark_urine": {
+    "小便黄": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "day_agitated_night_calm": {
+    "昼烦夜静": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "delirium": {
+    "譫语": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "diarrhea": {
+    "下利": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "dizziness": {
+    "头眩": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "duomeng": {
+    "多梦": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "duzijiaotonghuocitong": {
+    "肚子绞痛或刺痛": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "easy_urination": {
+    "小便自利": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "epigastric_fullness": {
+    "心下满": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "epigastric_lump_soft": {
+    "心下痞(但满不痛、按之濡)": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "er_ming": {
+    "耳鸣": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "fengchi_tong": {
+    "风池穴痛": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "张明远",
       "byAt": "2026-11-08"
     },
-    "fever": {
+    "发热": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "flatus": {
+    "放屁或转矢气": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "frequent_urination": {
+    "小便数": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "fubulentong": {
+    "腹部冷痛": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "full_epigastric_hard_pain": {
+    "心下至少腹硬满痛(不按也痛)": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "gaihua_zhongkuai": {
+    "钙化肿块": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "guoming_hongzhong": {
+    "过敏红肿": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "heart_palp": {
+    "心悸": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "houlongjinsuo": {
+    "喉咙紧缩": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "hungry": {
+    "饥饿感": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "hypochondriac_fullness": {
+    "胸胁苦满": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "jaundice": {
+    "皮肤眼睛发黄": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "jingzixishao": {
+    "精子稀少": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "joint_pain_rigid": {
+    "骨节疼烦不可屈伸": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "kouchibuqing": {
+    "口齿不清": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "leak_sweat": {
+    "漏汗": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "left_abdomen_press_pain": {
+    "左下腹(大肠)按痛": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "left_leigu_suan": {
+    "左侧肋骨酸": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "limb_spasm": {
+    "四肢微急难以屈伸": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "lower_abdominal_lump": {
+    "少腹急结": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "low_appetite": {
+    "默默不欲饮食": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "manic": {
+    "如狂": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "mild_cold": {
+    "微寒": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "neck_stiff_pain": {
+    "颈项强痛": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "no_sweat": {
+    "无汗": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "poor_complexion": {
+    "气色差或面色不好": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "press_only_pain": {
+    "心下按之则痛(仅心下)": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "qingdubianmi": {
+    "轻度便秘": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "qi_surge": {
+    "气上冲": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "restless": {
+    "躁烦": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "round_worm_vomit": {
+    "吐蛔虫": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "rufangzhongkuai": {
+    "乳房肿块": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "severe_abdominal_pain": {
+    "大实痛(拒按)": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "severe_thirst": {
+    "大烦渴": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "shouhan": {
+    "手汗": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "shuangtuiwuli": {
+    "双腿无力": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "shuangzu_re": {
+    "双足热": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "shuimianbuhao": {
+    "睡眠不好（笼统说法）": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "skin_yang": {
+    "皮肤痒": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "sleepy": {
+    "多眠睡": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "speech_difficulty": {
+    "语言难出": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "sweat": {
+    "汗出": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "tenesmus": {
+    "里急后重(下重)": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "thirsty": {
+    "口渴": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "throat_pain": {
+    "咽痛": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "throat_ulcer": {
+    "咽中生疮": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "tidal_fever": {
+    "潮热": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "tili_cha": {
+    "体力很差": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "tongjing": {
+    "痛经": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "tunyankunnan": {
+    "吞咽困难": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "tuofa": {
+    "脱发": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "tu_nongxue": {
+    "吐脓血": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "urination_difficulty": {
+    "小便难": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "vex_insomnia": {
+    "虚烦不得眠": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "vex_like_vomit": {
+    "心烦喜呕": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "vomiting": {
+    "呕逆": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "vomit_on_food": {
+    "食谷欲呕": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "vomit_on_intake": {
+    "食入口即吐": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "vomit_saliva": {
+    "干呕吐涎沫": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "wei_suan": {
+    "反酸或烧心": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "wei_tong": {
+    "胃痛（胃出血）": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "wind_aversion": {
+    "恶风": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "wocanminxian": {
+    "卧蚕明显": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "xiaobian_dilou": {
+    "小便滴漏": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "xiaobian_fuli": {
+    "小便复利": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "xiazhui": {
+    "下坠": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "xigaiyixialeng": {
+    "膝盖以下冷": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "yaguan_tong": {
+    "牙关痛": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "yanjing_duoleishui": {
+    "眼睛多泪水": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "yaosuan": {
+    "腰酸": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "yaotuisuankun": {
+    "腰腿酸困": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "yuejingjianshao": {
+    "月经减少": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "zijue_shenre": {
+    "自觉身热": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "zugengtong": {
+    "足跟痛": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "zuolei_tong": {
+    "左肋痛": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "bounding_pulse": {
+    "脉洪大": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "floating_pulse": {
+    "脉浮": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "hasty_pulse": {
+    "脉促": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "rapid_pulse": {
+    "脉数急": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "slow_pulse": {
+    "脉缓": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "tight_pulse": {
+    "脉紧": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "yin_yang_floating": {
+    "脉阴阳俱浮": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "fei_guore": {
+    "肺过热": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "ganjingbuzu": {
+    "肝精不足": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
@@ -782,7 +782,7 @@
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "no_transmission": {
+    "不传": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -790,31 +790,31 @@
       ],
       "by": "system:shanghanlun"
     },
-    "shenjingxuexu": {
+    "肾精血虚": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "shenxuebuzu": {
+    "肾血不足": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "shenyangxu": {
+    "肾阳虚": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "shuishengmu_danmubushou": {
+    "水生木但是木不受": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "solar_cold": {
+    "太阳伤寒": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -822,13 +822,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "solar_windstrike": {
+    "太阳中风": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "taiyang_disease": {
+    "太阳之为病": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -836,25 +836,25 @@
       ],
       "by": "system:shanghanlun"
     },
-    "warm_disease": {
+    "温病": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "wind_warm_disease": {
+    "风温病": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "zhongqi_buzu": {
+    "中气不足": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "baihu_jia_renshen": {
+    "白虎加人参汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -862,7 +862,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "baihu_tang": {
+    "白虎汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -876,7 +876,7 @@
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "baitong_tang": {
+    "白通汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -885,7 +885,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "baitouweng_tang": {
+    "白头翁汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -894,31 +894,31 @@
       ],
       "by": "system:shanghanlun"
     },
-    "banxia_xiexin_tang": {
+    "半夏泻心汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "buguzhi": {
+    "补骨脂": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "bushen": {
+    "补肾组合（泽泻 + 补骨脂，阳起石 + 细辛，乌药，炮附子）": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "bushenjinxue": {
+    "补肾精血（熟地黄+熟黑芝麻+龟板胶+阿胶）": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "chaihu_guizhi_ganjiang_tang": {
+    "柴胡桂枝干姜汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -926,7 +926,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "chaihu_guizhi_tang": {
+    "柴胡桂枝汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -934,7 +934,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "chaihu_jia_longgumuli_tang": {
+    "柴胡加龙骨牡蛎汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -942,13 +942,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "chaihu_yujing": {
+    "柴胡 郁金 龙胆草": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "chishizhi_yuyuliang_tang": {
+    "赤石脂禹余粮汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -956,7 +956,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "dachaihu_tang": {
+    "大柴胡汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -964,20 +964,20 @@
       ],
       "by": "system:shanghanlun"
     },
-    "dachengqi_tang": {
+    "大承气汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun",
       "note": "另见金匮要略·痉湿暍病脉证并治第二：痉病胸满口噤、卧不著席、脚挛急、齘齿"
     },
-    "dahuang_houpu_zhishi": {
+    "大黄 厚朴 枳实": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "dahuang_huanglian_xiexin_tang": {
+    "大黄黄连泻心汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -985,7 +985,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "danggui_sini_jia_wuzhuyu_shengjiang": {
+    "当归四逆加吴茱萸生姜汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -993,7 +993,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "danggui_sini_tang": {
+    "当归四逆汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1001,7 +1001,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "daqinglong_tang": {
+    "大青龙汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1009,13 +1009,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "daxianxiong_tang": {
+    "大陷胸汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "daxianxiong_wan": {
+    "大陷胸丸": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1023,13 +1023,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "didang_tang": {
+    "抵当汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "didang_wan": {
+    "抵当丸": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1037,13 +1037,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "fen_xiao_tang": {
+    "分销汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "fuling_gancao_tang": {
+    "茯苓甘草汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1052,7 +1052,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "fuling_guizhi_gancao_zao_tang": {
+    "茯苓桂枝甘草大枣汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1060,7 +1060,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "fuling_sini_tang": {
+    "茯苓四逆汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1068,19 +1068,19 @@
       ],
       "by": "system:shanghanlun"
     },
-    "fupengzi": {
+    "覆盆子": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "fuzi": {
+    "炮附子": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "fuzi_tang": {
+    "附子汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1088,7 +1088,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "fuzi_xiexin_tang": {
+    "附子泻心汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1096,7 +1096,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "gancao_fuzi_tang": {
+    "甘草附子汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1104,7 +1104,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "gancao_tang": {
+    "甘草汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1112,7 +1112,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "gancao_xiexin_tang": {
+    "甘草泻心汤": {
       "source": "shanghanlun",
       "label": "伤寒论第158条 + 金匮要略第三篇",
       "refs": [
@@ -1121,7 +1121,7 @@
       ],
       "by": "system:jinkui"
     },
-    "ganjiang_fuzi_tang": {
+    "干姜附子汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1129,7 +1129,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "ganjiang_huangqin_huanglian_renshen_tang": {
+    "干姜黄芩黄连人参汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1137,7 +1137,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "gegen_jia_banxia": {
+    "葛根加半夏汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1145,7 +1145,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "gegen_tang": {
+    "葛根汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1155,7 +1155,7 @@
       "by": "system:shanghanlun",
       "note": "另见金匮要略·痉湿暍病脉证并治第二：无汗而小便反少、气上冲胸、口噤不得语，欲作刚痉"
     },
-    "guadi_san": {
+    "瓜蒂散": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1163,13 +1163,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "guizhi_chaomaiya": {
+    "桂枝加炒麦芽": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "guizhi_fuzi_tang": {
+    "桂枝附子汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1177,7 +1177,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "guizhi_gancao_longgumuli_tang": {
+    "桂枝甘草龙骨牡蛎汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1185,7 +1185,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "guizhi_gancao_tang": {
+    "桂枝甘草汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1193,7 +1193,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "guizhi_jiagui_tang": {
+    "桂枝加桂汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1201,13 +1201,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "guizhi_jiahoupo_xingren": {
+    "桂枝加厚朴杏仁汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "guizhi_jia_dahuang_tang": {
+    "桂枝加大黄汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1215,7 +1215,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "guizhi_jia_fuzi": {
+    "桂枝加附子汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1223,7 +1223,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "guizhi_jia_gegen": {
+    "桂枝加葛根汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1231,7 +1231,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "guizhi_jia_shaoyao_tang": {
+    "桂枝加芍药汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1239,7 +1239,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "guizhi_qu_gui_jia_fuling": {
+    "桂枝去桂加茯苓白术汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1247,7 +1247,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "guizhi_qu_shaoyao": {
+    "桂枝去芍药汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1255,7 +1255,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "guizhi_qu_shaoyao_jia_fuzi": {
+    "桂枝去芍药加附子汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1263,7 +1263,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "guizhi_renshen_tang": {
+    "桂枝人参汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1271,13 +1271,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "guizhi_tang": {
+    "桂枝汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "guizhi_xinjia_tang": {
+    "桂枝加芍药生姜各一两人参三两新加汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1285,7 +1285,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "houpo_shengjiang_banxia_gangcao_renshen": {
+    "厚朴生姜半夏甘草人参汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1293,13 +1293,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "houpu": {
+    "厚朴": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "huanglian_ajiao_tang": {
+    "黄连阿胶汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1307,13 +1307,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "huanglian_huangqing": {
+    "黄连黄芩": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "huanglian_tang": {
+    "黄连汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1321,7 +1321,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "huangqin_jia_banxia_shengjiang_tang": {
+    "黄芩加半夏生姜汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1329,7 +1329,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "huangqin_tang": {
+    "黄芩汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1337,19 +1337,19 @@
       ],
       "by": "system:shanghanlun"
     },
-    "huangqi_dangsheng_shengma": {
+    "黄芪 党参 升麻": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "huangtu_tang": {
+    "黄土汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "jiegeng_tang": {
+    "桔梗汤": {
       "source": "shanghanlun",
       "label": "伤寒论第311条 + 金匮要略第七篇",
       "refs": [
@@ -1358,7 +1358,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jiuni_tang": {
+    "桂枝去芍药加蜀漆牡蛎龙骨救逆汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1366,7 +1366,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "kujiu_tang": {
+    "苦酒汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1374,13 +1374,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "lianqiao_yinhua_jinjie": {
+    "连翘银花荆芥": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "linggui_shugan_tang": {
+    "茯苓桂枝白术甘草汤(苓桂术甘汤)": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1388,7 +1388,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "mahuang_lianqiao_chixiaodou_tang": {
+    "麻黄连翘赤小豆汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1396,7 +1396,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "mahuang_tang": {
+    "麻黄汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1404,7 +1404,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "maxing_shigan_tang": {
+    "麻黄杏仁甘草石膏汤(麻杏石甘汤)": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1412,7 +1412,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "maziren_wan": {
+    "麻子仁丸": {
       "source": "shanghanlun",
       "label": "伤寒论第247条 + 金匮要略第十一篇",
       "refs": [
@@ -1421,25 +1421,25 @@
       ],
       "by": "system:jinkui"
     },
-    "muli": {
+    "牡蛎": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "muli_walengzi": {
+    "牡蛎 瓦楞子": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "nothing": {
+    "无需用药": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "qugui_jia_baizhu_tang": {
+    "去桂加白术汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1447,7 +1447,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "shaoyao_gancao_fuzi_tang": {
+    "芍药甘草附子汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1455,7 +1455,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "shengjiang_xiexin_tang": {
+    "生姜泻心汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1463,13 +1463,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "shigao": {
+    "石膏": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "shizao_tang": {
+    "十枣汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1477,13 +1477,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "shudihuang": {
+    "熟地黄 黄精 制何首乌 白术 厚朴": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "sini_san": {
+    "四逆散": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1491,7 +1491,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "sini_tang": {
+    "四逆汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1499,7 +1499,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "sini_xiaobaisan": {
+    "三物小白散": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1507,7 +1507,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "taohe_chengqi_tang": {
+    "桃核承气汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1515,13 +1515,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "taohua_tang": {
+    "桃花汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "tiaowei_chengqi_tang": {
+    "调胃承气汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1529,7 +1529,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "tongmai_sini_tang": {
+    "通脉四逆汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1537,7 +1537,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "wenha_san": {
+    "文蛤散": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1545,13 +1545,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "wuling_san": {
+    "五苓散": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "wumei_wan": {
+    "乌梅丸": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1559,13 +1559,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "wuzhuyu_tang": {
+    "吴茱萸汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "xiaochaihu_tang": {
+    "小柴胡汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1573,13 +1573,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "xiaochengqi_tang": {
+    "小承气汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "xiaojianzhong_tang": {
+    "小建中汤": {
       "source": "shanghanlun",
       "label": "伤寒论第100/102条 + 金匮要略第六篇",
       "refs": [
@@ -1589,13 +1589,13 @@
       ],
       "by": "system:jinkui"
     },
-    "xiaoqinglong_tang": {
+    "小青龙汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "xiaoxianxiong_tang": {
+    "小陷胸汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1603,7 +1603,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "xuanfu_daizhe_tang": {
+    "旋覆代赭汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1611,13 +1611,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "yinchenhao_tang": {
+    "茵陈蒿汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "zhenwu_tang": {
+    "真武汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1625,13 +1625,13 @@
       ],
       "by": "system:shanghanlun"
     },
-    "zhigancao": {
+    "炙甘草": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "zhigancao_tang": {
+    "炙甘草汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1639,7 +1639,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "zhizi_bopi_tang": {
+    "栀子檗皮汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1647,7 +1647,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "zhizi_chi_tang": {
+    "栀子豉汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1657,7 +1657,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "zhizi_ganjiang_tang": {
+    "栀子干姜汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1665,7 +1665,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "zhizi_houpo_tang": {
+    "栀子厚朴汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1673,7 +1673,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "zhufu_tang": {
+    "猪肤汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1681,7 +1681,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "zhuling_tang": {
+    "猪苓汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1689,7 +1689,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "gang_jing": {
+    "刚痉": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1697,7 +1697,7 @@
       ],
       "by": "system:jinkui"
     },
-    "rou_jing": {
+    "柔痉": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1705,7 +1705,7 @@
       ],
       "by": "system:jinkui"
     },
-    "kou_jin": {
+    "口噤": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1713,7 +1713,7 @@
       ],
       "by": "system:jinkui"
     },
-    "bei_fan_zhang": {
+    "背反张": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1721,7 +1721,7 @@
       ],
       "by": "system:jinkui"
     },
-    "du_tou_dong_yao": {
+    "独头动摇": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1729,7 +1729,7 @@
       ],
       "by": "system:jinkui"
     },
-    "mian_chi": {
+    "面赤": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1737,7 +1737,7 @@
       ],
       "by": "system:jinkui"
     },
-    "mu_chi": {
+    "目赤": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1745,7 +1745,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jing_bing": {
+    "痉病": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1753,7 +1753,7 @@
       ],
       "by": "system:jinkui"
     },
-    "gualou_guizhi_tang": {
+    "栝蒌桂枝汤": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1821,7 +1821,7 @@
       "noteBy": "平台管理员",
       "noteAt": "2026-11-08"
     },
-    "press_pain_aggravated": {
+    "按之痛剧": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1829,7 +1829,7 @@
       ],
       "by": "system:jinkui"
     },
-    "short_breath": {
+    "短气": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1837,7 +1837,7 @@
       ],
       "by": "system:jinkui"
     },
-    "mild_edema": {
+    "身微肿": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1845,7 +1845,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fangji_huangqi_tang": {
+    "防己黄芪汤": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1853,7 +1853,7 @@
       ],
       "by": "system:jinkui"
     },
-    "mahuang_jia_zhu_tang": {
+    "麻黄加术汤": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1861,7 +1861,7 @@
       ],
       "by": "system:jinkui"
     },
-    "maxing_yigan_tang": {
+    "麻黄杏仁薏苡甘草汤": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1869,7 +1869,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yiwu_guadi_tang": {
+    "一物瓜蒂汤": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1877,7 +1877,7 @@
       ],
       "by": "system:jinkui"
     },
-    "shi_bi": {
+    "湿痹": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1885,7 +1885,7 @@
       ],
       "by": "system:jinkui"
     },
-    "ye_bing": {
+    "暍病": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1893,7 +1893,7 @@
       ],
       "by": "system:jinkui"
     },
-    "appetite_fluctuating": {
+    "食欲时好时坏": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1901,7 +1901,7 @@
       ],
       "by": "system:jinkui"
     },
-    "restless_lying": {
+    "想躺躺不住": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1909,7 +1909,7 @@
       ],
       "by": "system:jinkui"
     },
-    "cannot_walk": {
+    "想走走不动": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1917,7 +1917,7 @@
       ],
       "by": "system:jinkui"
     },
-    "pseudo_cold_heat": {
+    "似冷非冷似热非热": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1925,7 +1925,7 @@
       ],
       "by": "system:jinkui"
     },
-    "bitter_taste": {
+    "嘴里发苦": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1933,7 +1933,7 @@
       ],
       "by": "system:jinkui"
     },
-    "baihe_bing": {
+    "百合病": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1941,7 +1941,7 @@
       ],
       "by": "system:jinkui"
     },
-    "baihe_dihuang_tang": {
+    "百合地黄汤": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1949,7 +1949,7 @@
       ],
       "by": "system:jinkui"
     },
-    "baihe_zhimu_tang": {
+    "百合知母汤": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1957,7 +1957,7 @@
       ],
       "by": "system:jinkui"
     },
-    "huashi_daizhe_tang": {
+    "滑石代赭汤": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1965,7 +1965,7 @@
       ],
       "by": "system:jinkui"
     },
-    "baihe_jizi_tang": {
+    "百合鸡子汤": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1973,7 +1973,7 @@
       ],
       "by": "system:jinkui"
     },
-    "baihe_xifang": {
+    "百合洗方": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1981,7 +1981,7 @@
       ],
       "by": "system:jinkui"
     },
-    "baihe_huashi_san": {
+    "百合滑石散": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -1989,7 +1989,7 @@
       ],
       "by": "system:jinkui"
     },
-    "chest_stuffy": {
+    "胸中窒": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -1997,7 +1997,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "heart_bind_pain": {
+    "心中结痛": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -2005,7 +2005,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "muscle_twitching": {
+    "肌肉跳动": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -2013,7 +2013,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "unsteady_stance": {
+    "站立不稳": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -2021,7 +2021,7 @@
       ],
       "by": "system:shanghanlun"
     },
-    "low_energy": {
+    "提不起劲": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -2029,7 +2029,7 @@
       ],
       "by": "system:jinkui"
     },
-    "mute_quiet": {
+    "不想说话": {
       "source": "jinkui",
       "label": "金匮要略原方",
       "refs": [
@@ -2037,7 +2037,7 @@
       ],
       "by": "system:jinkui"
     },
-    "eyes_cannot_close": {
+    "眼睛闭不上": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2045,7 +2045,7 @@
       ],
       "by": "system:jinkui"
     },
-    "voice_hoarse": {
+    "声音嘶哑": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2053,7 +2053,7 @@
       ],
       "by": "system:jinkui"
     },
-    "genital_ulcer": {
+    "前阴溃烂": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2061,7 +2061,7 @@
       ],
       "by": "system:jinkui"
     },
-    "anal_ulcer": {
+    "肛门溃烂": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2069,7 +2069,7 @@
       ],
       "by": "system:jinkui"
     },
-    "face_color_fluctuating": {
+    "脸色忽红忽黑忽白": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2077,7 +2077,7 @@
       ],
       "by": "system:jinkui"
     },
-    "eyes_dark_rims": {
+    "眼眶四周发黑": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2085,7 +2085,7 @@
       ],
       "by": "system:jinkui"
     },
-    "face_red_patches": {
+    "脸上红斑如锦纹": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2093,7 +2093,7 @@
       ],
       "by": "system:jinkui"
     },
-    "throat_dry": {
+    "嗓子发干": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2101,7 +2101,7 @@
       ],
       "by": "system:jinkui"
     },
-    "hu_huo_bing": {
+    "狐惑病": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2109,7 +2109,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yang_du": {
+    "阳毒": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2117,7 +2117,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yin_du": {
+    "阴毒": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2125,7 +2125,7 @@
       ],
       "by": "system:jinkui"
     },
-    "kushen_tang_xi": {
+    "苦参汤（外洗）": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2133,7 +2133,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xionghuang_xun": {
+    "雄黄熏法": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2141,7 +2141,7 @@
       ],
       "by": "system:jinkui"
     },
-    "chixiaodou_dangui_san": {
+    "赤小豆当归散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2149,7 +2149,7 @@
       ],
       "by": "system:jinkui"
     },
-    "shengma_biejia_tang": {
+    "升麻鳖甲汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2157,7 +2157,7 @@
       ],
       "by": "system:jinkui"
     },
-    "shengma_biejia_tang_qu": {
+    "升麻鳖甲汤去雄黄蜀椒": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2165,7 +2165,7 @@
       ],
       "by": "system:jinkui"
     },
-    "face_blue": {
+    "面色发青": {
       "source": "manual",
       "label": "面色辨证（青赤黄白黑）",
       "refs": [
@@ -2173,7 +2173,7 @@
       ],
       "by": "system:batch5-fix"
     },
-    "face_pale": {
+    "面色苍白": {
       "source": "manual",
       "label": "面色辨证（青赤黄白黑）",
       "refs": [
@@ -2181,7 +2181,7 @@
       ],
       "by": "system:batch5-fix"
     },
-    "face_yellow": {
+    "面色萎黄": {
       "source": "manual",
       "label": "面色辨证（青赤黄白黑）",
       "refs": [
@@ -2189,7 +2189,7 @@
       ],
       "by": "system:batch5-fix"
     },
-    "face_black": {
+    "面色发黑": {
       "source": "manual",
       "label": "面色辨证（青赤黄白黑）",
       "refs": [
@@ -2197,7 +2197,7 @@
       ],
       "by": "system:batch5-fix"
     },
-    "periodic_chill_fever": {
+    "定时发冷发热": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2205,7 +2205,7 @@
       ],
       "by": "system:jinkui"
     },
-    "heat_only_no_chill": {
+    "只发热不发冷": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2213,7 +2213,7 @@
       ],
       "by": "system:jinkui"
     },
-    "chill_predominant": {
+    "冷多热少": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2221,7 +2221,7 @@
       ],
       "by": "system:jinkui"
     },
-    "hand_foot_hot": {
+    "手脚心发烫": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2229,7 +2229,7 @@
       ],
       "by": "system:jinkui"
     },
-    "hypochondriac_mass": {
+    "胁下有硬块": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2237,7 +2237,7 @@
       ],
       "by": "system:jinkui"
     },
-    "weight_loss": {
+    "明显消瘦": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2245,7 +2245,7 @@
       ],
       "by": "system:jinkui"
     },
-    "dan_nue": {
+    "瘅疟": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2253,7 +2253,7 @@
       ],
       "by": "system:jinkui"
     },
-    "wen_nue": {
+    "温疟": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2261,7 +2261,7 @@
       ],
       "by": "system:jinkui"
     },
-    "pin_nue": {
+    "牝疟": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2269,7 +2269,7 @@
       ],
       "by": "system:jinkui"
     },
-    "nue_mu": {
+    "疟母": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2277,7 +2277,7 @@
       ],
       "by": "system:jinkui"
     },
-    "biejia_jian_wan": {
+    "鳖甲煎丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2285,7 +2285,7 @@
       ],
       "by": "system:jinkui"
     },
-    "baihu_jia_guizhi_tang": {
+    "白虎加桂枝汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2293,7 +2293,7 @@
       ],
       "by": "system:jinkui"
     },
-    "shuqi_san": {
+    "蜀漆散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2301,7 +2301,7 @@
       ],
       "by": "system:jinkui"
     },
-    "gualou_muli_san": {
+    "栝楼牡蛎散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2309,7 +2309,7 @@
       ],
       "by": "system:jinkui"
     },
-    "hemiplegia": {
+    "半身不遂": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2317,7 +2317,7 @@
       ],
       "by": "system:jinkui"
     },
-    "one_arm_weak": {
+    "只有一只胳膊抬不起来": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2325,7 +2325,7 @@
       ],
       "by": "system:jinkui"
     },
-    "limb_numbness": {
+    "肌肤麻木不仁": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2333,7 +2333,7 @@
       ],
       "by": "system:jinkui"
     },
-    "limb_heavy_powerless": {
+    "肢体沉重抬不动": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2341,7 +2341,7 @@
       ],
       "by": "system:jinkui"
     },
-    "joint_swelling": {
+    "关节肿大": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2349,7 +2349,7 @@
       ],
       "by": "system:jinkui"
     },
-    "foot_swelling_drop": {
+    "脚肿得像要掉下来": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2357,7 +2357,7 @@
       ],
       "by": "system:jinkui"
     },
-    "lower_leg_cold": {
+    "小腿发凉": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2365,7 +2365,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yellow_sweat": {
+    "出黄汗": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2373,7 +2373,7 @@
       ],
       "by": "system:jinkui"
     },
-    "skin_itch_hives": {
+    "身上痒起风团": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2381,7 +2381,7 @@
       ],
       "by": "system:jinkui"
     },
-    "self_talk_ceaseless": {
+    "自言自语说个不停": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2389,7 +2389,7 @@
       ],
       "by": "system:jinkui"
     },
-    "aimless_walking": {
+    "到处乱走不停": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2397,7 +2397,7 @@
       ],
       "by": "system:jinkui"
     },
-    "epileptic_seizure": {
+    "抽搐痉挛发作": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2405,7 +2405,7 @@
       ],
       "by": "system:jinkui"
     },
-    "heart_cold_weak": {
+    "心里发冷、觉得虚": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2413,7 +2413,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jiao_qi_pain": {
+    "脚气腿脚疼痛抽急": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2421,7 +2421,7 @@
       ],
       "by": "system:jinkui"
     },
-    "joint_pain_severe": {
+    "关节痛得剧烈": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2429,7 +2429,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zhong_feng": {
+    "中风": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2437,7 +2437,7 @@
       ],
       "by": "system:jinkui"
     },
-    "li_jie_bing": {
+    "历节病": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2445,7 +2445,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jiao_qi_chong_xin": {
+    "脚气冲心": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2453,7 +2453,7 @@
       ],
       "by": "system:jinkui"
     },
-    "houshi_heisan": {
+    "侯氏黑散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2461,7 +2461,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fengyin_tang": {
+    "风引汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2469,7 +2469,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fangji_dihuang_tang": {
+    "防己地黄汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2477,7 +2477,7 @@
       ],
       "by": "system:jinkui"
     },
-    "guizhi_shaoyao_zhimu_tang": {
+    "桂枝芍药知母汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2485,7 +2485,7 @@
       ],
       "by": "system:jinkui"
     },
-    "wutou_tang": {
+    "乌头汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2493,7 +2493,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fanshi_tang": {
+    "矾石汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2501,7 +2501,7 @@
       ],
       "by": "system:jinkui"
     },
-    "semen_loss": {
+    "遗精": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2509,7 +2509,7 @@
       ],
       "by": "system:jinkui"
     },
-    "dream_sex": {
+    "梦中性交": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2517,7 +2517,7 @@
       ],
       "by": "system:jinkui"
     },
-    "night_sweat": {
+    "睡着后出汗": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2525,7 +2525,7 @@
       ],
       "by": "system:jinkui"
     },
-    "genital_cold": {
+    "前阴发冷": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2533,7 +2533,7 @@
       ],
       "by": "system:jinkui"
     },
-    "lower_abdomen_cramp": {
+    "小肚子发紧拘急": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2541,7 +2541,7 @@
       ],
       "by": "system:jinkui"
     },
-    "abdominal_tension": {
+    "肚子拘急发紧": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2549,7 +2549,7 @@
       ],
       "by": "system:jinkui"
     },
-    "skin_scaly": {
+    "皮肤干得像鱼鳞": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2557,7 +2557,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xue_bi": {
+    "血痹": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2565,7 +2565,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xu_lao": {
+    "虚劳": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2573,7 +2573,7 @@
       ],
       "by": "system:jinkui"
     },
-    "huangqi_guizhi_wuwu_tang": {
+    "黄芪桂枝五物汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2581,7 +2581,7 @@
       ],
       "by": "system:jinkui"
     },
-    "guizhi_jia_longgumuli_tang": {
+    "桂枝加龙骨牡蛎汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2589,7 +2589,7 @@
       ],
       "by": "system:jinkui"
     },
-    "huangqi_jianzhong_tang": {
+    "黄芪建中汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2597,7 +2597,7 @@
       ],
       "by": "system:jinkui"
     },
-    "bawei_shenqi_wan": {
+    "八味肾气丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2605,7 +2605,7 @@
       ],
       "by": "system:jinkui"
     },
-    "shuyu_wan": {
+    "薯蓣丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2613,7 +2613,7 @@
       ],
       "by": "system:jinkui"
     },
-    "suanzaoren_tang": {
+    "酸枣仁汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2621,7 +2621,7 @@
       ],
       "by": "system:jinkui"
     },
-    "dahuang_zhechong_wan": {
+    "大黄䗪虫丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2629,7 +2629,7 @@
       ],
       "by": "system:jinkui"
     },
-    "qi_upward_cough": {
+    "咳喘气往上冲": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2637,7 +2637,7 @@
       ],
       "by": "system:jinkui"
     },
-    "throat_rales": {
+    "喉咙里有水鸡叫的声音": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2645,7 +2645,7 @@
       ],
       "by": "system:jinkui"
     },
-    "saliva_spit": {
+    "老吐清水唾沫": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2653,7 +2653,7 @@
       ],
       "by": "system:jinkui"
     },
-    "foul_pus_sputum": {
+    "吐腥臭浊痰脓痰": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2661,7 +2661,7 @@
       ],
       "by": "system:jinkui"
     },
-    "orthopnea": {
+    "躺不平、只能坐着喘": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2669,7 +2669,7 @@
       ],
       "by": "system:jinkui"
     },
-    "eye_bulging": {
+    "眼睛胀得像要脱出来": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2677,7 +2677,7 @@
       ],
       "by": "system:jinkui"
     },
-    "urine_incontinence": {
+    "小便控制不住": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2685,7 +2685,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fei_wei": {
+    "肺痿": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2693,7 +2693,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fei_yong": {
+    "肺痈": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2701,7 +2701,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fei_zhang": {
+    "肺胀": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2709,7 +2709,7 @@
       ],
       "by": "system:jinkui"
     },
-    "gancao_ganjiang_tang": {
+    "甘草干姜汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2717,7 +2717,7 @@
       ],
       "by": "system:jinkui"
     },
-    "shegan_mahuang_tang": {
+    "射干麻黄汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2725,7 +2725,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zaojia_wan": {
+    "皂荚丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2733,7 +2733,7 @@
       ],
       "by": "system:jinkui"
     },
-    "houpo_mahuang_tang": {
+    "厚朴麻黄汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2741,7 +2741,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zeqi_tang": {
+    "泽漆汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2749,7 +2749,7 @@
       ],
       "by": "system:jinkui"
     },
-    "maimendong_tang": {
+    "麦门冬汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2757,7 +2757,7 @@
       ],
       "by": "system:jinkui"
     },
-    "tingli_dazao_xiefei_tang": {
+    "葶苈大枣泻肺汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2765,7 +2765,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yuebi_jia_banxia_tang": {
+    "越婢加半夏汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2773,7 +2773,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xiaoqinglong_jia_shigao_tang": {
+    "小青龙加石膏汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2781,7 +2781,7 @@
       ],
       "by": "system:jinkui"
     },
-    "bentun_tang": {
+    "奔豚汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2789,7 +2789,7 @@
       ],
       "by": "system:jinkui"
     },
-    "chest_back_pain": {
+    "胸痛连着后背疼": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2797,7 +2797,7 @@
       ],
       "by": "system:jinkui"
     },
-    "heart_pain_radiate": {
+    "心痛透到后背、背痛透到心": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2805,7 +2805,7 @@
       ],
       "by": "system:jinkui"
     },
-    "heart_hanging_pain": {
+    "心口像悬空一样地疼": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2813,7 +2813,7 @@
       ],
       "by": "system:jinkui"
     },
-    "hypochondriac_rush": {
+    "胁下有气往上冲心": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2821,7 +2821,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xiong_bi": {
+    "胸痹": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2829,7 +2829,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xin_tong": {
+    "心痛": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2837,7 +2837,7 @@
       ],
       "by": "system:jinkui"
     },
-    "gualou_xiebai_baijiu_tang": {
+    "栝蒌薤白白酒汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2845,7 +2845,7 @@
       ],
       "by": "system:jinkui"
     },
-    "gualou_xiebai_banxia_tang": {
+    "栝蒌薤白半夏汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2853,7 +2853,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zhishi_xiebai_guizhi_tang": {
+    "枳实薤白桂枝汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2861,7 +2861,7 @@
       ],
       "by": "system:jinkui"
     },
-    "renshen_tang": {
+    "人参汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2869,7 +2869,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fuling_xingren_gancao_tang": {
+    "茯苓杏仁甘草汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2877,7 +2877,7 @@
       ],
       "by": "system:jinkui"
     },
-    "juzhi_jiang_tang": {
+    "橘枳姜汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2885,7 +2885,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yiyi_fuzi_san": {
+    "薏苡附子散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2893,7 +2893,7 @@
       ],
       "by": "system:jinkui"
     },
-    "guizhi_shengjiang_zhishi_tang": {
+    "桂枝生姜枳实汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2901,7 +2901,7 @@
       ],
       "by": "system:jinkui"
     },
-    "wutou_chishizhi_wan": {
+    "乌头赤石脂丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2909,7 +2909,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jiutong_wan": {
+    "九痛丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2917,7 +2917,7 @@
       ],
       "by": "system:jinkui"
     },
-    "chest_qi_stuffiness": {
+    "胸中气塞": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2925,7 +2925,7 @@
       ],
       "by": "system:jinkui"
     },
-    "circumumbilical_pain": {
+    "肚脐周围痛": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2933,7 +2933,7 @@
       ],
       "by": "system:jinkui"
     },
-    "abdomen_bulging_mass": {
+    "肚子上鼓起一块像有头有脚": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2941,7 +2941,7 @@
       ],
       "by": "system:jinkui"
     },
-    "cold_sweat": {
+    "出冷汗": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2949,7 +2949,7 @@
       ],
       "by": "system:jinkui"
     },
-    "hypochondriac_side_pain": {
+    "一侧胁肋痛": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2957,7 +2957,7 @@
       ],
       "by": "system:jinkui"
     },
-    "epigastric_pressing_pain": {
+    "心口按下去又满又痛": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2965,7 +2965,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fu_man": {
+    "腹满": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2973,7 +2973,7 @@
       ],
       "by": "system:jinkui"
     },
-    "han_shan": {
+    "寒疝": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2981,7 +2981,7 @@
       ],
       "by": "system:jinkui"
     },
-    "houpo_qi_wu_tang": {
+    "厚朴七物汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2989,7 +2989,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fuzi_jingmi_tang": {
+    "附子粳米汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -2997,7 +2997,7 @@
       ],
       "by": "system:jinkui"
     },
-    "houpo_san_wu_tang": {
+    "厚朴三物汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3005,7 +3005,7 @@
       ],
       "by": "system:jinkui"
     },
-    "dajianzhong_tang": {
+    "大建中汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3013,7 +3013,7 @@
       ],
       "by": "system:jinkui"
     },
-    "dahuang_fuzi_tang": {
+    "大黄附子汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3021,7 +3021,7 @@
       ],
       "by": "system:jinkui"
     },
-    "chi_wan": {
+    "赤丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3029,7 +3029,7 @@
       ],
       "by": "system:jinkui"
     },
-    "dawutou_jian": {
+    "大乌头煎": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3037,7 +3037,7 @@
       ],
       "by": "system:jinkui"
     },
-    "dangui_shengjiang_yangrou_tang": {
+    "当归生姜羊肉汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3045,7 +3045,7 @@
       ],
       "by": "system:jinkui"
     },
-    "wutou_guizhi_tang": {
+    "抵当乌头桂枝汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3053,7 +3053,7 @@
       ],
       "by": "system:jinkui"
     },
-    "desire_to_press_chest": {
+    "总想捶打胸口": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3061,7 +3061,7 @@
       ],
       "by": "system:jinkui"
     },
-    "lower_back_cold": {
+    "腰部发冷": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3069,7 +3069,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fixed_mass": {
+    "固定不移的包块": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3077,7 +3077,7 @@
       ],
       "by": "system:jinkui"
     },
-    "migratory_pain": {
+    "疼痛游走不定": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3085,7 +3085,7 @@
       ],
       "by": "system:jinkui"
     },
-    "gan_zhu": {
+    "肝著": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3093,7 +3093,7 @@
       ],
       "by": "system:jinkui"
     },
-    "shen_zhu": {
+    "肾著": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3101,7 +3101,7 @@
       ],
       "by": "system:jinkui"
     },
-    "dian_kuang": {
+    "癫狂": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3109,7 +3109,7 @@
       ],
       "by": "system:jinkui"
     },
-    "ji_ju": {
+    "积聚": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3117,7 +3117,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xuanfuhua_tang": {
+    "旋覆花汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3125,7 +3125,7 @@
       ],
       "by": "system:jinkui"
     },
-    "ganjiang_lingzhu_tang": {
+    "甘姜苓术汤（肾著汤）": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3133,7 +3133,7 @@
       ],
       "by": "system:jinkui"
     },
-    "cough_pleuritic_pain": {
+    "咳嗽时胁下牵扯痛": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3141,7 +3141,7 @@
       ],
       "by": "system:jinkui"
     },
-    "back_cold_patch": {
+    "背部一块发冷": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3149,7 +3149,7 @@
       ],
       "by": "system:jinkui"
     },
-    "tearing_eyes": {
+    "眼泪自己流出来": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3157,7 +3157,7 @@
       ],
       "by": "system:jinkui"
     },
-    "tan_yin": {
+    "痰饮": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3165,7 +3165,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xuan_yin": {
+    "悬饮": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3173,7 +3173,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yi_yin": {
+    "溢饮": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3181,7 +3181,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zhi_yin": {
+    "支饮": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3189,7 +3189,7 @@
       ],
       "by": "system:jinkui"
     },
-    "gansui_banxia_tang": {
+    "甘遂半夏汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3197,7 +3197,7 @@
       ],
       "by": "system:jinkui"
     },
-    "mufangji_tang": {
+    "木防己汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3205,7 +3205,7 @@
       ],
       "by": "system:jinkui"
     },
-    "mufangji_qu_shigao_jia_fuling_mangxiao_tang": {
+    "木防己汤去石膏加茯苓芒硝汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3213,7 +3213,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zexie_tang": {
+    "泽泻汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3221,7 +3221,7 @@
       ],
       "by": "system:jinkui"
     },
-    "houpo_dahuang_tang": {
+    "厚朴大黄汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3229,7 +3229,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xiaobanxia_tang": {
+    "小半夏汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3237,7 +3237,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xiaobanxia_jia_fuling_tang": {
+    "小半夏加茯苓汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3245,7 +3245,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jijiao_lili_huang_wan": {
+    "己椒苈黄丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3253,7 +3253,7 @@
       ],
       "by": "system:jinkui"
     },
-    "polyuria": {
+    "尿特别多": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3261,7 +3261,7 @@
       ],
       "by": "system:jinkui"
     },
-    "polyphagia": {
+    "吃得多还容易饿或不吃也不会心慌手抖": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3269,7 +3269,7 @@
       ],
       "by": "system:jinkui"
     },
-    "urine_gravel": {
+    "小便像米粒样砂石": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3277,7 +3277,7 @@
       ],
       "by": "system:jinkui"
     },
-    "water_reflux": {
+    "喝水就吐": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3285,7 +3285,7 @@
       ],
       "by": "system:jinkui"
     },
-    "hematuria": {
+    "尿里有血": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3293,7 +3293,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xiao_ke": {
+    "消渴": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3301,7 +3301,7 @@
       ],
       "by": "system:jinkui"
     },
-    "lin_bing": {
+    "淋病": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3309,7 +3309,7 @@
       ],
       "by": "system:jinkui"
     },
-    "gualou_qumai_wan": {
+    "栝蒌瞿麦丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3317,7 +3317,7 @@
       ],
       "by": "system:jinkui"
     },
-    "puhui_san": {
+    "蒲灰散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3325,7 +3325,7 @@
       ],
       "by": "system:jinkui"
     },
-    "huashi_baiyu_san": {
+    "滑石白鱼散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3333,7 +3333,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fuling_rongyan_tang": {
+    "茯苓戎盐汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3341,7 +3341,7 @@
       ],
       "by": "system:jinkui"
     },
-    "pitting_edema": {
+    "按下去一个坑不起": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3349,7 +3349,7 @@
       ],
       "by": "system:jinkui"
     },
-    "eyelid_puffy": {
+    "眼泡浮肿像卧蚕": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3357,7 +3357,7 @@
       ],
       "by": "system:jinkui"
     },
-    "duck_stool": {
+    "大便稀溏像鸭粪": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3365,7 +3365,7 @@
       ],
       "by": "system:jinkui"
     },
-    "waist_split_sweat": {
+    "腰以上出汗、腰以下不出": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3373,7 +3373,7 @@
       ],
       "by": "system:jinkui"
     },
-    "scrotal_edema": {
+    "下身阴部水肿": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3381,7 +3381,7 @@
       ],
       "by": "system:jinkui"
     },
-    "epigastric_mass_plate": {
+    "心口下有一块像盘子大的硬结": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3389,7 +3389,7 @@
       ],
       "by": "system:jinkui"
     },
-    "feng_shui": {
+    "风水": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3397,7 +3397,7 @@
       ],
       "by": "system:jinkui"
     },
-    "pi_shui": {
+    "皮水": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3405,7 +3405,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zheng_shui": {
+    "正水": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3413,7 +3413,7 @@
       ],
       "by": "system:jinkui"
     },
-    "shi_shui": {
+    "石水": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3421,7 +3421,7 @@
       ],
       "by": "system:jinkui"
     },
-    "huang_han": {
+    "黄汗": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3429,7 +3429,7 @@
       ],
       "by": "system:jinkui"
     },
-    "qi_fen": {
+    "气分": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3437,7 +3437,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yuebi_jia_zhu_tang": {
+    "越婢加术汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3445,7 +3445,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yuebi_tang": {
+    "越婢汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3453,7 +3453,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fangji_fuling_tang": {
+    "防己茯苓汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3461,7 +3461,7 @@
       ],
       "by": "system:jinkui"
     },
-    "gancao_mahuang_tang": {
+    "甘草麻黄汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3469,7 +3469,7 @@
       ],
       "by": "system:jinkui"
     },
-    "mahuang_fuzi_tang": {
+    "麻黄附子汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3477,7 +3477,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xingzi_tang": {
+    "杏子汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3485,7 +3485,7 @@
       ],
       "by": "system:jinkui"
     },
-    "qishao_guijiu_tang": {
+    "芪芍桂酒汤（耆芍桂酒汤）": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3493,7 +3493,7 @@
       ],
       "by": "system:jinkui"
     },
-    "guizhi_jia_huangqi_tang": {
+    "桂枝加黄芪汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3501,7 +3501,7 @@
       ],
       "by": "system:jinkui"
     },
-    "guizhi_qu_shaoyao_jia_maxin_fuzi_tang": {
+    "桂枝去芍药加麻辛附子汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3509,7 +3509,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zhizhu_tang": {
+    "枳术汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3517,7 +3517,7 @@
       ],
       "by": "system:jinkui"
     },
-    "black_stool": {
+    "大便发黑": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3525,7 +3525,7 @@
       ],
       "by": "system:jinkui"
     },
-    "forehead_dark": {
+    "额头发黑": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3533,7 +3533,7 @@
       ],
       "by": "system:jinkui"
     },
-    "nose_dry": {
+    "鼻子发干": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3541,7 +3541,7 @@
       ],
       "by": "system:jinkui"
     },
-    "heart_hot": {
+    "心里发热": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3549,7 +3549,7 @@
       ],
       "by": "system:jinkui"
     },
-    "hiccup": {
+    "打嗝不止（哕）": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3557,7 +3557,7 @@
       ],
       "by": "system:jinkui"
     },
-    "huang_dan": {
+    "黄疸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3565,7 +3565,7 @@
       ],
       "by": "system:jinkui"
     },
-    "gu_dan": {
+    "谷疸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3573,7 +3573,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jiu_dan": {
+    "酒疸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3581,7 +3581,7 @@
       ],
       "by": "system:jinkui"
     },
-    "nv_lao_dan": {
+    "女劳疸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3589,7 +3589,7 @@
       ],
       "by": "system:jinkui"
     },
-    "hei_dan": {
+    "黑疸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3597,7 +3597,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xiaoshi_fanshi_san": {
+    "硝石矾石散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3605,7 +3605,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zhizi_dahuang_tang": {
+    "栀子大黄汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3613,7 +3613,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zhugao_fajian": {
+    "猪膏发煎": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3621,7 +3621,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yinchen_wuling_san": {
+    "茵陈五苓散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3629,7 +3629,7 @@
       ],
       "by": "system:jinkui"
     },
-    "dahuang_xiaoshi_tang": {
+    "大黄硝石汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3637,7 +3637,7 @@
       ],
       "by": "system:jinkui"
     },
-    "mahuang_chunjiu_tang": {
+    "麻黄醇酒汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3645,7 +3645,7 @@
       ],
       "by": "system:jinkui"
     },
-    "epistaxis": {
+    "流鼻血": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3653,7 +3653,7 @@
       ],
       "by": "system:jinkui"
     },
-    "hematemesis": {
+    "吐血": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3661,7 +3661,7 @@
       ],
       "by": "system:jinkui"
     },
-    "stool_blood": {
+    "大便带血": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3669,7 +3669,7 @@
       ],
       "by": "system:jinkui"
     },
-    "blood_after_stool": {
+    "先大便后出血（远血）": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3677,7 +3677,7 @@
       ],
       "by": "system:jinkui"
     },
-    "blood_before_stool": {
+    "先出血后大便（近血）": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3685,7 +3685,7 @@
       ],
       "by": "system:jinkui"
     },
-    "thirst_rinse_only": {
+    "口干只想漱口不想咽": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3693,7 +3693,7 @@
       ],
       "by": "system:jinkui"
     },
-    "tongue_blue": {
+    "舌头颜色青紫": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3701,7 +3701,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jing_ji": {
+    "惊悸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3709,7 +3709,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yu_xue": {
+    "瘀血": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3717,7 +3717,7 @@
       ],
       "by": "system:jinkui"
     },
-    "banxia_mahuang_wan": {
+    "半夏麻黄丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3725,7 +3725,7 @@
       ],
       "by": "system:jinkui"
     },
-    "baiye_tang": {
+    "柏叶汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3733,7 +3733,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xiexin_tang": {
+    "泻心汤（三黄泻心汤）": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3741,7 +3741,7 @@
       ],
       "by": "system:jinkui"
     },
-    "food_vomit_delayed": {
+    "早上吃的晚上吐、晚上吃的早上吐": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3749,7 +3749,7 @@
       ],
       "by": "system:jinkui"
     },
-    "vomit_right_after_eating": {
+    "一吃完就吐": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3757,7 +3757,7 @@
       ],
       "by": "system:jinkui"
     },
-    "chest_indescribable": {
+    "胸中说不出的难受": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3765,7 +3765,7 @@
       ],
       "by": "system:jinkui"
     },
-    "qi_li": {
+    "拉肚子还不停放屁": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3773,7 +3773,7 @@
       ],
       "by": "system:jinkui"
     },
-    "wei_fan": {
+    "胃反": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3781,7 +3781,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zhuling_san": {
+    "猪苓散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3789,7 +3789,7 @@
       ],
       "by": "system:jinkui"
     },
-    "dabanxia_tang": {
+    "大半夏汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3797,7 +3797,7 @@
       ],
       "by": "system:jinkui"
     },
-    "dahuang_gancao_tang": {
+    "大黄甘草汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3805,7 +3805,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fuling_zexie_tang": {
+    "茯苓泽泻汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3813,7 +3813,7 @@
       ],
       "by": "system:jinkui"
     },
-    "wenha_tang": {
+    "文蛤汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3821,7 +3821,7 @@
       ],
       "by": "system:jinkui"
     },
-    "banxia_ganjiang_san": {
+    "半夏干姜散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3829,7 +3829,7 @@
       ],
       "by": "system:jinkui"
     },
-    "shengjiang_banxia_tang": {
+    "生姜半夏汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3837,7 +3837,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jupi_tang": {
+    "橘皮汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3845,7 +3845,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jupi_zhuru_tang": {
+    "橘皮竹茹汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3853,7 +3853,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zishen_tang": {
+    "紫参汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3861,7 +3861,7 @@
       ],
       "by": "system:jinkui"
     },
-    "heliie_san": {
+    "诃黎勒散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3869,7 +3869,7 @@
       ],
       "by": "system:jinkui"
     },
-    "lower_abdomen_swelling_pain": {
+    "小肚子肿起一块、一按就痛": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3877,7 +3877,7 @@
       ],
       "by": "system:jinkui"
     },
-    "wound_injury": {
+    "有刀斧外伤伤口": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3885,7 +3885,7 @@
       ],
       "by": "system:jinkui"
     },
-    "spreading_skin_sore": {
+    "皮肤疮疡四处蔓延": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3893,7 +3893,7 @@
       ],
       "by": "system:jinkui"
     },
-    "oozing_skin": {
+    "皮肤渗水流水": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3901,7 +3901,7 @@
       ],
       "by": "system:jinkui"
     },
-    "chang_yong": {
+    "肠痈": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3909,7 +3909,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jin_chuang": {
+    "金疮": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3917,7 +3917,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jin_yin_chuang": {
+    "浸淫疮": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3925,7 +3925,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yiyi_fuzi_baijiang_san": {
+    "薏苡附子败酱散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3933,7 +3933,7 @@
       ],
       "by": "system:jinkui"
     },
-    "dahuang_mudan_tang": {
+    "大黄牡丹汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3941,7 +3941,7 @@
       ],
       "by": "system:jinkui"
     },
-    "wangbuliuxing_san": {
+    "王不留行散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3949,7 +3949,7 @@
       ],
       "by": "system:jinkui"
     },
-    "painong_san": {
+    "排脓散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3957,7 +3957,7 @@
       ],
       "by": "system:jinkui"
     },
-    "huanglian_fen": {
+    "黄连粉": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3965,7 +3965,7 @@
       ],
       "by": "system:jinkui"
     },
-    "finger_arm_swelling_tremor": {
+    "手指胳膊肿还发抖": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3973,7 +3973,7 @@
       ],
       "by": "system:jinkui"
     },
-    "limb_straight_spasm": {
+    "胳膊腿绷直抽筋": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3981,7 +3981,7 @@
       ],
       "by": "system:jinkui"
     },
-    "testicle_alternating_swelling": {
+    "阴囊一边大一边小、时上时下": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3989,7 +3989,7 @@
       ],
       "by": "system:jinkui"
     },
-    "saliva_heart_pain_paroxysmal": {
+    "吐口水、心口痛一阵一阵": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -3997,7 +3997,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zhuan_jin": {
+    "转筋": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4005,7 +4005,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yin_hu_shan": {
+    "阴狐疝": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4013,7 +4013,7 @@
       ],
       "by": "system:jinkui"
     },
-    "hui_chong": {
+    "蛔虫": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4021,7 +4021,7 @@
       ],
       "by": "system:jinkui"
     },
-    "lilu_gancao_tang": {
+    "藜芦甘草汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4029,7 +4029,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jishibai_san": {
+    "鸡屎白散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4037,7 +4037,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zhizhu_san": {
+    "蜘蛛散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4045,7 +4045,7 @@
       ],
       "by": "system:jinkui"
     },
-    "gancao_fenmi_tang": {
+    "甘草粉蜜汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4053,7 +4053,7 @@
       ],
       "by": "system:jinkui"
     },
-    "pregnancy": {
+    "怀孕了": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4061,7 +4061,7 @@
       ],
       "by": "system:jinkui"
     },
-    "pregnancy_vomit": {
+    "怀孕后吐得厉害": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4069,7 +4069,7 @@
       ],
       "by": "system:jinkui"
     },
-    "vaginal_bleeding": {
+    "阴道下血不止": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4077,7 +4077,7 @@
       ],
       "by": "system:jinkui"
     },
-    "lower_abdomen_cold_fan": {
+    "小肚子像被扇风一样冷": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4085,7 +4085,7 @@
       ],
       "by": "system:jinkui"
     },
-    "abdominal_cramp_after_birth": {
+    "腹中隐痛不断": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4093,7 +4093,7 @@
       ],
       "by": "system:jinkui"
     },
-    "e_zu": {
+    "妊娠恶阻": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4101,7 +4101,7 @@
       ],
       "by": "system:jinkui"
     },
-    "bao_zu": {
+    "胞阻": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4109,7 +4109,7 @@
       ],
       "by": "system:jinkui"
     },
-    "lou_xia": {
+    "漏下": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4117,7 +4117,7 @@
       ],
       "by": "system:jinkui"
     },
-    "guizhi_fuling_wan": {
+    "桂枝茯苓丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4125,7 +4125,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fuzi_tang_furen": {
+    "附子汤（妊娠）": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4133,7 +4133,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jiaoai_tang": {
+    "胶艾汤（芎归胶艾汤）": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4141,7 +4141,7 @@
       ],
       "by": "system:jinkui"
     },
-    "danggui_shaoyao_san": {
+    "当归芍药散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4149,7 +4149,7 @@
       ],
       "by": "system:jinkui"
     },
-    "ganjiang_renshen_banxia_wan": {
+    "干姜人参半夏丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4157,7 +4157,7 @@
       ],
       "by": "system:jinkui"
     },
-    "danggui_beimu_kushen_wan": {
+    "当归贝母苦参丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4165,7 +4165,7 @@
       ],
       "by": "system:jinkui"
     },
-    "kuizi_fuling_san": {
+    "葵子茯苓散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4173,7 +4173,7 @@
       ],
       "by": "system:jinkui"
     },
-    "danggui_san": {
+    "当归散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4181,7 +4181,7 @@
       ],
       "by": "system:jinkui"
     },
-    "baizhu_san": {
+    "白术散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4189,7 +4189,7 @@
       ],
       "by": "system:jinkui"
     },
-    "postpartum": {
+    "刚生完孩子": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4197,7 +4197,7 @@
       ],
       "by": "system:jinkui"
     },
-    "head_sweat_only": {
+    "只有头上出汗": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4205,7 +4205,7 @@
       ],
       "by": "system:jinkui"
     },
-    "lochia_retention": {
+    "产后恶露排不干净": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4213,7 +4213,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yu_mao": {
+    "郁冒": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4221,7 +4221,7 @@
       ],
       "by": "system:jinkui"
     },
-    "e_lu_bu_jin": {
+    "恶露不尽": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4229,7 +4229,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zhishi_shaoyao_san": {
+    "枳实芍药散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4237,7 +4237,7 @@
       ],
       "by": "system:jinkui"
     },
-    "xiayuxue_tang": {
+    "下瘀血汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4245,7 +4245,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zhuye_tang": {
+    "竹叶汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4253,7 +4253,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zhupi_dawan": {
+    "竹皮大丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4261,7 +4261,7 @@
       ],
       "by": "system:jinkui"
     },
-    "baitouweng_jia_gancao_ajiao_tang": {
+    "白头翁加甘草阿胶汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4269,7 +4269,7 @@
       ],
       "by": "system:jinkui"
     },
-    "throat_lump_foreign": {
+    "嗓子里像有块肉堵着": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4277,7 +4277,7 @@
       ],
       "by": "system:jinkui"
     },
-    "sad_cry_easily": {
+    "老想哭、莫名悲伤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4285,7 +4285,7 @@
       ],
       "by": "system:jinkui"
     },
-    "frequent_yawning": {
+    "老伸懒腰打哈欠": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4293,7 +4293,7 @@
       ],
       "by": "system:jinkui"
     },
-    "vaginal_discharge": {
+    "白带多或下白物": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4301,7 +4301,7 @@
       ],
       "by": "system:jinkui"
     },
-    "yin_chui": {
+    "阴道排气有声": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4309,7 +4309,7 @@
       ],
       "by": "system:jinkui"
     },
-    "amenorrhea": {
+    "月经不来": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4317,7 +4317,7 @@
       ],
       "by": "system:jinkui"
     },
-    "vulvar_cold": {
+    "阴部发冷": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4325,7 +4325,7 @@
       ],
       "by": "system:jinkui"
     },
-    "blood_clot_dark": {
+    "出血颜色发黑暗淡": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4333,7 +4333,7 @@
       ],
       "by": "system:jinkui"
     },
-    "re_ru_xue_shi": {
+    "热入血室": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4341,7 +4341,7 @@
       ],
       "by": "system:jinkui"
     },
-    "mei_he_qi": {
+    "梅核气": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4349,7 +4349,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zang_zao": {
+    "脏躁": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4357,7 +4357,7 @@
       ],
       "by": "system:jinkui"
     },
-    "zhuan_bao": {
+    "转胞": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4365,7 +4365,7 @@
       ],
       "by": "system:jinkui"
     },
-    "banxia_houpo_tang": {
+    "半夏厚朴汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4373,7 +4373,7 @@
       ],
       "by": "system:jinkui"
     },
-    "ganmai_dazao_tang": {
+    "甘麦大枣汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4381,7 +4381,7 @@
       ],
       "by": "system:jinkui"
     },
-    "wenjing_tang": {
+    "温经汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4389,7 +4389,7 @@
       ],
       "by": "system:jinkui"
     },
-    "tuguagen_san": {
+    "土瓜根散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4397,7 +4397,7 @@
       ],
       "by": "system:jinkui"
     },
-    "jiaojiang_tang": {
+    "胶姜汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4405,7 +4405,7 @@
       ],
       "by": "system:jinkui"
     },
-    "dahuang_gansui_tang": {
+    "大黄甘遂汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4413,7 +4413,7 @@
       ],
       "by": "system:jinkui"
     },
-    "fanshi_wan": {
+    "矾石丸": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4421,7 +4421,7 @@
       ],
       "by": "system:jinkui"
     },
-    "honglanhua_jiu": {
+    "红蓝花酒": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4429,7 +4429,7 @@
       ],
       "by": "system:jinkui"
     },
-    "shechuangzi_san": {
+    "蛇床子散": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4437,7 +4437,7 @@
       ],
       "by": "system:jinkui"
     },
-    "langya_tang": {
+    "狼牙汤": {
       "source": "jinkui",
       "label": "金匮要略原文",
       "refs": [
@@ -4445,7 +4445,7 @@
       ],
       "by": "system:jinkui"
     },
-    "vomit_any": {
+    "呕吐（胃里的东西经口吐出来）": {
       "source": "group",
       "label": "症状筛选组（动作维度）",
       "refs": [
@@ -4453,7 +4453,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "diarrhea_any": {
+    "下利（大便稀薄、次数多）": {
       "source": "group",
       "label": "症状筛选组（动作维度）",
       "refs": [
@@ -4461,7 +4461,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "cough_any": {
+    "咳嗽": {
       "source": "group",
       "label": "症状筛选组（动作维度）",
       "refs": [
@@ -4469,7 +4469,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "dyspnea_any": {
+    "喘（呼吸急迫、接不上气）": {
       "source": "group",
       "label": "症状筛选组（动作维度）",
       "refs": [
@@ -4477,7 +4477,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "belch_any": {
+    "嗳气打嗝（胃里的气从嘴里出来）": {
       "source": "group",
       "label": "症状筛选组（动作维度）",
       "refs": [
@@ -4485,7 +4485,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "sweat_any": {
+    "出汗": {
       "source": "group",
       "label": "症状筛选组（动作维度）",
       "refs": [
@@ -4493,7 +4493,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "bleeding_any": {
+    "出血（血从身体里流出来）": {
       "source": "group",
       "label": "症状筛选组（物质维度）",
       "refs": [
@@ -4501,7 +4501,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "edema_any": {
+    "水肿（身上肿起来）": {
       "source": "group",
       "label": "症状筛选组（物质维度）",
       "refs": [
@@ -4509,7 +4509,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "pain_any": {
+    "疼痛": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4517,7 +4517,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "stool_any": {
+    "大便异常": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4525,7 +4525,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "urination_any": {
+    "小便异常": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4533,7 +4533,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "hypochondrium_any": {
+    "胸胁（胸口和两侧肋骨下）不舒服": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4541,7 +4541,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "abdomen_any": {
+    "腹部（肚子）不舒服": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4549,7 +4549,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "fever_any": {
+    "发热（身上热、体温高）": {
       "source": "group",
       "label": "症状筛选组（感觉维度）",
       "refs": [
@@ -4557,7 +4557,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "cold_any": {
+    "寒冷感（怕冷、发冷、身上凉）": {
       "source": "group",
       "label": "症状筛选组（感觉维度）",
       "refs": [
@@ -4565,7 +4565,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "thirst_any": {
+    "口渴（想喝水）": {
       "source": "group",
       "label": "症状筛选组（感觉维度）",
       "refs": [
@@ -4573,7 +4573,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "appetite_any": {
+    "食欲异常": {
       "source": "group",
       "label": "症状筛选组（感觉维度）",
       "refs": [
@@ -4581,7 +4581,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "dizziness_any": {
+    "头晕": {
       "source": "group",
       "label": "症状筛选组（感觉维度）",
       "refs": [
@@ -4589,7 +4589,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "palpitation_any": {
+    "心慌心悸": {
       "source": "group",
       "label": "症状筛选组（感觉维度）",
       "refs": [
@@ -4597,7 +4597,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "sleep_any": {
+    "睡眠异常": {
       "source": "group",
       "label": "症状筛选组（状态维度）",
       "refs": [
@@ -4605,7 +4605,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "mental_any": {
+    "神志情绪异常": {
       "source": "group",
       "label": "症状筛选组（状态维度）",
       "refs": [
@@ -4613,7 +4613,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "spasm_any": {
+    "抽筋痉挛（肌肉不自主动）": {
       "source": "group",
       "label": "症状筛选组（状态维度）",
       "refs": [
@@ -4621,7 +4621,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "complexion_any": {
+    "面色或肤色异常": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4629,7 +4629,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "mass_any": {
+    "包块或肿块": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4637,7 +4637,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "skin_any": {
+    "皮肤异常": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4645,7 +4645,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "eye_any": {
+    "眼睛异常": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4653,7 +4653,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "mouth_throat_any": {
+    "口咽部不适": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4661,7 +4661,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "limb_any": {
+    "肢体活动异常": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4669,7 +4669,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "energy_any": {
+    "乏力或身重": {
       "source": "group",
       "label": "症状筛选组（状态维度）",
       "refs": [
@@ -4677,7 +4677,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "taste_any": {
+    "口中味觉异常": {
       "source": "group",
       "label": "症状筛选组（感觉维度）",
       "refs": [
@@ -4685,7 +4685,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "gyneco_any": {
+    "妇科或生殖方面异常": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4693,7 +4693,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "emaciation_any": {
+    "形体衰退（消瘦、脱发、白发）": {
       "source": "group",
       "label": "症状筛选组（状态维度）",
       "refs": [
@@ -4701,7 +4701,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "lowback_any": {
+    "腰腿不适": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4709,7 +4709,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "reproductive_state_any": {
+    "孕产状态": {
       "source": "group",
       "label": "症状筛选组（状态维度）",
       "refs": [
@@ -4717,7 +4717,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "nausea": {
+    "恶心（想吐但没吐）": {
       "source": "manual",
       "label": "症状细化（恶心与呕吐区分）",
       "refs": [
@@ -4725,7 +4725,7 @@
       ],
       "by": "system:fix"
     },
-    "hemoptysis": {
+    "咯血（咳出来的血）": {
       "source": "manual",
       "label": "症状细化（咯血与吐血区分）",
       "refs": [
@@ -4733,7 +4733,7 @@
       ],
       "by": "system:fix"
     },
-    "insomnia_onset": {
+    "入睡困难": {
       "source": "manual",
       "label": "睡眠症状细化",
       "refs": [
@@ -4741,7 +4741,7 @@
       ],
       "by": "system:fix"
     },
-    "frequent_waking": {
+    "睡着了容易醒": {
       "source": "manual",
       "label": "睡眠症状细化",
       "refs": [
@@ -4749,7 +4749,7 @@
       ],
       "by": "system:fix"
     },
-    "light_sleep": {
+    "睡眠浅": {
       "source": "manual",
       "label": "睡眠症状细化",
       "refs": [
@@ -4757,7 +4757,7 @@
       ],
       "by": "system:fix"
     },
-    "headache": {
+    "头痛": {
       "source": "jinkui",
       "label": "金匮要略第十七篇 + 伤寒论各篇",
       "refs": [
@@ -4773,7 +4773,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "sys_cold_heat": {
+    "寒热（怕冷、发热）": {
       "source": "system",
       "label": "问诊系统层（十问歌第 1 问）",
       "refs": [
@@ -4781,7 +4781,7 @@
       ],
       "by": "system:symptom-system"
     },
-    "sys_sweat": {
+    "出汗（有没有、什么时候出）": {
       "source": "system",
       "label": "问诊系统层（十问歌第 2 问）",
       "refs": [
@@ -4797,7 +4797,7 @@
       ],
       "by": "system:symptom-system"
     },
-    "sys_diet": {
+    "饮食（胃口、口渴、口味）": {
       "source": "system",
       "label": "问诊系统层（十问歌第 5 问）",
       "refs": [
@@ -4805,7 +4805,7 @@
       ],
       "by": "system:symptom-system"
     },
-    "sys_chest_abdomen": {
+    "胸腹（胸闷、腹痛、呕吐）": {
       "source": "system",
       "label": "问诊系统层（十问歌第 6 问）",
       "refs": [
@@ -4813,7 +4813,7 @@
       ],
       "by": "system:symptom-system"
     },
-    "sys_bowel": {
+    "大便": {
       "source": "system",
       "label": "问诊系统层（十问歌第 7 问）",
       "refs": [
@@ -4821,7 +4821,7 @@
       ],
       "by": "system:symptom-system"
     },
-    "sys_urine": {
+    "小便": {
       "source": "system",
       "label": "问诊系统层（十问歌第 8 问）",
       "refs": [
@@ -4829,7 +4829,7 @@
       ],
       "by": "system:symptom-system"
     },
-    "sys_resp": {
+    "呼吸咽喉（咳嗽、气喘、咽）": {
       "source": "system",
       "label": "问诊系统层（十问歌第 9 问）",
       "refs": [
@@ -4837,7 +4837,7 @@
       ],
       "by": "system:symptom-system"
     },
-    "sys_sleep": {
+    "睡眠": {
       "source": "system",
       "label": "问诊系统层（十问歌第 10 问）",
       "refs": [
@@ -4845,7 +4845,7 @@
       ],
       "by": "system:symptom-system"
     },
-    "sys_mental": {
+    "情绪神志": {
       "source": "system",
       "label": "问诊系统层（十问歌第 11 问）",
       "refs": [
@@ -4853,7 +4853,7 @@
       ],
       "by": "system:symptom-system"
     },
-    "sys_skin_water": {
+    "皮肤与水肿": {
       "source": "system",
       "label": "问诊系统层（十问歌第 12 问）",
       "refs": [
@@ -4861,7 +4861,7 @@
       ],
       "by": "system:symptom-system"
     },
-    "sys_gyneco": {
+    "妇科或生殖": {
       "source": "system",
       "label": "问诊系统层（十问歌第 13 问）",
       "refs": [
@@ -4869,7 +4869,7 @@
       ],
       "by": "system:symptom-system"
     },
-    "head_pain_any": {
+    "头部疼痛（头、颈）": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4877,7 +4877,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "body_pain_any": {
+    "身体四肢疼痛（头颈以下）": {
       "source": "group",
       "label": "症状筛选组（部位维度）",
       "refs": [
@@ -4885,7 +4885,7 @@
       ],
       "by": "system:symptom-group"
     },
-    "sys_head": {
+    "头面（头痛、头晕、眼睛、气色）": {
       "source": "system",
       "label": "问诊系统层（十问歌第 3 问）",
       "refs": [
@@ -4893,7 +4893,7 @@
       ],
       "by": "system:symptom-system"
     },
-    "sys_body": {
+    "身体四肢（酸痛、麻木、乏力、抽筋、消瘦）": {
       "source": "system",
       "label": "问诊系统层（十问歌第 4 问）",
       "refs": [
@@ -4901,7 +4901,7 @@
       ],
       "by": "system:symptom-system"
     },
-    "guizhi_mahuang_geban_tang": {
+    "桂枝麻黄各半汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -4909,7 +4909,7 @@
       ],
       "by": "system:shanghanlun-batch1"
     },
-    "guizhi_er_mahuang_yi_tang": {
+    "桂枝二麻黄一汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -4917,7 +4917,7 @@
       ],
       "by": "system:shanghanlun-batch1"
     },
-    "guizhi_er_yuebi_yi_tang": {
+    "桂枝二越婢一汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -4925,7 +4925,7 @@
       ],
       "by": "system:shanghanlun-batch1"
     },
-    "zhizi_gancao_chi_tang": {
+    "栀子甘草豉汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -4933,7 +4933,7 @@
       ],
       "by": "system:shanghanlun-batch1"
     },
-    "zhizi_shengjiang_chi_tang": {
+    "栀子生姜豉汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -4941,7 +4941,7 @@
       ],
       "by": "system:shanghanlun-batch1"
     },
-    "chaihu_jia_mangxiao_tang": {
+    "柴胡加芒硝汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -4949,7 +4949,7 @@
       ],
       "by": "system:shanghanlun-batch1"
     },
-    "banxia_san_ji_tang": {
+    "半夏散及汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -4957,7 +4957,7 @@
       ],
       "by": "system:shanghanlun-batch1"
     },
-    "baitong_jia_zhudanzhi_tang": {
+    "白通加猪胆汁汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -4965,7 +4965,7 @@
       ],
       "by": "system:shanghanlun-batch1"
     },
-    "mahuang_shengma_tang": {
+    "麻黄升麻汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -4973,7 +4973,7 @@
       ],
       "by": "system:shanghanlun-batch1"
     },
-    "lizhong_wan": {
+    "理中丸": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -4981,7 +4981,7 @@
       ],
       "by": "system:shanghanlun-batch1"
     },
-    "tongmai_sini_jia_zhudanzhi_tang": {
+    "通脉四逆加猪胆汁汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -4989,7 +4989,7 @@
       ],
       "by": "system:shanghanlun-batch1"
     },
-    "shaokun_san": {
+    "烧裈散": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -4997,7 +4997,7 @@
       ],
       "by": "system:shanghanlun-batch1"
     },
-    "muli_zexie_san": {
+    "牡蛎泽泻散": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -5005,7 +5005,7 @@
       ],
       "by": "system:shanghanlun-batch1"
     },
-    "zhuye_shigao_tang": {
+    "竹叶石膏汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -5013,7 +5013,7 @@
       ],
       "by": "system:shanghanlun-batch1"
     },
-    "gegen_huangqin_huanglian_tang": {
+    "葛根黄芩黄连汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -5021,7 +5021,7 @@
       ],
       "by": "system:shanghanlun-batch2"
     },
-    "mahuang_xixin_fuzi_tang": {
+    "麻黄细辛附子汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -5029,7 +5029,7 @@
       ],
       "by": "system:shanghanlun-batch2"
     },
-    "sini_jia_renshen_tang": {
+    "四逆加人参汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -5037,7 +5037,7 @@
       ],
       "by": "system:shanghanlun-batch2"
     },
-    "zhishi_zhizi_chi_tang": {
+    "枳实栀子豉汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [
@@ -5045,7 +5045,7 @@
       ],
       "by": "system:shanghanlun-batch2"
     },
-    "mahuang_fuzi_gancao_tang": {
+    "麻黄附子甘草汤": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [

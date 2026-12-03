@@ -1,0 +1,4990 @@
+{
+  "map": {
+    "abdomen_any": "腹部（肚子）不舒服",
+    "abdomen_bulging_mass": "肚子上鼓起一块像有头有脚",
+    "abdominal_cramp_after_birth": "腹中隐痛不断",
+    "abdominal_fullness": "腹胀满",
+    "abdominal_pain": "腹痛(时痛)",
+    "abdominal_tension": "肚子拘急发紧",
+    "aimless_walking": "到处乱走不停",
+    "alternating_cold_heat": "往来寒热",
+    "amenorrhea": "月经不来",
+    "anal_ulcer": "肛门溃烂",
+    "appetite_any": "食欲异常",
+    "appetite_fluctuating": "食欲时好时坏",
+    "auto_sweat": "自汗出",
+    "back_cold_patch": "背部一块发冷",
+    "baifa": "白发",
+    "bei_fan_zhang": "背反张",
+    "belching": "噫气",
+    "belch_any": "嗳气打嗝（胃里的气从嘴里出来）",
+    "belch_food_smell": "干噫食臭",
+    "below_palp": "脐下悸",
+    "ben_tun": "奔豚",
+    "bitter_taste": "嘴里发苦",
+    "black_stool": "大便发黑",
+    "bleeding_any": "出血（血从身体里流出来）",
+    "blood_after_stool": "先大便后出血（远血）",
+    "blood_before_stool": "先出血后大便（近血）",
+    "blood_clot_dark": "出血颜色发黑暗淡",
+    "blood_pus_stool": "便脓血",
+    "body_ache_stiff": "身体疼烦不能转侧",
+    "body_heavy": "身重",
+    "body_pain": "体痛",
+    "body_pain_any": "身体四肢疼痛（头颈以下）",
+    "borborygmus": "腹中雷鸣",
+    "burning": "身体灼热",
+    "buyun": "不孕",
+    "cannot_walk": "想走走不动",
+    "chest_back_pain": "胸痛连着后背疼",
+    "chest_fullness": "胸满",
+    "chest_indescribable": "胸中说不出的难受",
+    "chest_lump_hard": "胸中痞硬",
+    "chest_qi_stuffiness": "胸中气塞",
+    "chest_stuffy": "胸中窒",
+    "chideduo": "吃得多饿得快或不吃会心慌手抖",
+    "chill_predominant": "冷多热少",
+    "chongji": "虫积",
+    "chronic_diarrhea": "久利(拉肚子久)",
+    "chuan": "喘",
+    "chuhanduo": "出汗多",
+    "circumumbilical_pain": "肚脐周围痛",
+    "clear_grain_diarrhea": "下利清谷",
+    "cold_any": "寒冷感（怕冷、发冷、身上凉）",
+    "cold_aversion": "恶寒",
+    "cold_drink_desire": "喜冷饮或吃冰",
+    "cold_extremities": "手足逆冷",
+    "cold_sweat": "出冷汗",
+    "complexion_any": "面色或肤色异常",
+    "constipation": "便秘",
+    "cough": "咳",
+    "cough_any": "咳嗽",
+    "cough_pleuritic_pain": "咳嗽时胁下牵扯痛",
+    "dahan": "打鼾或鼾声",
+    "danjieshidianyatong": "胆结石点压痛",
+    "dark_urine": "小便黄",
+    "day_agitated_night_calm": "昼烦夜静",
+    "delirium": "譫语",
+    "desire_to_press_chest": "总想捶打胸口",
+    "diarrhea": "下利",
+    "diarrhea_any": "下利（大便稀薄、次数多）",
+    "dizziness": "头眩",
+    "dizziness_any": "头晕",
+    "dream_sex": "梦中性交",
+    "duck_stool": "大便稀溏像鸭粪",
+    "duomeng": "多梦",
+    "duzijiaotonghuocitong": "肚子绞痛或刺痛",
+    "du_tou_dong_yao": "独头动摇",
+    "dyspnea_any": "喘（呼吸急迫、接不上气）",
+    "easy_urination": "小便自利",
+    "edema_any": "水肿（身上肿起来）",
+    "emaciation_any": "形体衰退（消瘦、脱发、白发）",
+    "energy_any": "乏力或身重",
+    "epigastric_fullness": "心下满",
+    "epigastric_lump_soft": "心下痞(但满不痛、按之濡)",
+    "epigastric_mass_plate": "心口下有一块像盘子大的硬结",
+    "epigastric_pressing_pain": "心口按下去又满又痛",
+    "epileptic_seizure": "抽搐痉挛发作",
+    "epistaxis": "流鼻血",
+    "er_ming": "耳鸣",
+    "eyelid_puffy": "眼泡浮肿像卧蚕",
+    "eyes_cannot_close": "眼睛闭不上",
+    "eyes_dark_rims": "眼眶四周发黑",
+    "eye_any": "眼睛异常",
+    "eye_bulging": "眼睛胀得像要脱出来",
+    "face_black": "面色发黑",
+    "face_blue": "面色发青",
+    "face_color_fluctuating": "脸色忽红忽黑忽白",
+    "face_pale": "面色苍白",
+    "face_red_patches": "脸上红斑如锦纹",
+    "face_yellow": "面色萎黄",
+    "feipang": "肥胖",
+    "fengchi_tong": "风池穴痛",
+    "fengshi": "风湿",
+    "fever": "发热",
+    "fever_any": "发热（身上热、体温高）",
+    "finger_arm_swelling_tremor": "手指胳膊肿还发抖",
+    "fixed_mass": "固定不移的包块",
+    "flatus": "放屁或转矢气",
+    "food_vomit_delayed": "早上吃的晚上吐、晚上吃的早上吐",
+    "foot_swelling_drop": "脚肿得像要掉下来",
+    "forehead_dark": "额头发黑",
+    "foul_pus_sputum": "吐腥臭浊痰脓痰",
+    "frequent_urination": "小便数",
+    "frequent_waking": "睡着了容易醒",
+    "frequent_yawning": "老伸懒腰打哈欠",
+    "fubulentong": "腹部冷痛",
+    "full_epigastric_hard_pain": "心下至少腹硬满痛(不按也痛)",
+    "gaihua_zhongkuai": "钙化肿块",
+    "ganzao": "皮肤痒的地方是干燥的",
+    "gaoxuetang": "高血糖",
+    "gaoxueya": "高血压",
+    "genital_cold": "前阴发冷",
+    "genital_ulcer": "前阴溃烂",
+    "guoming_hongzhong": "过敏红肿",
+    "gyneco_any": "妇科或生殖方面异常",
+    "hand_foot_hot": "手脚心发烫",
+    "headache": "头痛",
+    "head_pain_any": "头部疼痛（头、颈）",
+    "head_sweat_only": "只有头上出汗",
+    "heart_bind_pain": "心中结痛",
+    "heart_cold_weak": "心里发冷、觉得虚",
+    "heart_hanging_pain": "心口像悬空一样地疼",
+    "heart_hot": "心里发热",
+    "heart_pain_radiate": "心痛透到后背、背痛透到心",
+    "heart_palp": "心悸",
+    "heat_only_no_chill": "只发热不发冷",
+    "hematemesis": "吐血",
+    "hematuria": "尿里有血",
+    "hemiplegia": "半身不遂",
+    "hemoptysis": "咯血（咳出来的血）",
+    "hiccup": "打嗝不止（哕）",
+    "houlongjinsuo": "喉咙紧缩",
+    "hungry": "饥饿感",
+    "hypochondriac_fullness": "胸胁苦满",
+    "hypochondriac_mass": "胁下有硬块",
+    "hypochondriac_rush": "胁下有气往上冲心",
+    "hypochondriac_side_pain": "一侧胁肋痛",
+    "hypochondrium_any": "胸胁（胸口和两侧肋骨下）不舒服",
+    "insomnia_onset": "入睡困难",
+    "jaundice": "皮肤眼睛发黄",
+    "jiao_qi_pain": "脚气腿脚疼痛抽急",
+    "jingzixishao": "精子稀少",
+    "joint_cold_aggravated": "关节怕冷（遇冷加重）",
+    "joint_pain_rigid": "骨节疼烦不可屈伸",
+    "joint_pain_severe": "关节痛得剧烈",
+    "joint_red_hot": "关节红肿发热",
+    "joint_swelling": "关节肿大",
+    "kouchibuqing": "口齿不清",
+    "kouchou": "口臭",
+    "kouchuang": "口疮",
+    "kou_jin": "口噤",
+    "leak_sweat": "漏汗",
+    "left_abdomen_press_pain": "左下腹(大肠)按痛",
+    "left_leigu_suan": "左侧肋骨酸",
+    "light_sleep": "睡眠浅",
+    "limb_any": "肢体活动异常",
+    "limb_heavy_powerless": "肢体沉重抬不动",
+    "limb_numbness": "肌肤麻木不仁",
+    "limb_spasm": "四肢微急难以屈伸",
+    "limb_straight_spasm": "胳膊腿绷直抽筋",
+    "lochia_retention": "产后恶露排不干净",
+    "lowback_any": "腰腿不适",
+    "lower_abdomen_cold_fan": "小肚子像被扇风一样冷",
+    "lower_abdomen_cramp": "小肚子发紧拘急",
+    "lower_abdomen_swelling_pain": "小肚子肿起一块、一按就痛",
+    "lower_abdominal_lump": "少腹急结",
+    "lower_back_cold": "腰部发冷",
+    "lower_back_pain": "腰痛",
+    "lower_leg_cold": "小腿发凉",
+    "low_appetite": "默默不欲饮食",
+    "low_energy": "提不起劲",
+    "manic": "如狂",
+    "mass_any": "包块或肿块",
+    "mental_any": "神志情绪异常",
+    "mian_chi": "面赤",
+    "migratory_pain": "疼痛游走不定",
+    "mild_cold": "微寒",
+    "mild_edema": "身微肿",
+    "mouth_dry": "口干舌燥",
+    "mouth_throat_any": "口咽部不适",
+    "muscle_twitching": "肌肉跳动",
+    "mute_quiet": "不想说话",
+    "mu_chi": "目赤",
+    "nausea": "恶心（想吐但没吐）",
+    "neck_stiff_pain": "颈项强痛",
+    "night_sweat": "睡着后出汗",
+    "nose_dry": "鼻子发干",
+    "no_sweat": "无汗",
+    "one_arm_weak": "只有一只胳膊抬不起来",
+    "oozing_skin": "皮肤渗水流水",
+    "orthopnea": "躺不平、只能坐着喘",
+    "pain_any": "疼痛",
+    "palpitation_any": "心慌心悸",
+    "paomo": "小便泡沫",
+    "periodic_chill_fever": "定时发冷发热",
+    "pitting_edema": "按下去一个坑不起",
+    "polyphagia": "吃得多还容易饿或不吃也不会心慌手抖",
+    "polyuria": "尿特别多",
+    "poor_complexion": "气色差或面色不好",
+    "postpartum": "刚生完孩子",
+    "pregnancy": "怀孕了",
+    "pregnancy_vomit": "怀孕后吐得厉害",
+    "press_only_pain": "心下按之则痛(仅心下)",
+    "press_pain_aggravated": "按之痛剧",
+    "pseudo_cold_heat": "似冷非冷似热非热",
+    "qingchengpifuyang": "清晨皮肤痒",
+    "qingdubianmi": "轻度便秘",
+    "qi_li": "拉肚子还不停放屁",
+    "qi_surge": "气上冲",
+    "qi_upward_cough": "咳喘气往上冲",
+    "reproductive_state_any": "孕产状态",
+    "restless": "躁烦",
+    "restless_lying": "想躺躺不住",
+    "round_worm_vomit": "吐蛔虫",
+    "rufangzhongkuai": "乳房肿块",
+    "sad_cry_easily": "老想哭、莫名悲伤",
+    "saliva_heart_pain_paroxysmal": "吐口水、心口痛一阵一阵",
+    "saliva_spit": "老吐清水唾沫",
+    "scrotal_edema": "下身阴部水肿",
+    "self_talk_ceaseless": "自言自语说个不停",
+    "semen_loss": "遗精",
+    "severe_abdominal_pain": "大实痛(拒按)",
+    "severe_thirst": "大烦渴",
+    "shangkoubuyu": "伤口不愈",
+    "short_breath": "短气",
+    "shouhan": "手汗",
+    "shuangtuiwuli": "双腿无力",
+    "shuangzuleng": "双足冷",
+    "shuangzu_re": "双足热",
+    "shuimianbuhao": "睡眠不好（笼统说法）",
+    "skin_any": "皮肤异常",
+    "skin_itch_hives": "身上痒起风团",
+    "skin_scaly": "皮肤干得像鱼鳞",
+    "skin_yang": "皮肤痒",
+    "sleepy": "多眠睡",
+    "sleep_any": "睡眠异常",
+    "spasm_any": "抽筋痉挛（肌肉不自主动）",
+    "speech_difficulty": "语言难出",
+    "spreading_skin_sore": "皮肤疮疡四处蔓延",
+    "stool_any": "大便异常",
+    "stool_blood": "大便带血",
+    "sweat": "汗出",
+    "sweat_any": "出汗",
+    "sys_body": "身体四肢（酸痛、麻木、乏力、抽筋、消瘦）",
+    "sys_bowel": "大便",
+    "sys_chest_abdomen": "胸腹（胸闷、腹痛、呕吐）",
+    "sys_cold_heat": "寒热（怕冷、发热）",
+    "sys_diet": "饮食（胃口、口渴、口味）",
+    "sys_gyneco": "妇科或生殖",
+    "sys_head": "头面（头痛、头晕、眼睛、气色）",
+    "sys_mental": "情绪神志",
+    "sys_resp": "呼吸咽喉（咳嗽、气喘、咽）",
+    "sys_skin_water": "皮肤与水肿",
+    "sys_sleep": "睡眠",
+    "sys_sweat": "出汗（有没有、什么时候出）",
+    "sys_urine": "小便",
+    "taste_any": "口中味觉异常",
+    "tearing_eyes": "眼泪自己流出来",
+    "tenesmus": "里急后重(下重)",
+    "testicle_alternating_swelling": "阴囊一边大一边小、时上时下",
+    "thirsty": "口渴",
+    "thirst_any": "口渴（想喝水）",
+    "thirst_rinse_only": "口干只想漱口不想咽",
+    "throat_dry": "嗓子发干",
+    "throat_lump_foreign": "嗓子里像有块肉堵着",
+    "throat_pain": "咽痛",
+    "throat_rales": "喉咙里有水鸡叫的声音",
+    "throat_ulcer": "咽中生疮",
+    "tidal_fever": "潮热",
+    "tili_cha": "体力很差",
+    "tongjing": "痛经",
+    "tongue_blue": "舌头颜色青紫",
+    "tunyankunnan": "吞咽困难",
+    "tuofa": "脱发",
+    "tu_nongxue": "吐脓血",
+    "unsteady_stance": "站立不稳",
+    "urination_any": "小便异常",
+    "urination_difficulty": "小便难",
+    "urine_gravel": "小便像米粒样砂石",
+    "urine_incontinence": "小便控制不住",
+    "vaginal_bleeding": "阴道下血不止",
+    "vaginal_discharge": "白带多或下白物",
+    "vex_insomnia": "虚烦不得眠",
+    "vex_like_vomit": "心烦喜呕",
+    "voice_hoarse": "声音嘶哑",
+    "vomiting": "呕逆",
+    "vomit_any": "呕吐（胃里的东西经口吐出来）",
+    "vomit_on_food": "食谷欲呕",
+    "vomit_on_intake": "食入口即吐",
+    "vomit_right_after_eating": "一吃完就吐",
+    "vomit_saliva": "干呕吐涎沫",
+    "vulvar_cold": "阴部发冷",
+    "waist_split_sweat": "腰以上出汗、腰以下不出",
+    "water_reflux": "喝水就吐",
+    "weight_loss": "明显消瘦",
+    "wei_suan": "反酸或烧心",
+    "wei_tong": "胃痛（胃出血）",
+    "wind_aversion": "恶风",
+    "wocanminxian": "卧蚕明显",
+    "wound_injury": "有刀斧外伤伤口",
+    "xiaobianchou": "小便臭",
+    "xiaobianqing": "小便清",
+    "xiaobian_dilou": "小便滴漏",
+    "xiaobian_fuli": "小便复利",
+    "xiazhui": "下坠",
+    "xigaiyixialeng": "膝盖以下冷",
+    "yaguan_tong": "牙关痛",
+    "yandaitiao": "眼袋跳",
+    "yanhua": "眼花",
+    "yanjing_duoleishui": "眼睛多泪水",
+    "yaosuan": "腰酸",
+    "yaotuisuankun": "腰腿酸困",
+    "yellow_sweat": "出黄汗",
+    "yin_chui": "阴道排气有声",
+    "yuejingjianshao": "月经减少",
+    "zhanqilaitouyun": "站起来头晕",
+    "zhichuang": "痔疮",
+    "zijue_shenre": "自觉身热",
+    "zugengtong": "足跟痛",
+    "zuichan": "嘴馋",
+    "zuolei_tong": "左肋痛",
+    "bounding_pulse": "脉洪大",
+    "floating_pulse": "脉浮",
+    "hasty_pulse": "脉促",
+    "maichengxi": "脉沉细",
+    "rapid_pulse": "脉数急",
+    "slow_pulse": "脉缓",
+    "tight_pulse": "脉紧",
+    "yin_yang_floating": "脉阴阳俱浮",
+    "baihe_bing": "百合病",
+    "bao_zu": "胞阻",
+    "bunengrunshang": "不能润上",
+    "changweifu": "肠胃腑",
+    "chang_yong": "肠痈",
+    "dan_nue": "瘅疟",
+    "dian_kuang": "癫狂",
+    "e_lu_bu_jin": "恶露不尽",
+    "e_zu": "妊娠恶阻",
+    "feiyangbuzu": "肺阳不足",
+    "fei_guore": "肺过热",
+    "fei_wei": "肺痿",
+    "fei_yong": "肺痈",
+    "fei_zhang": "肺胀",
+    "feng_shui": "风水",
+    "fu_man": "腹满",
+    "gandan": "肝脏不正常导致胆不正常",
+    "gangjing": "肝的筋的部分不行",
+    "gang_jing": "刚痉",
+    "ganjingbuzu": "肝精不足",
+    "ganyu": "肝郁",
+    "ganzangyoushuiye": "肝脏有水液积聚",
+    "gan_zhu": "肝著",
+    "gugutouhuaisi": "股骨头坏死",
+    "gu_dan": "谷疸",
+    "han_shan": "寒疝",
+    "hei_dan": "黑疸",
+    "huang_dan": "黄疸",
+    "huang_han": "黄汗",
+    "hui_chong": "蛔虫",
+    "hu_huo_bing": "狐惑病",
+    "jiao_qi_chong_xin": "脚气冲心",
+    "jingyebuzu": "胃津液不足",
+    "jing_bing": "痉病",
+    "jing_ji": "惊悸",
+    "jin_chuang": "金疮",
+    "jin_yin_chuang": "浸淫疮",
+    "jiu_dan": "酒疸",
+    "ji_ju": "积聚",
+    "lin_bing": "淋病",
+    "li_jie_bing": "历节病",
+    "lou_xia": "漏下",
+    "mei_he_qi": "梅核气",
+    "mingmen": "命门火衰弱",
+    "no_transmission": "不传",
+    "nue_mu": "疟母",
+    "nv_lao_dan": "女劳疸",
+    "pin_nue": "牝疟",
+    "piqibuzu": "脾气不足运化能力不足",
+    "piyangbulian": "脾阳不敛",
+    "pi_shui": "皮水",
+    "qi_fen": "气分",
+    "re_ru_xue_shi": "热入血室",
+    "rou_jing": "柔痉",
+    "shengyangbuzu": "肾阳不足",
+    "shenjingxuexu": "肾精血虚",
+    "shenxuebuzu": "肾血不足",
+    "shenyangligeng": "肾阳离根",
+    "shenyangxu": "肾阳虚",
+    "shen_zhu": "肾著",
+    "shi_bi": "湿痹",
+    "shi_shui": "石水",
+    "shuishengmu_danmubushou": "水生木但是木不受",
+    "solar_cold": "太阳伤寒",
+    "solar_windstrike": "太阳中风",
+    "taiyang_disease": "太阳之为病",
+    "tanshixiazhu": "痰湿下注",
+    "tan_yin": "痰饮",
+    "warm_disease": "温病",
+    "wei": "胃",
+    "weihuo": "胃火",
+    "weishire": "胃湿热",
+    "wei_fan": "胃反",
+    "wen_nue": "温疟",
+    "wind_warm_disease": "风温病",
+    "xiaochuan": "哮喘",
+    "xiao_ke": "消渴",
+    "xingxu": "心虚",
+    "xin_tong": "心痛",
+    "xiong_bi": "胸痹",
+    "xuan_yin": "悬饮",
+    "xuetangxiazhu": "血糖下注",
+    "xue_bi": "血痹",
+    "xu_lao": "虚劳",
+    "yang_du": "阳毒",
+    "ye_bing": "暍病",
+    "yin_du": "阴毒",
+    "yin_hu_shan": "阴狐疝",
+    "yi_yin": "溢饮",
+    "yu_mao": "郁冒",
+    "yu_xue": "瘀血",
+    "zang_zao": "脏躁",
+    "zheng_shui": "正水",
+    "zhi_yin": "支饮",
+    "zhongqi_buzu": "中气不足",
+    "zhong_feng": "中风",
+    "zhuan_bao": "转胞",
+    "zhuan_jin": "转筋",
+    "baihe_dihuang_tang": "百合地黄汤",
+    "baihe_huashi_san": "百合滑石散",
+    "baihe_jizi_tang": "百合鸡子汤",
+    "baihe_xifang": "百合洗方",
+    "baihe_zhimu_tang": "百合知母汤",
+    "baihu_jia_guizhi_tang": "白虎加桂枝汤",
+    "baihu_jia_renshen": "白虎加人参汤",
+    "baihu_tang": "白虎汤",
+    "baitong_jia_zhudanzhi_tang": "白通加猪胆汁汤",
+    "baitong_tang": "白通汤",
+    "baitouweng_jia_gancao_ajiao_tang": "白头翁加甘草阿胶汤",
+    "baitouweng_tang": "白头翁汤",
+    "baiye_tang": "柏叶汤",
+    "baizhu_san": "白术散",
+    "banxia_ganjiang_san": "半夏干姜散",
+    "banxia_houpo_tang": "半夏厚朴汤",
+    "banxia_mahuang_wan": "半夏麻黄丸",
+    "banxia_san_ji_tang": "半夏散及汤",
+    "banxia_xiexin_tang": "半夏泻心汤",
+    "bawei_shenqi_wan": "八味肾气丸",
+    "bentun_tang": "奔豚汤",
+    "biejia_jian_wan": "鳖甲煎丸",
+    "buguzhi": "补骨脂",
+    "bushen": "补肾组合（泽泻 + 补骨脂，阳起石 + 细辛，乌药，炮附子）",
+    "bushenjinxue": "补肾精血（熟地黄+熟黑芝麻+龟板胶+阿胶）",
+    "chaihu_guizhi_ganjiang_tang": "柴胡桂枝干姜汤",
+    "chaihu_guizhi_tang": "柴胡桂枝汤",
+    "chaihu_jia_longgumuli_tang": "柴胡加龙骨牡蛎汤",
+    "chaihu_jia_mangxiao_tang": "柴胡加芒硝汤",
+    "chaihu_yujing": "柴胡 郁金 龙胆草",
+    "chishizhi_yuyuliang_tang": "赤石脂禹余粮汤",
+    "chixiaodou_dangui_san": "赤小豆当归散",
+    "chi_wan": "赤丸",
+    "dabanxia_tang": "大半夏汤",
+    "dachaihu_tang": "大柴胡汤",
+    "dachengqi_tang": "大承气汤",
+    "dahuang_fuzi_tang": "大黄附子汤",
+    "dahuang_gancao_tang": "大黄甘草汤",
+    "dahuang_gansui_tang": "大黄甘遂汤",
+    "dahuang_houpu_zhishi": "大黄 厚朴 枳实",
+    "dahuang_huanglian_xiexin_tang": "大黄黄连泻心汤",
+    "dahuang_mudan_tang": "大黄牡丹汤",
+    "dahuang_xiaoshi_tang": "大黄硝石汤",
+    "dahuang_zhechong_wan": "大黄䗪虫丸",
+    "dajianzhong_tang": "大建中汤",
+    "danggui_beimu_kushen_wan": "当归贝母苦参丸",
+    "danggui_san": "当归散",
+    "danggui_shaoyao_san": "当归芍药散",
+    "danggui_sini_jia_wuzhuyu_shengjiang": "当归四逆加吴茱萸生姜汤",
+    "danggui_sini_tang": "当归四逆汤",
+    "dangui_shengjiang_yangrou_tang": "当归生姜羊肉汤",
+    "daqinglong_tang": "大青龙汤",
+    "dawutou_jian": "大乌头煎",
+    "daxianxiong_tang": "大陷胸汤",
+    "daxianxiong_wan": "大陷胸丸",
+    "didang_tang": "抵当汤",
+    "didang_wan": "抵当丸",
+    "fangji_dihuang_tang": "防己地黄汤",
+    "fangji_fuling_tang": "防己茯苓汤",
+    "fangji_huangqi_tang": "防己黄芪汤",
+    "fanshi_tang": "矾石汤",
+    "fanshi_wan": "矾石丸",
+    "fengyin_tang": "风引汤",
+    "fen_xiao_tang": "分销汤",
+    "fuling_gancao_tang": "茯苓甘草汤",
+    "fuling_guizhi_gancao_zao_tang": "茯苓桂枝甘草大枣汤",
+    "fuling_rongyan_tang": "茯苓戎盐汤",
+    "fuling_sini_tang": "茯苓四逆汤",
+    "fuling_xingren_gancao_tang": "茯苓杏仁甘草汤",
+    "fuling_zexie_tang": "茯苓泽泻汤",
+    "fupengzi": "覆盆子",
+    "fuzi": "炮附子",
+    "fuzi_jingmi_tang": "附子粳米汤",
+    "fuzi_tang": "附子汤",
+    "fuzi_tang_furen": "附子汤（妊娠）",
+    "fuzi_xiexin_tang": "附子泻心汤",
+    "gancao_fenmi_tang": "甘草粉蜜汤",
+    "gancao_fuzi_tang": "甘草附子汤",
+    "gancao_ganjiang_tang": "甘草干姜汤",
+    "gancao_mahuang_tang": "甘草麻黄汤",
+    "gancao_tang": "甘草汤",
+    "gancao_xiexin_tang": "甘草泻心汤",
+    "ganjiang_fuzi_tang": "干姜附子汤",
+    "ganjiang_huangqin_huanglian_renshen_tang": "干姜黄芩黄连人参汤",
+    "ganjiang_lingzhu_tang": "甘姜苓术汤（肾著汤）",
+    "ganjiang_renshen_banxia_wan": "干姜人参半夏丸",
+    "ganmai_dazao_tang": "甘麦大枣汤",
+    "gansui_banxia_tang": "甘遂半夏汤",
+    "gegen_huangqin_huanglian_tang": "葛根黄芩黄连汤",
+    "gegen_jia_banxia": "葛根加半夏汤",
+    "gegen_tang": "葛根汤",
+    "guadi_san": "瓜蒂散",
+    "gualou_guizhi_tang": "栝蒌桂枝汤",
+    "gualou_muli_san": "栝楼牡蛎散",
+    "gualou_qumai_wan": "栝蒌瞿麦丸",
+    "gualou_xiebai_baijiu_tang": "栝蒌薤白白酒汤",
+    "gualou_xiebai_banxia_tang": "栝蒌薤白半夏汤",
+    "guizhi_chaomaiya": "桂枝加炒麦芽",
+    "guizhi_er_mahuang_yi_tang": "桂枝二麻黄一汤",
+    "guizhi_er_yuebi_yi_tang": "桂枝二越婢一汤",
+    "guizhi_fuling_wan": "桂枝茯苓丸",
+    "guizhi_fuzi_tang": "桂枝附子汤",
+    "guizhi_gancao_longgumuli_tang": "桂枝甘草龙骨牡蛎汤",
+    "guizhi_gancao_tang": "桂枝甘草汤",
+    "guizhi_jiagui_tang": "桂枝加桂汤",
+    "guizhi_jiahoupo_xingren": "桂枝加厚朴杏仁汤",
+    "guizhi_jia_dahuang_tang": "桂枝加大黄汤",
+    "guizhi_jia_fuzi": "桂枝加附子汤",
+    "guizhi_jia_gegen": "桂枝加葛根汤",
+    "guizhi_jia_huangqi_tang": "桂枝加黄芪汤",
+    "guizhi_jia_longgumuli_tang": "桂枝加龙骨牡蛎汤",
+    "guizhi_jia_shaoyao_tang": "桂枝加芍药汤",
+    "guizhi_mahuang_geban_tang": "桂枝麻黄各半汤",
+    "guizhi_qu_gui_jia_fuling": "桂枝去桂加茯苓白术汤",
+    "guizhi_qu_shaoyao": "桂枝去芍药汤",
+    "guizhi_qu_shaoyao_jia_fuzi": "桂枝去芍药加附子汤",
+    "guizhi_qu_shaoyao_jia_maxin_fuzi_tang": "桂枝去芍药加麻辛附子汤",
+    "guizhi_renshen_tang": "桂枝人参汤",
+    "guizhi_shaoyao_zhimu_tang": "桂枝芍药知母汤",
+    "guizhi_shengjiang_zhishi_tang": "桂枝生姜枳实汤",
+    "guizhi_tang": "桂枝汤",
+    "guizhi_xinjia_tang": "桂枝加芍药生姜各一两人参三两新加汤",
+    "hegutouhouxi": "合谷透后溪",
+    "heliie_san": "诃黎勒散",
+    "honglanhua_jiu": "红蓝花酒",
+    "houpo_dahuang_tang": "厚朴大黄汤",
+    "houpo_mahuang_tang": "厚朴麻黄汤",
+    "houpo_qi_wu_tang": "厚朴七物汤",
+    "houpo_san_wu_tang": "厚朴三物汤",
+    "houpo_shengjiang_banxia_gangcao_renshen": "厚朴生姜半夏甘草人参汤",
+    "houpu": "厚朴",
+    "houshi_heisan": "侯氏黑散",
+    "houxi": "后溪",
+    "huanglian_ajiao_tang": "黄连阿胶汤",
+    "huanglian_fen": "黄连粉",
+    "huanglian_huangqing": "黄连黄芩",
+    "huanglian_tang": "黄连汤",
+    "huangqin_jia_banxia_shengjiang_tang": "黄芩加半夏生姜汤",
+    "huangqin_tang": "黄芩汤",
+    "huangqi_dangsheng_shengma": "黄芪 党参 升麻",
+    "huangqi_guizhi_wuwu_tang": "黄芪桂枝五物汤",
+    "huangqi_jianzhong_tang": "黄芪建中汤",
+    "huangtu_tang": "黄土汤",
+    "huashi_baiyu_san": "滑石白鱼散",
+    "huashi_daizhe_tang": "滑石代赭汤",
+    "jiaoai_tang": "胶艾汤（芎归胶艾汤）",
+    "jiaojiang_tang": "胶姜汤",
+    "jiegeng_tang": "桔梗汤",
+    "jijiao_lili_huang_wan": "己椒苈黄丸",
+    "jishibai_san": "鸡屎白散",
+    "jiuni_tang": "桂枝去芍药加蜀漆牡蛎龙骨救逆汤",
+    "jiutong_wan": "九痛丸",
+    "jupi_tang": "橘皮汤",
+    "jupi_zhuru_tang": "橘皮竹茹汤",
+    "juzhi_jiang_tang": "橘枳姜汤",
+    "kuizi_fuling_san": "葵子茯苓散",
+    "kujiu_tang": "苦酒汤",
+    "kushen_tang_xi": "苦参汤（外洗）",
+    "langya_tang": "狼牙汤",
+    "lianqiao_yinhua_jinjie": "连翘银花荆芥",
+    "lilu_gancao_tang": "藜芦甘草汤",
+    "lingguizhugantang": "苓桂术甘汤",
+    "linggui_shugan_tang": "茯苓桂枝白术甘草汤(苓桂术甘汤)",
+    "lizhong_wan": "理中丸",
+    "mahuangfuzixixingtang": "麻黄附子细辛汤",
+    "mahuang_chunjiu_tang": "麻黄醇酒汤",
+    "mahuang_fuzi_gancao_tang": "麻黄附子甘草汤",
+    "mahuang_fuzi_tang": "麻黄附子汤",
+    "mahuang_jia_zhu_tang": "麻黄加术汤",
+    "mahuang_lianqiao_chixiaodou_tang": "麻黄连翘赤小豆汤",
+    "mahuang_shengma_tang": "麻黄升麻汤",
+    "mahuang_tang": "麻黄汤",
+    "mahuang_xixin_fuzi_tang": "麻黄细辛附子汤",
+    "maimendong_tang": "麦门冬汤",
+    "maxingyigantang": "麻杏薏甘汤",
+    "maxing_shigan_tang": "麻黄杏仁甘草石膏汤(麻杏石甘汤)",
+    "maxing_yigan_tang": "麻黄杏仁薏苡甘草汤",
+    "maziren_wan": "麻子仁丸",
+    "mufangji_qu_shigao_jia_fuling_mangxiao_tang": "木防己汤去石膏加茯苓芒硝汤",
+    "mufangji_tang": "木防己汤",
+    "muli": "牡蛎",
+    "muli_walengzi": "牡蛎 瓦楞子",
+    "muli_zexie_san": "牡蛎泽泻散",
+    "nothing": "无需用药",
+    "painong_san": "排脓散",
+    "puhui_san": "蒲灰散",
+    "qiancao": "茜草",
+    "qishao_guijiu_tang": "芪芍桂酒汤（耆芍桂酒汤）",
+    "qugui_jia_baizhu_tang": "去桂加白术汤",
+    "renshen_tang": "人参汤",
+    "sanjiantoulaogong": "三间透劳宫",
+    "shaokun_san": "烧裈散",
+    "shaoyao_gancao_fuzi_tang": "芍药甘草附子汤",
+    "shechuangzi": "蛇床子",
+    "shechuangzi_san": "蛇床子散",
+    "shegan_mahuang_tang": "射干麻黄汤",
+    "shengjiang_banxia_tang": "生姜半夏汤",
+    "shengjiang_xiexin_tang": "生姜泻心汤",
+    "shengma_biejia_tang": "升麻鳖甲汤",
+    "shengma_biejia_tang_qu": "升麻鳖甲汤去雄黄蜀椒",
+    "shigao": "石膏",
+    "shizao_tang": "十枣汤",
+    "shudihuang": "熟地黄 黄精 制何首乌 白术 厚朴",
+    "shuqi_san": "蜀漆散",
+    "shuyu_wan": "薯蓣丸",
+    "sini_jia_renshen_tang": "四逆加人参汤",
+    "sini_san": "四逆散",
+    "sini_tang": "四逆汤",
+    "sini_xiaobaisan": "三物小白散",
+    "siwutang": "四物汤",
+    "suanzaoren_tang": "酸枣仁汤",
+    "taohe_chengqi_tang": "桃核承气汤",
+    "taohua_tang": "桃花汤",
+    "tiaowei_chengqi_tang": "调胃承气汤",
+    "tingli_dazao_xiefei_tang": "葶苈大枣泻肺汤",
+    "tongmai_sini_jia_zhudanzhi_tang": "通脉四逆加猪胆汁汤",
+    "tongmai_sini_tang": "通脉四逆汤",
+    "tuguagen_san": "土瓜根散",
+    "wangbuliuxing_san": "王不留行散",
+    "wenha_san": "文蛤散",
+    "wenha_tang": "文蛤汤",
+    "wenjing_tang": "温经汤",
+    "wuling_san": "五苓散",
+    "wumei_wan": "乌梅丸",
+    "wutou_chishizhi_wan": "乌头赤石脂丸",
+    "wutou_guizhi_tang": "抵当乌头桂枝汤",
+    "wutou_tang": "乌头汤",
+    "wuzhuyu_tang": "吴茱萸汤",
+    "xiaobanxia_jia_fuling_tang": "小半夏加茯苓汤",
+    "xiaobanxia_tang": "小半夏汤",
+    "xiaochaihu_tang": "小柴胡汤",
+    "xiaochengqi_tang": "小承气汤",
+    "xiaojianzhong_tang": "小建中汤",
+    "xiaoqinglong_jia_shigao_tang": "小青龙加石膏汤",
+    "xiaoqinglong_tang": "小青龙汤",
+    "xiaoshi_fanshi_san": "硝石矾石散",
+    "xiaoxianxiong_tang": "小陷胸汤",
+    "xiayuxue_tang": "下瘀血汤",
+    "xiexin_tang": "泻心汤（三黄泻心汤）",
+    "xingzi_tang": "杏子汤",
+    "xionghuang_xun": "雄黄熏法",
+    "xuanfuhua_tang": "旋覆花汤",
+    "xuanfu_daizhe_tang": "旋覆代赭汤",
+    "yinchenhao_tang": "茵陈蒿汤",
+    "yinchen_wuling_san": "茵陈五苓散",
+    "yiwu_guadi_tang": "一物瓜蒂汤",
+    "yiyi_fuzi_baijiang_san": "薏苡附子败酱散",
+    "yiyi_fuzi_san": "薏苡附子散",
+    "yuebi_jia_banxia_tang": "越婢加半夏汤",
+    "yuebi_jia_zhu_tang": "越婢加术汤",
+    "yuebi_tang": "越婢汤",
+    "zaojia_wan": "皂荚丸",
+    "zeqi_tang": "泽漆汤",
+    "zexie_tang": "泽泻汤",
+    "zhenwu_tang": "真武汤",
+    "zhigancao": "炙甘草",
+    "zhigancao_tang": "炙甘草汤",
+    "zhishi_shaoyao_san": "枳实芍药散",
+    "zhishi_xiebai_guizhi_tang": "枳实薤白桂枝汤",
+    "zhishi_zhizi_chi_tang": "枳实栀子豉汤",
+    "zhizhu_san": "蜘蛛散",
+    "zhizhu_tang": "枳术汤",
+    "zhizi_bopi_tang": "栀子檗皮汤",
+    "zhizi_chi_tang": "栀子豉汤",
+    "zhizi_dahuang_tang": "栀子大黄汤",
+    "zhizi_gancao_chi_tang": "栀子甘草豉汤",
+    "zhizi_ganjiang_tang": "栀子干姜汤",
+    "zhizi_houpo_tang": "栀子厚朴汤",
+    "zhizi_shengjiang_chi_tang": "栀子生姜豉汤",
+    "zhufu_tang": "猪肤汤",
+    "zhugao_fajian": "猪膏发煎",
+    "zhuling_san": "猪苓散",
+    "zhuling_tang": "猪苓汤",
+    "zhupi_dawan": "竹皮大丸",
+    "zhuye_shigao_tang": "竹叶石膏汤",
+    "zhuye_tang": "竹叶汤",
+    "zishen_tang": "紫参汤"
+  },
+  "report": [
+    {
+      "from": "symptoms/abdomen_any.js",
+      "to": "symptoms/腹部（肚子）不舒服.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/abdomen_bulging_mass.js",
+      "to": "symptoms/肚子上鼓起一块像有头有脚.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/abdominal_cramp_after_birth.js",
+      "to": "symptoms/腹中隐痛不断.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/abdominal_fullness.js",
+      "to": "symptoms/腹胀满.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/abdominal_pain.js",
+      "to": "symptoms/腹痛(时痛).js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/abdominal_tension.js",
+      "to": "symptoms/肚子拘急发紧.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/aimless_walking.js",
+      "to": "symptoms/到处乱走不停.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/alternating_cold_heat.js",
+      "to": "symptoms/往来寒热.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/amenorrhea.js",
+      "to": "symptoms/月经不来.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/anal_ulcer.js",
+      "to": "symptoms/肛门溃烂.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/appetite_any.js",
+      "to": "symptoms/食欲异常.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/appetite_fluctuating.js",
+      "to": "symptoms/食欲时好时坏.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/auto_sweat.js",
+      "to": "symptoms/自汗出.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/back_cold_patch.js",
+      "to": "symptoms/背部一块发冷.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/baifa.js",
+      "to": "symptoms/白发.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/bei_fan_zhang.js",
+      "to": "symptoms/背反张.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/belching.js",
+      "to": "symptoms/噫气.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/belch_any.js",
+      "to": "symptoms/嗳气打嗝（胃里的气从嘴里出来）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/belch_food_smell.js",
+      "to": "symptoms/干噫食臭.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/below_palp.js",
+      "to": "symptoms/脐下悸.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/ben_tun.js",
+      "to": "symptoms/奔豚.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/bitter_taste.js",
+      "to": "symptoms/嘴里发苦.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/black_stool.js",
+      "to": "symptoms/大便发黑.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/bleeding_any.js",
+      "to": "symptoms/出血（血从身体里流出来）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/blood_after_stool.js",
+      "to": "symptoms/先大便后出血（远血）.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/blood_before_stool.js",
+      "to": "symptoms/先出血后大便（近血）.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/blood_clot_dark.js",
+      "to": "symptoms/出血颜色发黑暗淡.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/blood_pus_stool.js",
+      "to": "symptoms/便脓血.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/body_ache_stiff.js",
+      "to": "symptoms/身体疼烦不能转侧.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/body_heavy.js",
+      "to": "symptoms/身重.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/body_pain.js",
+      "to": "symptoms/体痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/body_pain_any.js",
+      "to": "symptoms/身体四肢疼痛（头颈以下）.js",
+      "ops": 3,
+      "commentOps": 2
+    },
+    {
+      "from": "symptoms/borborygmus.js",
+      "to": "symptoms/腹中雷鸣.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/burning.js",
+      "to": "symptoms/身体灼热.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/buyun.js",
+      "to": "symptoms/不孕.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/cannot_walk.js",
+      "to": "symptoms/想走走不动.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/chest_back_pain.js",
+      "to": "symptoms/胸痛连着后背疼.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/chest_fullness.js",
+      "to": "symptoms/胸满.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/chest_indescribable.js",
+      "to": "symptoms/胸中说不出的难受.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/chest_lump_hard.js",
+      "to": "symptoms/胸中痞硬.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/chest_qi_stuffiness.js",
+      "to": "symptoms/胸中气塞.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/chest_stuffy.js",
+      "to": "symptoms/胸中窒.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/chideduo.js",
+      "to": "symptoms/吃得多饿得快或不吃会心慌手抖.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/chill_predominant.js",
+      "to": "symptoms/冷多热少.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/chongji.js",
+      "to": "symptoms/虫积.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/chronic_diarrhea.js",
+      "to": "symptoms/久利(拉肚子久).js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/chuan.js",
+      "to": "symptoms/喘.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/chuhanduo.js",
+      "to": "symptoms/出汗多.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/circumumbilical_pain.js",
+      "to": "symptoms/肚脐周围痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/clear_grain_diarrhea.js",
+      "to": "symptoms/下利清谷.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/cold_any.js",
+      "to": "symptoms/寒冷感（怕冷、发冷、身上凉）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/cold_aversion.js",
+      "to": "symptoms/恶寒.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/cold_drink_desire.js",
+      "to": "symptoms/喜冷饮或吃冰.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/cold_extremities.js",
+      "to": "symptoms/手足逆冷.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/cold_sweat.js",
+      "to": "symptoms/出冷汗.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/complexion_any.js",
+      "to": "symptoms/面色或肤色异常.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/constipation.js",
+      "to": "symptoms/便秘.js",
+      "ops": 2,
+      "commentOps": 2
+    },
+    {
+      "from": "symptoms/cough.js",
+      "to": "symptoms/咳.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/cough_any.js",
+      "to": "symptoms/咳嗽.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/cough_pleuritic_pain.js",
+      "to": "symptoms/咳嗽时胁下牵扯痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/dahan.js",
+      "to": "symptoms/打鼾或鼾声.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/danjieshidianyatong.js",
+      "to": "symptoms/胆结石点压痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/dark_urine.js",
+      "to": "symptoms/小便黄.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/day_agitated_night_calm.js",
+      "to": "symptoms/昼烦夜静.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/delirium.js",
+      "to": "symptoms/譫语.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/desire_to_press_chest.js",
+      "to": "symptoms/总想捶打胸口.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/diarrhea.js",
+      "to": "symptoms/下利.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/diarrhea_any.js",
+      "to": "symptoms/下利（大便稀薄、次数多）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/dizziness.js",
+      "to": "symptoms/头眩.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/dizziness_any.js",
+      "to": "symptoms/头晕.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/dream_sex.js",
+      "to": "symptoms/梦中性交.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/duck_stool.js",
+      "to": "symptoms/大便稀溏像鸭粪.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/duomeng.js",
+      "to": "symptoms/多梦.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/duzijiaotonghuocitong.js",
+      "to": "symptoms/肚子绞痛或刺痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/du_tou_dong_yao.js",
+      "to": "symptoms/独头动摇.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/dyspnea_any.js",
+      "to": "symptoms/喘（呼吸急迫、接不上气）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/easy_urination.js",
+      "to": "symptoms/小便自利.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/edema_any.js",
+      "to": "symptoms/水肿（身上肿起来）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/emaciation_any.js",
+      "to": "symptoms/形体衰退（消瘦、脱发、白发）.js",
+      "ops": 3,
+      "commentOps": 1
+    },
+    {
+      "from": "symptoms/energy_any.js",
+      "to": "symptoms/乏力或身重.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/epigastric_fullness.js",
+      "to": "symptoms/心下满.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/epigastric_lump_soft.js",
+      "to": "symptoms/心下痞(但满不痛、按之濡).js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/epigastric_mass_plate.js",
+      "to": "symptoms/心口下有一块像盘子大的硬结.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/epigastric_pressing_pain.js",
+      "to": "symptoms/心口按下去又满又痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/epileptic_seizure.js",
+      "to": "symptoms/抽搐痉挛发作.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/epistaxis.js",
+      "to": "symptoms/流鼻血.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/er_ming.js",
+      "to": "symptoms/耳鸣.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/eyelid_puffy.js",
+      "to": "symptoms/眼泡浮肿像卧蚕.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/eyes_cannot_close.js",
+      "to": "symptoms/眼睛闭不上.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/eyes_dark_rims.js",
+      "to": "symptoms/眼眶四周发黑.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/eye_any.js",
+      "to": "symptoms/眼睛异常.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/eye_bulging.js",
+      "to": "symptoms/眼睛胀得像要脱出来.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/face_black.js",
+      "to": "symptoms/面色发黑.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/face_blue.js",
+      "to": "symptoms/面色发青.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/face_color_fluctuating.js",
+      "to": "symptoms/脸色忽红忽黑忽白.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/face_pale.js",
+      "to": "symptoms/面色苍白.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/face_red_patches.js",
+      "to": "symptoms/脸上红斑如锦纹.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/face_yellow.js",
+      "to": "symptoms/面色萎黄.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/feipang.js",
+      "to": "symptoms/肥胖.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/fengchi_tong.js",
+      "to": "symptoms/风池穴痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/fengshi.js",
+      "to": "symptoms/风湿.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/fever.js",
+      "to": "symptoms/发热.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/fever_any.js",
+      "to": "symptoms/发热（身上热、体温高）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/finger_arm_swelling_tremor.js",
+      "to": "symptoms/手指胳膊肿还发抖.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/fixed_mass.js",
+      "to": "symptoms/固定不移的包块.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/flatus.js",
+      "to": "symptoms/放屁或转矢气.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/food_vomit_delayed.js",
+      "to": "symptoms/早上吃的晚上吐、晚上吃的早上吐.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/foot_swelling_drop.js",
+      "to": "symptoms/脚肿得像要掉下来.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/forehead_dark.js",
+      "to": "symptoms/额头发黑.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/foul_pus_sputum.js",
+      "to": "symptoms/吐腥臭浊痰脓痰.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/frequent_urination.js",
+      "to": "symptoms/小便数.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/frequent_waking.js",
+      "to": "symptoms/睡着了容易醒.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/frequent_yawning.js",
+      "to": "symptoms/老伸懒腰打哈欠.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/fubulentong.js",
+      "to": "symptoms/腹部冷痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/full_epigastric_hard_pain.js",
+      "to": "symptoms/心下至少腹硬满痛(不按也痛).js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/gaihua_zhongkuai.js",
+      "to": "symptoms/钙化肿块.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/ganzao.js",
+      "to": "symptoms/皮肤痒的地方是干燥的.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/gaoxuetang.js",
+      "to": "symptoms/高血糖.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/gaoxueya.js",
+      "to": "symptoms/高血压.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/genital_cold.js",
+      "to": "symptoms/前阴发冷.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/genital_ulcer.js",
+      "to": "symptoms/前阴溃烂.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/guoming_hongzhong.js",
+      "to": "symptoms/过敏红肿.js",
+      "ops": 2,
+      "commentOps": 2
+    },
+    {
+      "from": "symptoms/gyneco_any.js",
+      "to": "symptoms/妇科或生殖方面异常.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/hand_foot_hot.js",
+      "to": "symptoms/手脚心发烫.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/headache.js",
+      "to": "symptoms/头痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/head_pain_any.js",
+      "to": "symptoms/头部疼痛（头、颈）.js",
+      "ops": 3,
+      "commentOps": 2
+    },
+    {
+      "from": "symptoms/head_sweat_only.js",
+      "to": "symptoms/只有头上出汗.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/heart_bind_pain.js",
+      "to": "symptoms/心中结痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/heart_cold_weak.js",
+      "to": "symptoms/心里发冷、觉得虚.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/heart_hanging_pain.js",
+      "to": "symptoms/心口像悬空一样地疼.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/heart_hot.js",
+      "to": "symptoms/心里发热.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/heart_pain_radiate.js",
+      "to": "symptoms/心痛透到后背、背痛透到心.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/heart_palp.js",
+      "to": "symptoms/心悸.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/heat_only_no_chill.js",
+      "to": "symptoms/只发热不发冷.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/hematemesis.js",
+      "to": "symptoms/吐血.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/hematuria.js",
+      "to": "symptoms/尿里有血.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/hemiplegia.js",
+      "to": "symptoms/半身不遂.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/hemoptysis.js",
+      "to": "symptoms/咯血（咳出来的血）.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/hiccup.js",
+      "to": "symptoms/打嗝不止（哕）.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/houlongjinsuo.js",
+      "to": "symptoms/喉咙紧缩.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/hungry.js",
+      "to": "symptoms/饥饿感.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/hypochondriac_fullness.js",
+      "to": "symptoms/胸胁苦满.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/hypochondriac_mass.js",
+      "to": "symptoms/胁下有硬块.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/hypochondriac_rush.js",
+      "to": "symptoms/胁下有气往上冲心.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/hypochondriac_side_pain.js",
+      "to": "symptoms/一侧胁肋痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/hypochondrium_any.js",
+      "to": "symptoms/胸胁（胸口和两侧肋骨下）不舒服.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/insomnia_onset.js",
+      "to": "symptoms/入睡困难.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/jaundice.js",
+      "to": "symptoms/皮肤眼睛发黄.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/jiao_qi_pain.js",
+      "to": "symptoms/脚气腿脚疼痛抽急.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/jingzixishao.js",
+      "to": "symptoms/精子稀少.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/joint_cold_aggravated.js",
+      "to": "symptoms/关节怕冷（遇冷加重）.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/joint_pain_rigid.js",
+      "to": "symptoms/骨节疼烦不可屈伸.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/joint_pain_severe.js",
+      "to": "symptoms/关节痛得剧烈.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/joint_red_hot.js",
+      "to": "symptoms/关节红肿发热.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/joint_swelling.js",
+      "to": "symptoms/关节肿大.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/kouchibuqing.js",
+      "to": "symptoms/口齿不清.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/kouchou.js",
+      "to": "symptoms/口臭.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/kouchuang.js",
+      "to": "symptoms/口疮.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/kou_jin.js",
+      "to": "symptoms/口噤.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/leak_sweat.js",
+      "to": "symptoms/漏汗.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/left_abdomen_press_pain.js",
+      "to": "symptoms/左下腹(大肠)按痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/left_leigu_suan.js",
+      "to": "symptoms/左侧肋骨酸.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/light_sleep.js",
+      "to": "symptoms/睡眠浅.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/limb_any.js",
+      "to": "symptoms/肢体活动异常.js",
+      "ops": 3,
+      "commentOps": 1
+    },
+    {
+      "from": "symptoms/limb_heavy_powerless.js",
+      "to": "symptoms/肢体沉重抬不动.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/limb_numbness.js",
+      "to": "symptoms/肌肤麻木不仁.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/limb_spasm.js",
+      "to": "symptoms/四肢微急难以屈伸.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/limb_straight_spasm.js",
+      "to": "symptoms/胳膊腿绷直抽筋.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/lochia_retention.js",
+      "to": "symptoms/产后恶露排不干净.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/lowback_any.js",
+      "to": "symptoms/腰腿不适.js",
+      "ops": 3,
+      "commentOps": 1
+    },
+    {
+      "from": "symptoms/lower_abdomen_cold_fan.js",
+      "to": "symptoms/小肚子像被扇风一样冷.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/lower_abdomen_cramp.js",
+      "to": "symptoms/小肚子发紧拘急.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/lower_abdomen_swelling_pain.js",
+      "to": "symptoms/小肚子肿起一块、一按就痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/lower_abdominal_lump.js",
+      "to": "symptoms/少腹急结.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/lower_back_cold.js",
+      "to": "symptoms/腰部发冷.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/lower_back_pain.js",
+      "to": "symptoms/腰痛.js",
+      "ops": 2,
+      "commentOps": 2
+    },
+    {
+      "from": "symptoms/lower_leg_cold.js",
+      "to": "symptoms/小腿发凉.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/low_appetite.js",
+      "to": "symptoms/默默不欲饮食.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/low_energy.js",
+      "to": "symptoms/提不起劲.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/manic.js",
+      "to": "symptoms/如狂.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/mass_any.js",
+      "to": "symptoms/包块或肿块.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/mental_any.js",
+      "to": "symptoms/神志情绪异常.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/mian_chi.js",
+      "to": "symptoms/面赤.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/migratory_pain.js",
+      "to": "symptoms/疼痛游走不定.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/mild_cold.js",
+      "to": "symptoms/微寒.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/mild_edema.js",
+      "to": "symptoms/身微肿.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/mouth_dry.js",
+      "to": "symptoms/口干舌燥.js",
+      "ops": 2,
+      "commentOps": 2
+    },
+    {
+      "from": "symptoms/mouth_throat_any.js",
+      "to": "symptoms/口咽部不适.js",
+      "ops": 3,
+      "commentOps": 1
+    },
+    {
+      "from": "symptoms/muscle_twitching.js",
+      "to": "symptoms/肌肉跳动.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/mute_quiet.js",
+      "to": "symptoms/不想说话.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/mu_chi.js",
+      "to": "symptoms/目赤.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/nausea.js",
+      "to": "symptoms/恶心（想吐但没吐）.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/neck_stiff_pain.js",
+      "to": "symptoms/颈项强痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/night_sweat.js",
+      "to": "symptoms/睡着后出汗.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/nose_dry.js",
+      "to": "symptoms/鼻子发干.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/no_sweat.js",
+      "to": "symptoms/无汗.js",
+      "ops": 2,
+      "commentOps": 4
+    },
+    {
+      "from": "symptoms/one_arm_weak.js",
+      "to": "symptoms/只有一只胳膊抬不起来.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/oozing_skin.js",
+      "to": "symptoms/皮肤渗水流水.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/orthopnea.js",
+      "to": "symptoms/躺不平、只能坐着喘.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/pain_any.js",
+      "to": "symptoms/疼痛.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/palpitation_any.js",
+      "to": "symptoms/心慌心悸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/paomo.js",
+      "to": "symptoms/小便泡沫.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/periodic_chill_fever.js",
+      "to": "symptoms/定时发冷发热.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/pitting_edema.js",
+      "to": "symptoms/按下去一个坑不起.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/polyphagia.js",
+      "to": "symptoms/吃得多还容易饿或不吃也不会心慌手抖.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/polyuria.js",
+      "to": "symptoms/尿特别多.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/poor_complexion.js",
+      "to": "symptoms/气色差或面色不好.js",
+      "ops": 2,
+      "commentOps": 2
+    },
+    {
+      "from": "symptoms/postpartum.js",
+      "to": "symptoms/刚生完孩子.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/pregnancy.js",
+      "to": "symptoms/怀孕了.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/pregnancy_vomit.js",
+      "to": "symptoms/怀孕后吐得厉害.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/press_only_pain.js",
+      "to": "symptoms/心下按之则痛(仅心下).js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/press_pain_aggravated.js",
+      "to": "symptoms/按之痛剧.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/pseudo_cold_heat.js",
+      "to": "symptoms/似冷非冷似热非热.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/qingchengpifuyang.js",
+      "to": "symptoms/清晨皮肤痒.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/qingdubianmi.js",
+      "to": "symptoms/轻度便秘.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/qi_li.js",
+      "to": "symptoms/拉肚子还不停放屁.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/qi_surge.js",
+      "to": "symptoms/气上冲.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/qi_upward_cough.js",
+      "to": "symptoms/咳喘气往上冲.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/reproductive_state_any.js",
+      "to": "symptoms/孕产状态.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/restless.js",
+      "to": "symptoms/躁烦.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/restless_lying.js",
+      "to": "symptoms/想躺躺不住.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/round_worm_vomit.js",
+      "to": "symptoms/吐蛔虫.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/rufangzhongkuai.js",
+      "to": "symptoms/乳房肿块.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/sad_cry_easily.js",
+      "to": "symptoms/老想哭、莫名悲伤.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/saliva_heart_pain_paroxysmal.js",
+      "to": "symptoms/吐口水、心口痛一阵一阵.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/saliva_spit.js",
+      "to": "symptoms/老吐清水唾沫.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/scrotal_edema.js",
+      "to": "symptoms/下身阴部水肿.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/self_talk_ceaseless.js",
+      "to": "symptoms/自言自语说个不停.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/semen_loss.js",
+      "to": "symptoms/遗精.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/severe_abdominal_pain.js",
+      "to": "symptoms/大实痛(拒按).js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/severe_thirst.js",
+      "to": "symptoms/大烦渴.js",
+      "ops": 2,
+      "commentOps": 1
+    },
+    {
+      "from": "symptoms/shangkoubuyu.js",
+      "to": "symptoms/伤口不愈.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/short_breath.js",
+      "to": "symptoms/短气.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/shouhan.js",
+      "to": "symptoms/手汗.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/shuangtuiwuli.js",
+      "to": "symptoms/双腿无力.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/shuangzuleng.js",
+      "to": "symptoms/双足冷.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/shuangzu_re.js",
+      "to": "symptoms/双足热.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/shuimianbuhao.js",
+      "to": "symptoms/睡眠不好（笼统说法）.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/skin_any.js",
+      "to": "symptoms/皮肤异常.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/skin_itch_hives.js",
+      "to": "symptoms/身上痒起风团.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/skin_scaly.js",
+      "to": "symptoms/皮肤干得像鱼鳞.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/skin_yang.js",
+      "to": "symptoms/皮肤痒.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/sleepy.js",
+      "to": "symptoms/多眠睡.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/sleep_any.js",
+      "to": "symptoms/睡眠异常.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/spasm_any.js",
+      "to": "symptoms/抽筋痉挛（肌肉不自主动）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/speech_difficulty.js",
+      "to": "symptoms/语言难出.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/spreading_skin_sore.js",
+      "to": "symptoms/皮肤疮疡四处蔓延.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/stool_any.js",
+      "to": "symptoms/大便异常.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/stool_blood.js",
+      "to": "symptoms/大便带血.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/sweat.js",
+      "to": "symptoms/汗出.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/sweat_any.js",
+      "to": "symptoms/出汗.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/sys_body.js",
+      "to": "symptoms/身体四肢（酸痛、麻木、乏力、抽筋、消瘦）.js",
+      "ops": 3,
+      "commentOps": 6
+    },
+    {
+      "from": "symptoms/sys_bowel.js",
+      "to": "symptoms/大便.js",
+      "ops": 3,
+      "commentOps": 2
+    },
+    {
+      "from": "symptoms/sys_chest_abdomen.js",
+      "to": "symptoms/胸腹（胸闷、腹痛、呕吐）.js",
+      "ops": 3,
+      "commentOps": 6
+    },
+    {
+      "from": "symptoms/sys_cold_heat.js",
+      "to": "symptoms/寒热（怕冷、发热）.js",
+      "ops": 3,
+      "commentOps": 2
+    },
+    {
+      "from": "symptoms/sys_diet.js",
+      "to": "symptoms/饮食（胃口、口渴、口味）.js",
+      "ops": 3,
+      "commentOps": 3
+    },
+    {
+      "from": "symptoms/sys_gyneco.js",
+      "to": "symptoms/妇科或生殖.js",
+      "ops": 3,
+      "commentOps": 2
+    },
+    {
+      "from": "symptoms/sys_head.js",
+      "to": "symptoms/头面（头痛、头晕、眼睛、气色）.js",
+      "ops": 3,
+      "commentOps": 4
+    },
+    {
+      "from": "symptoms/sys_mental.js",
+      "to": "symptoms/情绪神志.js",
+      "ops": 3,
+      "commentOps": 1
+    },
+    {
+      "from": "symptoms/sys_resp.js",
+      "to": "symptoms/呼吸咽喉（咳嗽、气喘、咽）.js",
+      "ops": 3,
+      "commentOps": 3
+    },
+    {
+      "from": "symptoms/sys_skin_water.js",
+      "to": "symptoms/皮肤与水肿.js",
+      "ops": 3,
+      "commentOps": 2
+    },
+    {
+      "from": "symptoms/sys_sleep.js",
+      "to": "symptoms/睡眠.js",
+      "ops": 3,
+      "commentOps": 1
+    },
+    {
+      "from": "symptoms/sys_sweat.js",
+      "to": "symptoms/出汗（有没有、什么时候出）.js",
+      "ops": 4,
+      "commentOps": 1
+    },
+    {
+      "from": "symptoms/sys_urine.js",
+      "to": "symptoms/小便.js",
+      "ops": 3,
+      "commentOps": 1
+    },
+    {
+      "from": "symptoms/taste_any.js",
+      "to": "symptoms/口中味觉异常.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/tearing_eyes.js",
+      "to": "symptoms/眼泪自己流出来.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/tenesmus.js",
+      "to": "symptoms/里急后重(下重).js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/testicle_alternating_swelling.js",
+      "to": "symptoms/阴囊一边大一边小、时上时下.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/thirsty.js",
+      "to": "symptoms/口渴.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/thirst_any.js",
+      "to": "symptoms/口渴（想喝水）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/thirst_rinse_only.js",
+      "to": "symptoms/口干只想漱口不想咽.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/throat_dry.js",
+      "to": "symptoms/嗓子发干.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/throat_lump_foreign.js",
+      "to": "symptoms/嗓子里像有块肉堵着.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/throat_pain.js",
+      "to": "symptoms/咽痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/throat_rales.js",
+      "to": "symptoms/喉咙里有水鸡叫的声音.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/throat_ulcer.js",
+      "to": "symptoms/咽中生疮.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/tidal_fever.js",
+      "to": "symptoms/潮热.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/tili_cha.js",
+      "to": "symptoms/体力很差.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/tongjing.js",
+      "to": "symptoms/痛经.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/tongue_blue.js",
+      "to": "symptoms/舌头颜色青紫.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/tunyankunnan.js",
+      "to": "symptoms/吞咽困难.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/tuofa.js",
+      "to": "symptoms/脱发.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/tu_nongxue.js",
+      "to": "symptoms/吐脓血.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/unsteady_stance.js",
+      "to": "symptoms/站立不稳.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/urination_any.js",
+      "to": "symptoms/小便异常.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/urination_difficulty.js",
+      "to": "symptoms/小便难.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/urine_gravel.js",
+      "to": "symptoms/小便像米粒样砂石.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/urine_incontinence.js",
+      "to": "symptoms/小便控制不住.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/vaginal_bleeding.js",
+      "to": "symptoms/阴道下血不止.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/vaginal_discharge.js",
+      "to": "symptoms/白带多或下白物.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/vex_insomnia.js",
+      "to": "symptoms/虚烦不得眠.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/vex_like_vomit.js",
+      "to": "symptoms/心烦喜呕.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/voice_hoarse.js",
+      "to": "symptoms/声音嘶哑.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/vomiting.js",
+      "to": "symptoms/呕逆.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/vomit_any.js",
+      "to": "symptoms/呕吐（胃里的东西经口吐出来）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/vomit_on_food.js",
+      "to": "symptoms/食谷欲呕.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/vomit_on_intake.js",
+      "to": "symptoms/食入口即吐.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/vomit_right_after_eating.js",
+      "to": "symptoms/一吃完就吐.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/vomit_saliva.js",
+      "to": "symptoms/干呕吐涎沫.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/vulvar_cold.js",
+      "to": "symptoms/阴部发冷.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/waist_split_sweat.js",
+      "to": "symptoms/腰以上出汗、腰以下不出.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/water_reflux.js",
+      "to": "symptoms/喝水就吐.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/weight_loss.js",
+      "to": "symptoms/明显消瘦.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/wei_suan.js",
+      "to": "symptoms/反酸或烧心.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/wei_tong.js",
+      "to": "symptoms/胃痛（胃出血）.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/wind_aversion.js",
+      "to": "symptoms/恶风.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/wocanminxian.js",
+      "to": "symptoms/卧蚕明显.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/wound_injury.js",
+      "to": "symptoms/有刀斧外伤伤口.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/xiaobianchou.js",
+      "to": "symptoms/小便臭.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/xiaobianqing.js",
+      "to": "symptoms/小便清.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/xiaobian_dilou.js",
+      "to": "symptoms/小便滴漏.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/xiaobian_fuli.js",
+      "to": "symptoms/小便复利.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/xiazhui.js",
+      "to": "symptoms/下坠.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/xigaiyixialeng.js",
+      "to": "symptoms/膝盖以下冷.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/yaguan_tong.js",
+      "to": "symptoms/牙关痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/yandaitiao.js",
+      "to": "symptoms/眼袋跳.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/yanhua.js",
+      "to": "symptoms/眼花.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/yanjing_duoleishui.js",
+      "to": "symptoms/眼睛多泪水.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/yaosuan.js",
+      "to": "symptoms/腰酸.js",
+      "ops": 2,
+      "commentOps": 1
+    },
+    {
+      "from": "symptoms/yaotuisuankun.js",
+      "to": "symptoms/腰腿酸困.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/yellow_sweat.js",
+      "to": "symptoms/出黄汗.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/yin_chui.js",
+      "to": "symptoms/阴道排气有声.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/yuejingjianshao.js",
+      "to": "symptoms/月经减少.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/zhanqilaitouyun.js",
+      "to": "symptoms/站起来头晕.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/zhichuang.js",
+      "to": "symptoms/痔疮.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/zijue_shenre.js",
+      "to": "symptoms/自觉身热.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/zugengtong.js",
+      "to": "symptoms/足跟痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/zuichan.js",
+      "to": "symptoms/嘴馋.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "symptoms/zuolei_tong.js",
+      "to": "symptoms/左肋痛.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "pulses/bounding_pulse.js",
+      "to": "pulses/脉洪大.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "pulses/floating_pulse.js",
+      "to": "pulses/脉浮.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "pulses/hasty_pulse.js",
+      "to": "pulses/脉促.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "pulses/maichengxi.js",
+      "to": "pulses/脉沉细.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "pulses/rapid_pulse.js",
+      "to": "pulses/脉数急.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "pulses/slow_pulse.js",
+      "to": "pulses/脉缓.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "pulses/tight_pulse.js",
+      "to": "pulses/脉紧.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "pulses/yin_yang_floating.js",
+      "to": "pulses/脉阴阳俱浮.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/baihe_bing.js",
+      "to": "syndromes/百合病.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/bao_zu.js",
+      "to": "syndromes/胞阻.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/bunengrunshang.js",
+      "to": "syndromes/不能润上.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/changweifu.js",
+      "to": "syndromes/肠胃腑.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/chang_yong.js",
+      "to": "syndromes/肠痈.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/dan_nue.js",
+      "to": "syndromes/瘅疟.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/dian_kuang.js",
+      "to": "syndromes/癫狂.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/e_lu_bu_jin.js",
+      "to": "syndromes/恶露不尽.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/e_zu.js",
+      "to": "syndromes/妊娠恶阻.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/feiyangbuzu.js",
+      "to": "syndromes/肺阳不足.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/fei_guore.js",
+      "to": "syndromes/肺过热.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/fei_wei.js",
+      "to": "syndromes/肺痿.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/fei_yong.js",
+      "to": "syndromes/肺痈.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/fei_zhang.js",
+      "to": "syndromes/肺胀.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/feng_shui.js",
+      "to": "syndromes/风水.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/fu_man.js",
+      "to": "syndromes/腹满.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/gandan.js",
+      "to": "syndromes/肝脏不正常导致胆不正常.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/gangjing.js",
+      "to": "syndromes/肝的筋的部分不行.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/gang_jing.js",
+      "to": "syndromes/刚痉.js",
+      "ops": 3,
+      "commentOps": 1
+    },
+    {
+      "from": "syndromes/ganjingbuzu.js",
+      "to": "syndromes/肝精不足.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/ganyu.js",
+      "to": "syndromes/肝郁.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/ganzangyoushuiye.js",
+      "to": "syndromes/肝脏有水液积聚.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/gan_zhu.js",
+      "to": "syndromes/肝著.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/gugutouhuaisi.js",
+      "to": "syndromes/股骨头坏死.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/gu_dan.js",
+      "to": "syndromes/谷疸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/han_shan.js",
+      "to": "syndromes/寒疝.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/hei_dan.js",
+      "to": "syndromes/黑疸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/huang_dan.js",
+      "to": "syndromes/黄疸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/huang_han.js",
+      "to": "syndromes/黄汗.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/hui_chong.js",
+      "to": "syndromes/蛔虫.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/hu_huo_bing.js",
+      "to": "syndromes/狐惑病.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/jiao_qi_chong_xin.js",
+      "to": "syndromes/脚气冲心.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/jingyebuzu.js",
+      "to": "syndromes/胃津液不足.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/jing_bing.js",
+      "to": "syndromes/痉病.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/jing_ji.js",
+      "to": "syndromes/惊悸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/jin_chuang.js",
+      "to": "syndromes/金疮.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/jin_yin_chuang.js",
+      "to": "syndromes/浸淫疮.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/jiu_dan.js",
+      "to": "syndromes/酒疸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/ji_ju.js",
+      "to": "syndromes/积聚.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/lin_bing.js",
+      "to": "syndromes/淋病.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/li_jie_bing.js",
+      "to": "syndromes/历节病.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/lou_xia.js",
+      "to": "syndromes/漏下.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/mei_he_qi.js",
+      "to": "syndromes/梅核气.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/mingmen.js",
+      "to": "syndromes/命门火衰弱.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/no_transmission.js",
+      "to": "syndromes/不传.js",
+      "ops": 3,
+      "commentOps": 1
+    },
+    {
+      "from": "syndromes/nue_mu.js",
+      "to": "syndromes/疟母.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/nv_lao_dan.js",
+      "to": "syndromes/女劳疸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/pin_nue.js",
+      "to": "syndromes/牝疟.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/piqibuzu.js",
+      "to": "syndromes/脾气不足运化能力不足.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/piyangbulian.js",
+      "to": "syndromes/脾阳不敛.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/pi_shui.js",
+      "to": "syndromes/皮水.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/qi_fen.js",
+      "to": "syndromes/气分.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/re_ru_xue_shi.js",
+      "to": "syndromes/热入血室.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/rou_jing.js",
+      "to": "syndromes/柔痉.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/shengyangbuzu.js",
+      "to": "syndromes/肾阳不足.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/shenjingxuexu.js",
+      "to": "syndromes/肾精血虚.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/shenxuebuzu.js",
+      "to": "syndromes/肾血不足.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/shenyangligeng.js",
+      "to": "syndromes/肾阳离根.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/shenyangxu.js",
+      "to": "syndromes/肾阳虚.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/shen_zhu.js",
+      "to": "syndromes/肾著.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/shi_bi.js",
+      "to": "syndromes/湿痹.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/shi_shui.js",
+      "to": "syndromes/石水.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/shuishengmu_danmubushou.js",
+      "to": "syndromes/水生木但是木不受.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/solar_cold.js",
+      "to": "syndromes/太阳伤寒.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/solar_windstrike.js",
+      "to": "syndromes/太阳中风.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/taiyang_disease.js",
+      "to": "syndromes/太阳之为病.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/tanshixiazhu.js",
+      "to": "syndromes/痰湿下注.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/tan_yin.js",
+      "to": "syndromes/痰饮.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/warm_disease.js",
+      "to": "syndromes/温病.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/wei.js",
+      "to": "syndromes/胃.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/weihuo.js",
+      "to": "syndromes/胃火.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/weishire.js",
+      "to": "syndromes/胃湿热.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/wei_fan.js",
+      "to": "syndromes/胃反.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/wen_nue.js",
+      "to": "syndromes/温疟.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/wind_warm_disease.js",
+      "to": "syndromes/风温病.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/xiaochuan.js",
+      "to": "syndromes/哮喘.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/xiao_ke.js",
+      "to": "syndromes/消渴.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/xingxu.js",
+      "to": "syndromes/心虚.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/xin_tong.js",
+      "to": "syndromes/心痛.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/xiong_bi.js",
+      "to": "syndromes/胸痹.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/xuan_yin.js",
+      "to": "syndromes/悬饮.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/xuetangxiazhu.js",
+      "to": "syndromes/血糖下注.js",
+      "ops": 2,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/xue_bi.js",
+      "to": "syndromes/血痹.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/xu_lao.js",
+      "to": "syndromes/虚劳.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/yang_du.js",
+      "to": "syndromes/阳毒.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/ye_bing.js",
+      "to": "syndromes/暍病.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/yin_du.js",
+      "to": "syndromes/阴毒.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/yin_hu_shan.js",
+      "to": "syndromes/阴狐疝.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/yi_yin.js",
+      "to": "syndromes/溢饮.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/yu_mao.js",
+      "to": "syndromes/郁冒.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/yu_xue.js",
+      "to": "syndromes/瘀血.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/zang_zao.js",
+      "to": "syndromes/脏躁.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/zheng_shui.js",
+      "to": "syndromes/正水.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/zhi_yin.js",
+      "to": "syndromes/支饮.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/zhongqi_buzu.js",
+      "to": "syndromes/中气不足.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/zhong_feng.js",
+      "to": "syndromes/中风.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/zhuan_bao.js",
+      "to": "syndromes/转胞.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "syndromes/zhuan_jin.js",
+      "to": "syndromes/转筋.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/baihe_dihuang_tang.js",
+      "to": "formulas/百合地黄汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/baihe_huashi_san.js",
+      "to": "formulas/百合滑石散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/baihe_jizi_tang.js",
+      "to": "formulas/百合鸡子汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/baihe_xifang.js",
+      "to": "formulas/百合洗方.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/baihe_zhimu_tang.js",
+      "to": "formulas/百合知母汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/baihu_jia_guizhi_tang.js",
+      "to": "formulas/白虎加桂枝汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/baihu_jia_renshen.js",
+      "to": "formulas/白虎加人参汤.js",
+      "ops": 3,
+      "commentOps": 3
+    },
+    {
+      "from": "formulas/baihu_tang.js",
+      "to": "formulas/白虎汤.js",
+      "ops": 3,
+      "commentOps": 1
+    },
+    {
+      "from": "formulas/baitong_jia_zhudanzhi_tang.js",
+      "to": "formulas/白通加猪胆汁汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/baitong_tang.js",
+      "to": "formulas/白通汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/baitouweng_jia_gancao_ajiao_tang.js",
+      "to": "formulas/白头翁加甘草阿胶汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/baitouweng_tang.js",
+      "to": "formulas/白头翁汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/baiye_tang.js",
+      "to": "formulas/柏叶汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/baizhu_san.js",
+      "to": "formulas/白术散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/banxia_ganjiang_san.js",
+      "to": "formulas/半夏干姜散.js",
+      "ops": 3,
+      "commentOps": 1
+    },
+    {
+      "from": "formulas/banxia_houpo_tang.js",
+      "to": "formulas/半夏厚朴汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/banxia_mahuang_wan.js",
+      "to": "formulas/半夏麻黄丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/banxia_san_ji_tang.js",
+      "to": "formulas/半夏散及汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/banxia_xiexin_tang.js",
+      "to": "formulas/半夏泻心汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/bawei_shenqi_wan.js",
+      "to": "formulas/八味肾气丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/bentun_tang.js",
+      "to": "formulas/奔豚汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/biejia_jian_wan.js",
+      "to": "formulas/鳖甲煎丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/buguzhi.js",
+      "to": "formulas/补骨脂.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/bushen.js",
+      "to": "formulas/补肾组合（泽泻 + 补骨脂，阳起石 + 细辛，乌药，炮附子）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/bushenjinxue.js",
+      "to": "formulas/补肾精血（熟地黄+熟黑芝麻+龟板胶+阿胶）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/chaihu_guizhi_ganjiang_tang.js",
+      "to": "formulas/柴胡桂枝干姜汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/chaihu_guizhi_tang.js",
+      "to": "formulas/柴胡桂枝汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/chaihu_jia_longgumuli_tang.js",
+      "to": "formulas/柴胡加龙骨牡蛎汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/chaihu_jia_mangxiao_tang.js",
+      "to": "formulas/柴胡加芒硝汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/chaihu_yujing.js",
+      "to": "formulas/柴胡 郁金 龙胆草.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/chishizhi_yuyuliang_tang.js",
+      "to": "formulas/赤石脂禹余粮汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/chixiaodou_dangui_san.js",
+      "to": "formulas/赤小豆当归散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/chi_wan.js",
+      "to": "formulas/赤丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/dabanxia_tang.js",
+      "to": "formulas/大半夏汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/dachaihu_tang.js",
+      "to": "formulas/大柴胡汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/dachengqi_tang.js",
+      "to": "formulas/大承气汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/dahuang_fuzi_tang.js",
+      "to": "formulas/大黄附子汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/dahuang_gancao_tang.js",
+      "to": "formulas/大黄甘草汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/dahuang_gansui_tang.js",
+      "to": "formulas/大黄甘遂汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/dahuang_houpu_zhishi.js",
+      "to": "formulas/大黄 厚朴 枳实.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/dahuang_huanglian_xiexin_tang.js",
+      "to": "formulas/大黄黄连泻心汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/dahuang_mudan_tang.js",
+      "to": "formulas/大黄牡丹汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/dahuang_xiaoshi_tang.js",
+      "to": "formulas/大黄硝石汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/dahuang_zhechong_wan.js",
+      "to": "formulas/大黄䗪虫丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/dajianzhong_tang.js",
+      "to": "formulas/大建中汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/danggui_beimu_kushen_wan.js",
+      "to": "formulas/当归贝母苦参丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/danggui_san.js",
+      "to": "formulas/当归散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/danggui_shaoyao_san.js",
+      "to": "formulas/当归芍药散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/danggui_sini_jia_wuzhuyu_shengjiang.js",
+      "to": "formulas/当归四逆加吴茱萸生姜汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/danggui_sini_tang.js",
+      "to": "formulas/当归四逆汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/dangui_shengjiang_yangrou_tang.js",
+      "to": "formulas/当归生姜羊肉汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/daqinglong_tang.js",
+      "to": "formulas/大青龙汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/dawutou_jian.js",
+      "to": "formulas/大乌头煎.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/daxianxiong_tang.js",
+      "to": "formulas/大陷胸汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/daxianxiong_wan.js",
+      "to": "formulas/大陷胸丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/didang_tang.js",
+      "to": "formulas/抵当汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/didang_wan.js",
+      "to": "formulas/抵当丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fangji_dihuang_tang.js",
+      "to": "formulas/防己地黄汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fangji_fuling_tang.js",
+      "to": "formulas/防己茯苓汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fangji_huangqi_tang.js",
+      "to": "formulas/防己黄芪汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fanshi_tang.js",
+      "to": "formulas/矾石汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fanshi_wan.js",
+      "to": "formulas/矾石丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fengyin_tang.js",
+      "to": "formulas/风引汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fen_xiao_tang.js",
+      "to": "formulas/分销汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fuling_gancao_tang.js",
+      "to": "formulas/茯苓甘草汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fuling_guizhi_gancao_zao_tang.js",
+      "to": "formulas/茯苓桂枝甘草大枣汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fuling_rongyan_tang.js",
+      "to": "formulas/茯苓戎盐汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fuling_sini_tang.js",
+      "to": "formulas/茯苓四逆汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fuling_xingren_gancao_tang.js",
+      "to": "formulas/茯苓杏仁甘草汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fuling_zexie_tang.js",
+      "to": "formulas/茯苓泽泻汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fupengzi.js",
+      "to": "formulas/覆盆子.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fuzi.js",
+      "to": "formulas/炮附子.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fuzi_jingmi_tang.js",
+      "to": "formulas/附子粳米汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fuzi_tang.js",
+      "to": "formulas/附子汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fuzi_tang_furen.js",
+      "to": "formulas/附子汤（妊娠）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/fuzi_xiexin_tang.js",
+      "to": "formulas/附子泻心汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gancao_fenmi_tang.js",
+      "to": "formulas/甘草粉蜜汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gancao_fuzi_tang.js",
+      "to": "formulas/甘草附子汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gancao_ganjiang_tang.js",
+      "to": "formulas/甘草干姜汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gancao_mahuang_tang.js",
+      "to": "formulas/甘草麻黄汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gancao_tang.js",
+      "to": "formulas/甘草汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gancao_xiexin_tang.js",
+      "to": "formulas/甘草泻心汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/ganjiang_fuzi_tang.js",
+      "to": "formulas/干姜附子汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/ganjiang_huangqin_huanglian_renshen_tang.js",
+      "to": "formulas/干姜黄芩黄连人参汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/ganjiang_lingzhu_tang.js",
+      "to": "formulas/甘姜苓术汤（肾著汤）.js",
+      "ops": 3,
+      "commentOps": 1
+    },
+    {
+      "from": "formulas/ganjiang_renshen_banxia_wan.js",
+      "to": "formulas/干姜人参半夏丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/ganmai_dazao_tang.js",
+      "to": "formulas/甘麦大枣汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gansui_banxia_tang.js",
+      "to": "formulas/甘遂半夏汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gegen_huangqin_huanglian_tang.js",
+      "to": "formulas/葛根黄芩黄连汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gegen_jia_banxia.js",
+      "to": "formulas/葛根加半夏汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gegen_tang.js",
+      "to": "formulas/葛根汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guadi_san.js",
+      "to": "formulas/瓜蒂散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gualou_guizhi_tang.js",
+      "to": "formulas/栝蒌桂枝汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gualou_muli_san.js",
+      "to": "formulas/栝楼牡蛎散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gualou_qumai_wan.js",
+      "to": "formulas/栝蒌瞿麦丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gualou_xiebai_baijiu_tang.js",
+      "to": "formulas/栝蒌薤白白酒汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/gualou_xiebai_banxia_tang.js",
+      "to": "formulas/栝蒌薤白半夏汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_chaomaiya.js",
+      "to": "formulas/桂枝加炒麦芽.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_er_mahuang_yi_tang.js",
+      "to": "formulas/桂枝二麻黄一汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_er_yuebi_yi_tang.js",
+      "to": "formulas/桂枝二越婢一汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_fuling_wan.js",
+      "to": "formulas/桂枝茯苓丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_fuzi_tang.js",
+      "to": "formulas/桂枝附子汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_gancao_longgumuli_tang.js",
+      "to": "formulas/桂枝甘草龙骨牡蛎汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_gancao_tang.js",
+      "to": "formulas/桂枝甘草汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_jiagui_tang.js",
+      "to": "formulas/桂枝加桂汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_jiahoupo_xingren.js",
+      "to": "formulas/桂枝加厚朴杏仁汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_jia_dahuang_tang.js",
+      "to": "formulas/桂枝加大黄汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_jia_fuzi.js",
+      "to": "formulas/桂枝加附子汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_jia_gegen.js",
+      "to": "formulas/桂枝加葛根汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_jia_huangqi_tang.js",
+      "to": "formulas/桂枝加黄芪汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_jia_longgumuli_tang.js",
+      "to": "formulas/桂枝加龙骨牡蛎汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_jia_shaoyao_tang.js",
+      "to": "formulas/桂枝加芍药汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_mahuang_geban_tang.js",
+      "to": "formulas/桂枝麻黄各半汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_qu_gui_jia_fuling.js",
+      "to": "formulas/桂枝去桂加茯苓白术汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_qu_shaoyao.js",
+      "to": "formulas/桂枝去芍药汤.js",
+      "ops": 3,
+      "commentOps": 2
+    },
+    {
+      "from": "formulas/guizhi_qu_shaoyao_jia_fuzi.js",
+      "to": "formulas/桂枝去芍药加附子汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_qu_shaoyao_jia_maxin_fuzi_tang.js",
+      "to": "formulas/桂枝去芍药加麻辛附子汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_renshen_tang.js",
+      "to": "formulas/桂枝人参汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_shaoyao_zhimu_tang.js",
+      "to": "formulas/桂枝芍药知母汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_shengjiang_zhishi_tang.js",
+      "to": "formulas/桂枝生姜枳实汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_tang.js",
+      "to": "formulas/桂枝汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/guizhi_xinjia_tang.js",
+      "to": "formulas/桂枝加芍药生姜各一两人参三两新加汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/hegutouhouxi.js",
+      "to": "formulas/合谷透后溪.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/heliie_san.js",
+      "to": "formulas/诃黎勒散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/honglanhua_jiu.js",
+      "to": "formulas/红蓝花酒.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/houpo_dahuang_tang.js",
+      "to": "formulas/厚朴大黄汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/houpo_mahuang_tang.js",
+      "to": "formulas/厚朴麻黄汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/houpo_qi_wu_tang.js",
+      "to": "formulas/厚朴七物汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/houpo_san_wu_tang.js",
+      "to": "formulas/厚朴三物汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/houpo_shengjiang_banxia_gancao_renshen.js",
+      "to": "formulas/厚朴生姜半夏甘草人参汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/houpu.js",
+      "to": "formulas/厚朴.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/houshi_heisan.js",
+      "to": "formulas/侯氏黑散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/houxi.js",
+      "to": "formulas/后溪.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/huanglian_ajiao_tang.js",
+      "to": "formulas/黄连阿胶汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/huanglian_fen.js",
+      "to": "formulas/黄连粉.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/huanglian_huangqing.js",
+      "to": "formulas/黄连黄芩.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/huanglian_tang.js",
+      "to": "formulas/黄连汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/huangqin_jia_banxia_shengjiang_tang.js",
+      "to": "formulas/黄芩加半夏生姜汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/huangqin_tang.js",
+      "to": "formulas/黄芩汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/huangqi_dangsheng_shengma.js",
+      "to": "formulas/黄芪 党参 升麻.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/huangqi_guizhi_wuwu_tang.js",
+      "to": "formulas/黄芪桂枝五物汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/huangqi_jianzhong_tang.js",
+      "to": "formulas/黄芪建中汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/huangtu_tang.js",
+      "to": "formulas/黄土汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/huashi_baiyu_san.js",
+      "to": "formulas/滑石白鱼散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/huashi_daizhe_tang.js",
+      "to": "formulas/滑石代赭汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/jiaoai_tang.js",
+      "to": "formulas/胶艾汤（芎归胶艾汤）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/jiaojiang_tang.js",
+      "to": "formulas/胶姜汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/jiegeng_tang.js",
+      "to": "formulas/桔梗汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/jijiao_lili_huang_wan.js",
+      "to": "formulas/己椒苈黄丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/jishibai_san.js",
+      "to": "formulas/鸡屎白散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/jiuni_tang.js",
+      "to": "formulas/桂枝去芍药加蜀漆牡蛎龙骨救逆汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/jiutong_wan.js",
+      "to": "formulas/九痛丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/jupi_tang.js",
+      "to": "formulas/橘皮汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/jupi_zhuru_tang.js",
+      "to": "formulas/橘皮竹茹汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/juzhi_jiang_tang.js",
+      "to": "formulas/橘枳姜汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/kuizi_fuling_san.js",
+      "to": "formulas/葵子茯苓散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/kujiu_tang.js",
+      "to": "formulas/苦酒汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/kushen_tang_xi.js",
+      "to": "formulas/苦参汤（外洗）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/langya_tang.js",
+      "to": "formulas/狼牙汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/lianqiao_yinhua_jinjie.js",
+      "to": "formulas/连翘银花荆芥.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/lilu_gancao_tang.js",
+      "to": "formulas/藜芦甘草汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/lingguizhugantang.js",
+      "to": "formulas/苓桂术甘汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/linggui_shugan_tang.js",
+      "to": "formulas/茯苓桂枝白术甘草汤(苓桂术甘汤).js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/lizhong_wan.js",
+      "to": "formulas/理中丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/mahuangfuzixixingtang.js",
+      "to": "formulas/麻黄附子细辛汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/mahuang_chunjiu_tang.js",
+      "to": "formulas/麻黄醇酒汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/mahuang_fuzi_gancao_tang.js",
+      "to": "formulas/麻黄附子甘草汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/mahuang_fuzi_tang.js",
+      "to": "formulas/麻黄附子汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/mahuang_jia_zhu_tang.js",
+      "to": "formulas/麻黄加术汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/mahuang_lianqiao_chixiaodou_tang.js",
+      "to": "formulas/麻黄连翘赤小豆汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/mahuang_shengma_tang.js",
+      "to": "formulas/麻黄升麻汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/mahuang_tang.js",
+      "to": "formulas/麻黄汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/mahuang_xixin_fuzi_tang.js",
+      "to": "formulas/麻黄细辛附子汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/maimendong_tang.js",
+      "to": "formulas/麦门冬汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/maxingyigantang.js",
+      "to": "formulas/麻杏薏甘汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/maxing_shigan_tang.js",
+      "to": "formulas/麻黄杏仁甘草石膏汤(麻杏石甘汤).js",
+      "ops": 3,
+      "commentOps": 1
+    },
+    {
+      "from": "formulas/maxing_yigan_tang.js",
+      "to": "formulas/麻黄杏仁薏苡甘草汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/maziren_wan.js",
+      "to": "formulas/麻子仁丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/mufangji_qu_shigao_jia_fuling_mangxiao_tang.js",
+      "to": "formulas/木防己汤去石膏加茯苓芒硝汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/mufangji_tang.js",
+      "to": "formulas/木防己汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/muli.js",
+      "to": "formulas/牡蛎.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/muli_walengzi.js",
+      "to": "formulas/牡蛎 瓦楞子.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/muli_zexie_san.js",
+      "to": "formulas/牡蛎泽泻散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/nothing.js",
+      "to": "formulas/无需用药.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/painong_san.js",
+      "to": "formulas/排脓散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/puhui_san.js",
+      "to": "formulas/蒲灰散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/qiancao.js",
+      "to": "formulas/茜草.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/qishao_guijiu_tang.js",
+      "to": "formulas/芪芍桂酒汤（耆芍桂酒汤）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/qugui_jia_baizhu_tang.js",
+      "to": "formulas/去桂加白术汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/renshen_tang.js",
+      "to": "formulas/人参汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/sanjiantoulaogong.js",
+      "to": "formulas/三间透劳宫.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/shaokun_san.js",
+      "to": "formulas/烧裈散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/shaoyao_gancao_fuzi_tang.js",
+      "to": "formulas/芍药甘草附子汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/shechuangzi.js",
+      "to": "formulas/蛇床子.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/shechuangzi_san.js",
+      "to": "formulas/蛇床子散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/shegan_mahuang_tang.js",
+      "to": "formulas/射干麻黄汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/shengjiang_banxia_tang.js",
+      "to": "formulas/生姜半夏汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/shengjiang_xiexin_tang.js",
+      "to": "formulas/生姜泻心汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/shengma_biejia_tang.js",
+      "to": "formulas/升麻鳖甲汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/shengma_biejia_tang_qu.js",
+      "to": "formulas/升麻鳖甲汤去雄黄蜀椒.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/shigao.js",
+      "to": "formulas/石膏.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/shizao_tang.js",
+      "to": "formulas/十枣汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/shudihuang.js",
+      "to": "formulas/熟地黄 黄精 制何首乌 白术 厚朴.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/shuqi_san.js",
+      "to": "formulas/蜀漆散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/shuyu_wan.js",
+      "to": "formulas/薯蓣丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/sini_jia_renshen_tang.js",
+      "to": "formulas/四逆加人参汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/sini_san.js",
+      "to": "formulas/四逆散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/sini_tang.js",
+      "to": "formulas/四逆汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/sini_xiaobaisan.js",
+      "to": "formulas/三物小白散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/siwutang.js",
+      "to": "formulas/四物汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/suanzaoren_tang.js",
+      "to": "formulas/酸枣仁汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/taohe_chengqi_tang.js",
+      "to": "formulas/桃核承气汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/taohua_tang.js",
+      "to": "formulas/桃花汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/tiaowei_chengqi_tang.js",
+      "to": "formulas/调胃承气汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/tingli_dazao_xiefei_tang.js",
+      "to": "formulas/葶苈大枣泻肺汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/tongmai_sini_jia_zhudanzhi_tang.js",
+      "to": "formulas/通脉四逆加猪胆汁汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/tongmai_sini_tang.js",
+      "to": "formulas/通脉四逆汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/tuguagen_san.js",
+      "to": "formulas/土瓜根散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/wangbuliuxing_san.js",
+      "to": "formulas/王不留行散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/wenha_san.js",
+      "to": "formulas/文蛤散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/wenha_tang.js",
+      "to": "formulas/文蛤汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/wenjing_tang.js",
+      "to": "formulas/温经汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/wuling_san.js",
+      "to": "formulas/五苓散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/wumei_wan.js",
+      "to": "formulas/乌梅丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/wutou_chishizhi_wan.js",
+      "to": "formulas/乌头赤石脂丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/wutou_guizhi_tang.js",
+      "to": "formulas/抵当乌头桂枝汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/wutou_tang.js",
+      "to": "formulas/乌头汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/wuzhuyu_tang.js",
+      "to": "formulas/吴茱萸汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xiaobanxia_jia_fuling_tang.js",
+      "to": "formulas/小半夏加茯苓汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xiaobanxia_tang.js",
+      "to": "formulas/小半夏汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xiaochaihu_tang.js",
+      "to": "formulas/小柴胡汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xiaochengqi_tang.js",
+      "to": "formulas/小承气汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xiaojianzhong_tang.js",
+      "to": "formulas/小建中汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xiaoqinglong_jia_shigao_tang.js",
+      "to": "formulas/小青龙加石膏汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xiaoqinglong_tang.js",
+      "to": "formulas/小青龙汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xiaoshi_fanshi_san.js",
+      "to": "formulas/硝石矾石散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xiaoxianxiong_tang.js",
+      "to": "formulas/小陷胸汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xiayuxue_tang.js",
+      "to": "formulas/下瘀血汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xiexin_tang.js",
+      "to": "formulas/泻心汤（三黄泻心汤）.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xingzi_tang.js",
+      "to": "formulas/杏子汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xionghuang_xun.js",
+      "to": "formulas/雄黄熏法.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xuanfuhua_tang.js",
+      "to": "formulas/旋覆花汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/xuanfu_daizhe_tang.js",
+      "to": "formulas/旋覆代赭汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/yinchenhao_tang.js",
+      "to": "formulas/茵陈蒿汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/yinchen_wuling_san.js",
+      "to": "formulas/茵陈五苓散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/yiwu_guadi_tang.js",
+      "to": "formulas/一物瓜蒂汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/yiyi_fuzi_baijiang_san.js",
+      "to": "formulas/薏苡附子败酱散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/yiyi_fuzi_san.js",
+      "to": "formulas/薏苡附子散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/yuebi_jia_banxia_tang.js",
+      "to": "formulas/越婢加半夏汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/yuebi_jia_zhu_tang.js",
+      "to": "formulas/越婢加术汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/yuebi_tang.js",
+      "to": "formulas/越婢汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zaojia_wan.js",
+      "to": "formulas/皂荚丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zeqi_tang.js",
+      "to": "formulas/泽漆汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zexie_tang.js",
+      "to": "formulas/泽泻汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhenwu_tang.js",
+      "to": "formulas/真武汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhigancao.js",
+      "to": "formulas/炙甘草.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhigancao_tang.js",
+      "to": "formulas/炙甘草汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhishi_shaoyao_san.js",
+      "to": "formulas/枳实芍药散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhishi_xiebai_guizhi_tang.js",
+      "to": "formulas/枳实薤白桂枝汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhishi_zhizi_chi_tang.js",
+      "to": "formulas/枳实栀子豉汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhizhu_san.js",
+      "to": "formulas/蜘蛛散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhizhu_tang.js",
+      "to": "formulas/枳术汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhizi_bopi_tang.js",
+      "to": "formulas/栀子檗皮汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhizi_chi_tang.js",
+      "to": "formulas/栀子豉汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhizi_dahuang_tang.js",
+      "to": "formulas/栀子大黄汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhizi_gancao_chi_tang.js",
+      "to": "formulas/栀子甘草豉汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhizi_ganjiang_tang.js",
+      "to": "formulas/栀子干姜汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhizi_houpo_tang.js",
+      "to": "formulas/栀子厚朴汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhizi_shengjiang_chi_tang.js",
+      "to": "formulas/栀子生姜豉汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhufu_tang.js",
+      "to": "formulas/猪肤汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhugao_fajian.js",
+      "to": "formulas/猪膏发煎.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhuling_san.js",
+      "to": "formulas/猪苓散.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhuling_tang.js",
+      "to": "formulas/猪苓汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhupi_dawan.js",
+      "to": "formulas/竹皮大丸.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhuye_shigao_tang.js",
+      "to": "formulas/竹叶石膏汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zhuye_tang.js",
+      "to": "formulas/竹叶汤.js",
+      "ops": 3,
+      "commentOps": 0
+    },
+    {
+      "from": "formulas/zishen_tang.js",
+      "to": "formulas/紫参汤.js",
+      "ops": 3,
+      "commentOps": 0
+    }
+  ]
+}

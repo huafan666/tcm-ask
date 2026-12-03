@@ -113,7 +113,7 @@ if (!existDraft) {
   const payload = {
     updated: [
       {
-        name: 'zugengtong',
+        name: '足跟痛',
         trigger: ['脚后跟痛', '足跟痛', '后跟痛', '脚跟疼']
       }
     ]

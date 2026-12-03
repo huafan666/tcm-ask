@@ -141,7 +141,7 @@ try {
 // 假 fetch：按页面会发的请求返回固定数据
 // ------------------------------------------------------------
 const RESULT = {
-  formulas: [{ name: 'mahuang_tang', title: '麻黄汤' }],
+  formulas: [{ name: '麻黄汤', title: '麻黄汤' }],
   explanation: '这次辨证认为符合太阳伤寒：恶寒、无汗、身痛、脉紧并见。病机为风寒束表、卫闭营郁，故当发汗解表。服药后取微汗，不可大汗淋漓。',
   contraindications: ['表实无汗者主之，汗出者忌', '桂枝汤证（表虚有汗）禁'],
   state: [{ yes: true, title: '恶寒' }, { yes: true, title: '无汗' }]
@@ -157,12 +157,12 @@ global.fetch = async (url, opts) => {
     data = {
       id: 'sess1', hasLLM: true,
       intro: '你好！我是中医辨证助手。请描述病人的症状（口语即可）。',
-      question: { leaf: 'cold_aversion', title: '恶寒', phrase: '是不是怕冷、想盖被子？', candidates: 113 }
+      question: { leaf: '恶寒', title: '恶寒', phrase: '是不是怕冷、想盖被子？', candidates: 113 }
     }
   } else if (p === 'input' && body && body.text === '3') {
     // 「不清楚」→ 换一个问题
     data = {
-      view: { question: { leaf: 'no_sweat', title: '无汗', phrase: '是不是完全没有汗？', candidates: 44 } },
+      view: { question: { leaf: '无汗', title: '无汗', phrase: '是不是完全没有汗？', candidates: 44 } },
       state: [{ yes: true, title: '恶寒' }, { yes: false, title: '白虎汤' }]
     }
   } else if (p === 'input' && body && body.text === '1') {
@@ -170,7 +170,7 @@ global.fetch = async (url, opts) => {
     data = { view: { finished: true }, state: RESULT.state, result: RESULT }
   } else if (p === 'input') {
     data = {
-      view: { question: { leaf: 'no_sweat', title: '无汗', phrase: '是不是完全没有汗？', candidates: 44 } },
+      view: { question: { leaf: '无汗', title: '无汗', phrase: '是不是完全没有汗？', candidates: 44 } },
       state: [{ yes: true, title: '恶寒' }]
     }
   } else if (p === 'chat') {
@@ -179,7 +179,7 @@ global.fetch = async (url, opts) => {
       reply: '### 煎药方法\n\n**麻黄汤**一般是先泡半小时，再小火煎两次。\n\n- 先泡三十分钟，水位没过药材两指\n- 头煎二十分钟，二煎十五分钟，两次混匀后分两次温服\n\n**需要注意**\n不要自行加量，附子类药必须先煎。\n\n### 饮食配合\n\n1. 偏清透的：绿豆、冬瓜\n2. 偏补气的：山药、小米\n\n想细问煎法里的哪一步，直接问我。'
     }
   } else if (p.startsWith('restart')) {
-    data = { question: { leaf: 'cold_aversion', title: '恶寒', phrase: '是不是怕冷、想盖被子？', candidates: 113 } }
+    data = { question: { leaf: '恶寒', title: '恶寒', phrase: '是不是怕冷、想盖被子？', candidates: 113 } }
   } else {
     data = { error: '未预期的接口: ' + p }
   }

@@ -2,7 +2,7 @@
 // 开发端主控：装配画布 / 面板 / 工具栏 / 保存流程 / 快捷键
 
 import {
-  S, loadGraph, on, emit, allNodes, node, dirtyNames, buildPayload,
+  S, loadGraph, on, emit, allNodes, node, pendingChanges, hasChanges, markSaved, buildPayload,
   undo, redo, renameNode, deleteNode, usersOf, update, recomputeDirty, addNode, addCondition
 } from './store.js'
 import * as api from './api.js'
@@ -11,6 +11,7 @@ import * as inspector from './inspector.js'
 import * as panels from './panels.js'
 import { toast, openModal, confirmDialog, promptDialog, showSourceDialog, esc, el } from './ui.js'
 import { autoLayout, nodeSize } from './layout.js'
+import { isValidNodeName, NAME_MAX } from './parse-rules.js'
 
 const KIND_LABEL = { symptom: '症状', symptom_group: '症状筛选', pulse: '脉象', summary: '证候', formula: '方剂' }
 const KIND_ORDER = ['symptom_group', 'symptom', 'pulse', 'summary', 'formula']
@@ -47,11 +48,20 @@ async function boot() {
   await reload()
   pollStatus()
   setInterval(pollStatus, 5000)
+
+  // 关窗口 / 刷新前拦一下：删除也是改动，不能静默丢掉（以前只拦字段改动，纯删除会被无声丢弃）
+  window.addEventListener('beforeunload', e => {
+    if (!hasChanges()) return
+    e.preventDefault()
+    e.returnValue = '还有没保存的改动（含删除）'
+    return e.returnValue
+  })
 }
 
-/** 刷新「保存」按钮上的改动数量：每次重新取元素，不依赖缓存的引用 */
+/** 刷新「保存」按钮上的改动数量：含删除与布局，每次重新取元素，不依赖缓存的引用 */
 function updateDirtyBadge(n) {
-  const count = (typeof n === 'number') ? n : dirtyNames().length
+  const p = pendingChanges()
+  const count = (typeof n === 'number') ? n : p.count
   const b = document.getElementById('dirty-count')
   if (b) {
     b.textContent = String(count)
@@ -61,7 +71,7 @@ function updateDirtyBadge(n) {
   const btn = document.getElementById('btn-save')
   if (btn) {
     btn.classList.toggle('btn-primary', count > 0)
-    btn.title = count
+    btn.title = count > 0 ? (p.label + '（点击保存）') : '没有待保存的改动'
       ? ('预览并写回：当前有 ' + count + ' 个节点改动（Ctrl+S）')
       : '没有待保存的改动（Ctrl+S）'
   }
@@ -188,10 +198,13 @@ function wireToolbar() {
   const $ = id => document.getElementById(id)
 
   $('btn-reload').addEventListener('click', async () => {
-    if (dirtyNames().length) {
+    const p = pendingChanges()
+    if (p.count || p.layout) {
       const ok = await confirmDialog({
         title: '放弃未保存的改动？',
-        message: `当前有 <b>${dirtyNames().length}</b> 个节点已被修改但还没写回磁盘。<br>「重新载入」会丢弃这些改动，从磁盘重新读取。`,
+        message: `当前还有 <b>${p.label}</b> 没写回磁盘`
+          + (p.deleted ? `<br>其中 <b>${p.deleted}</b> 个节点已被删除，但文件还在磁盘上 —— 重新载入会把它们<b>恢复回来</b>。` : '')
+          + '<br>「重新载入」会丢弃这些改动，从磁盘重新读取。',
         okLabel: '丢弃并重新载入', kind: 'danger'
       })
       if (!ok) return
@@ -236,7 +249,7 @@ function wireToolbar() {
 
 function renderTotals() {
   const st = S.stats || {}
-  const d = dirtyNames().length
+  const p = pendingChanges()
   const host = document.getElementById('topstats')
   if (!host) return
   host.innerHTML = `
@@ -250,7 +263,7 @@ function renderTotals() {
     <span class="mono">OR ${st.orNodes || 0}</span>
     ${(st.dangling && st.dangling.length) ? `<span class="mono" style="color:#f87171">悬空 ${st.dangling.length}</span>` : ''}
     ${(st.orphans && st.orphans.length) ? `<span class="mono" style="color:#fbbf24">未被引用 ${st.orphans.length}</span>` : ''}
-    ${d ? `<span class="mono" style="color:#fbbf24">已改动 ${d}</span>` : ''}`
+    ${p.count ? `<span class="mono" style="color:#fbbf24">待保存 ${p.label}</span>` : ''}`
 }
 
 async function pollStatus() {
@@ -658,7 +671,7 @@ function showNewNodeDialog(opts) {
     title: o.world ? '新建节点（就地）' : '新建节点',
     width: 'min(680px,94vw)',
     body: `<div class="modal-note">
-      新建的是<b>插件文件</b>：保存时会写入 <code>plugins/&lt;目录&gt;/&lt;name&gt;.js</code>。
+      新建的是<b>插件文件</b>：保存时会写入 <code>plugins/&lt;目录&gt;/&lt;名字&gt;.js</code>。
       输入层节点（症状/脉象）靠「触发关键词」被病人描述激活；推论层节点（证候/方剂）靠「依赖条件」成立。
     </div>${linkNote}
     <div class="form-row"><div class="form-label">类型</div>
@@ -668,12 +681,8 @@ function showNewNodeDialog(opts) {
         <option value="summary">证候（推论层）</option>
         <option value="formula">方剂（推论层）</option>
       </select></div>
-    <div class="form-row-2">
-      <div class="form-row"><div class="form-label">name（英文唯一标识）</div>
-        <input class="input" id="nn-name" placeholder="如 severe_headache"></div>
-      <div class="form-row"><div class="form-label">中文标题</div>
-        <input class="input" id="nn-title" placeholder="如 头痛剧烈"></div>
-    </div>
+    <div class="form-row"><div class="form-label">名字（中文，同时也是文件名）</div>
+      <input class="input" id="nn-name" placeholder="如 头痛剧烈"></div>
     <div class="form-row" id="nn-trigger-row"><div class="form-label">触发关键词（用逗号或空格分隔，可留空后补）</div>
       <input class="input" id="nn-trigger" placeholder="如 头痛, 头疼, 头很痛"></div>
     <div class="form-row" id="nn-ask-row"><div class="form-label">反问话术（医生问病人的原话，可留空）</div>
@@ -687,15 +696,14 @@ function showNewNodeDialog(opts) {
         label: '创建', kind: 'primary', onClick: (c, body) => {
           const kind = body.querySelector('#nn-kind').value
           const name = body.querySelector('#nn-name').value.trim()
-          const title = body.querySelector('#nn-title').value.trim()
           const err = body.querySelector('#nn-err')
           const fail = m => { err.textContent = m; err.classList.remove('hidden') }
-          if (!/^[a-z][a-z0-9_]*$/.test(name)) return fail('name 不合法：小写字母开头，只能含小写字母、数字、下划线')
+          if (!name) return fail('请填写名字（中文即可）')
+          if (!isValidNodeName(name)) return fail(`名字不合法：不超过 ${NAME_MAX} 字，不能含 \\ / : * ? " < > | 和 .`)
           if (node(name)) return fail('已存在同名节点：' + name)
-          if (!title) return fail('请填写中文标题')
           const split = v => v.split(/[,，\s]+/).map(x => x.trim()).filter(Boolean)
           const spec = {
-            name, title, kind,
+            name, kind,
             trigger: split(body.querySelector('#nn-trigger').value),
             ask: body.querySelector('#nn-ask').value.trim(),
             contraindications: split(body.querySelector('#nn-contra').value)
@@ -715,9 +723,9 @@ function showNewNodeDialog(opts) {
           render(); renderList(); refreshRight()
           if (!o.world) centerOn(name)
           if (fromNode) {
-            toast(`已创建 ${title} 并连上：${fromNode.title || o.from}${o.pol === 'no' ? '（非）' : ''} → ${title}`, 'ok', 7000)
+            toast(`已创建 ${name} 并连上：${fromNode.title || o.from}${o.pol === 'no' ? '（非）' : ''} → ${name}`, 'ok', 7000)
           } else {
-            toast(`已创建 ${title}（还没保存）`, 'ok')
+            toast(`已创建 ${name}（还没保存）`, 'ok')
           }
         }
       }
@@ -807,6 +815,8 @@ async function doSave() {
             // 平台（云平台）模式下医生提交的是草稿：不落盘、等管理员审核
             if (res.submitted) {
               const meta = res.meta || {}
+              // 把当前模型当作「已提交」的新基准，避免下次保存重复提交同一批删除/改动
+              markSaved()
               toast(`已提交审核：草稿 #${res.draftId}（${meta.fileCount || 0} 个文件 / ${meta.changedLines || 0} 行改动）`, 'ok', 9000)
               toast('管理员通过后才会写入条文库', 'warn', 9000)
               return

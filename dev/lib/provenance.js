@@ -9,8 +9,8 @@
 //   {
 //     "version": 1,
 //     "sources": { "shanghanlun": { "label": "伤寒论原方", "title": "伤寒论", … } },
-//     "nodes":   { "mahuang_tang": { "source": "shanghanlun", "refs": ["35"], "by": "system" } },
-//     "edges":   { "mahuang_tang|no_sweat.yes": { "source": "shanghanlun", "refs": ["35"] } }
+//     "nodes":   { "麻黄汤": { "source": "shanghanlun", "refs": ["35"], "by": "system" } },
+//     "edges":   { "麻黄汤|无汗.yes": { "source": "shanghanlun", "refs": ["35"] } }
 //   }
 //
 // 平台侧的人类贡献者仍然走数据库（attributions 表），这里只负责「经典原文出处」。
@@ -216,4 +216,41 @@ function setEdgeNote(owner, ref, pol, note, by, filePath) {
   return data.edges[key] || null
 }
 
-module.exports = { FILE, load, emptyOf, ofNode, ofEdge, attachTo, setContributors, setNote, setEdgeNote, renameNodeInProvenance }
+/**
+ * 节点被删除时清掉它的出处/备注，以及所有以它为 owner 或 ref 的关系记录。
+ * 不清的话，「已删除的节点」还会在 provenance.json 里留一条 —— 溯源接口查得到、
+ * 备份目录里也对得上，就是画布上没有，属于最难解释的那种残留。
+ */
+function dropNodeInProvenance(name, filePath) {
+  const target = filePath || FILE
+  let data
+  try { data = JSON.parse(fs.readFileSync(target, 'utf8')) } catch (_) { return { changed: false } }
+  let changed = false
+  data.nodes = data.nodes || {}
+  if (Object.prototype.hasOwnProperty.call(data.nodes, name)) {
+    delete data.nodes[name]
+    changed = true
+  }
+  data.edges = data.edges || {}
+  const next = {}
+  for (const [key, rec] of Object.entries(data.edges)) {
+    const i = key.indexOf('|')
+    const owner = i >= 0 ? key.slice(0, i) : key
+    const tail = i >= 0 ? key.slice(i + 1) : ''
+    const dot = tail.lastIndexOf('.')
+    const ref = dot >= 0 ? tail.slice(0, dot) : tail
+    if (owner === name || ref === name) { changed = true; continue }
+    next[key] = rec
+  }
+  data.edges = next
+  if (changed) {
+    data.generatedAt = new Date().toISOString()
+    fs.writeFileSync(target, JSON.stringify(data, null, 2) + '\n', 'utf8')
+  }
+  return { changed }
+}
+
+module.exports = {
+  FILE, load, emptyOf, ofNode, ofEdge, attachTo,
+  setContributors, setNote, setEdgeNote, renameNodeInProvenance, dropNodeInProvenance
+}

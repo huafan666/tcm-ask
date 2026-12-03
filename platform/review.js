@@ -14,10 +14,10 @@ const P = require('../dev/lib/parse')
 const { q, now } = require('./db')
 const { HttpError } = require('./auth')
 
-const FIELDS = ['title', 'trigger', 'negate', 'ask', 'needs', 'contraindications']
+const FIELDS = ['trigger', 'negate', 'ask', 'needs', 'contraindications']
 const FIELD_LABEL = {
   node: '节点本身',
-  title: '中文名',
+  title: '中文名',       // 老记录里的字段名，节点名现在是中文，不再单独改标题
   trigger: '口语触发词',
   negate: '否定词',
   ask: '反问话术',

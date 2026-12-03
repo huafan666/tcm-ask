@@ -22,9 +22,9 @@ function loadAll(pluginsRoot) {
         // 清缓存，确保改了文件能被重新读取
         try { delete require.cache[require.resolve(abs)] } catch (e) {}
         const mod = require(abs)
-        if (!mod || !mod.name || !mod.title) {
+        if (!mod || !mod.name) {
           // 空文件或写到一半的草稿：安静跳过，写完补齐字段后会自动被识别
-          console.log(`[loader] 跳过草稿(缺 name/title): ${file}`)
+          console.log(`[loader] 跳过草稿(缺 name): ${file}`)
           continue
         }
         if (registry[mod.name]) {
@@ -34,6 +34,8 @@ function loadAll(pluginsRoot) {
         mod.file = file
         mod.dir = dir
         mod.needs = mod.needs || []
+        // 名字就是中文名（title 字段已废弃）。这里兜底一次，下游所有显示逻辑都不用改。
+        if (!mod.title) mod.title = mod.name
         registry[mod.name] = mod
         ;(byKind[mod.kind] = byKind[mod.kind] || []).push(mod.name)
       } catch (e) {

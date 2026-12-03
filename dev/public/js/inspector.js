@@ -13,6 +13,7 @@ import {
   S, update, renameNode, deleteNode, usersOf,
   addPath, removePath, addCondition, removeCondition, moveCondition, setPolarity
 } from './store.js'
+import { isValidNodeName, NAME_MAX } from './parse-rules.js'
 import { getSource } from './api.js'
 import { hooks } from './canvas.js'
 import { esc, toast, openModal, confirmDialog, promptDialog, showSourceDialog } from './ui.js'
@@ -245,8 +246,8 @@ function headHtml(node, selCount) {
   if (node.renamedFrom) badges.push('<span class="mini-badge">由 ' + esc(node.renamedFrom) + ' 改名</span>')
   const out = ['<div class="insp-head">']
   out.push('<span class="kind-tag kind-' + esc(node.kind) + '">' + esc(kindLabel(node.kind)) + '</span>')
-  out.push('<h3 class="insp-title">' + esc(node.title || '（无中文标题）') + '</h3>')
-  out.push('<code class="insp-name">' + esc(node.name) + '</code>')
+  out.push('<h3 class="insp-title">' + esc(node.name) + '</h3>')
+  out.push('<code class="insp-name">' + esc(node.file || '') + '</code>')
   if (badges.length) out.push('<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px">' + badges.join('') + '</div>')
   if (selCount > 1) out.push('<div class="hint">当前选中 ' + selCount + ' 个节点，这里只编辑第一个。</div>')
   out.push('</div>')
@@ -266,14 +267,11 @@ function basicHtml(node, ro) {
     '<option value="' + k + '"' + (k === node.kind ? ' selected' : '') + '>' + kindLabel(k) + '</option>').join('')
   return '<div class="field-group">'
     + '<div class="field-group-head"><span>基本信息</span><span class="hint mono">' + esc(node.file || '') + '</span></div>'
-    + '<div class="field"><div class="field-label">中文标题</div>'
-    + '<input class="input" data-fk="title" value="' + esc(node.title || '') + '" placeholder="例如：发热"'
-    + (ro ? ' disabled' : '') + '></div>'
-    + '<div class="field"><div class="field-label">英文名（name，也是文件名）</div>'
-    + '<input class="input mono" data-fk="name" value="' + esc(node.name || '') + '"'
-    + ' placeholder="小写字母/数字/下划线，字母开头"'
+    + '<div class="field"><div class="field-label">名字（中文，也是文件名）</div>'
+    + '<input class="input" data-fk="name" value="' + esc(node.name || '') + '"'
+    + ' placeholder="例如：头痛剧烈"'
     + (ro ? ' disabled' : '') + '>'
-    + '<div class="hint">改名会同步改写所有引用它的 needs；保存时才真正落盘（文件名与目录一起变）</div></div>'
+    + '<div class="hint">回车或失焦时改名；会同步改写所有引用它的 needs，保存时才真正落盘（文件名与目录一起变）</div></div>'
     + '<div class="field"><div class="field-label">类型</div>'
     + '<select class="select" data-fk="kind"' + (ro ? ' disabled' : '') + '>' + opts + '</select>'
     + '<div class="hint">改类型会在保存时把文件搬到对应目录（症状→symptoms、脉象→pulses、证候→syndromes、方剂→formulas），这一步由服务端完成。</div>'
@@ -452,23 +450,14 @@ function depGroupHtml(node) {
 function bindNode(root, node) {
   const ro = node.editable === false
 
-  // 中文标题：input 事件即时写入（update 内部已 emit，这里再自绘一次以免依赖 app.js）
-  const titleEl = root.querySelector('[data-fk="title"]')
-  if (titleEl && !ro) {
-    titleEl.addEventListener('input', () => {
-      update(node.name, { title: titleEl.value })
-      draw()
-    })
-  }
-
-  // 英文名：回车或失焦时改名（renameNode 会同步改写所有引用）
+  // 名字（中文）：回车或失焦时改名（renameNode 会同步改写所有引用）
   const nameEl = root.querySelector('[data-fk="name"]')
   if (nameEl && !ro) {
     const commit = () => {
       const want = nameEl.value.trim()
       if (want === node.name) return
-      if (!/^[a-z][a-z0-9_]*$/.test(want)) {
-        toast('英文名不合法：小写字母开头，只能含小写字母、数字、下划线', 'warn', 6000)
+      if (!isValidNodeName(want)) {
+        toast(`名字不合法：不超过 ${NAME_MAX} 字，不能含 \\ / : * ? " < > | 和 .`, 'warn', 6000)
         nameEl.value = node.name
         return
       }
@@ -666,12 +655,12 @@ async function doRename(node) {
   const from = node.name
   const to = await promptDialog({
     title: '重命名节点',
-    label: '新 name（小写字母开头，只能用小写字母 / 数字 / 下划线）',
+    label: '新名字（中文即可，也是文件名）',
     value: from,
     okLabel: '重命名',
     validate: v => {
       if (!v) return '不能为空'
-      if (!/^[a-z][a-z0-9_]*$/.test(v)) return '只能用小写字母、数字、下划线，且必须以字母开头'
+      if (!isValidNodeName(v)) return `不超过 ${NAME_MAX} 字，不能含 \\ / : * ? " < > | 和 .`
       if (v === from) return '与原名字相同'
       if (S.nodes.has(v)) return '已存在同名节点：' + v
       return null

@@ -8,9 +8,10 @@
 
 ```
 tcm-ask/
-├─ server.js            # Web 服务（127.0.0.1:3088）：问诊页面 + 辨证 API + 插件热重载
-├─ run-mvp.js           # 命令行版问诊
-├─ loadEnv.js           # 极简 .env 加载器
+├─ 启动平台.bat          # ★ 唯一入口：双击 = node platform\server.js（127.0.0.1:3095）
+├─ server.js            # 独立问诊页服务（127.0.0.1:3088），平台已取代它，留作调试
+├─ run-mvp.js           # 命令行版问诊（调试用）
+├─ loadEnv.js           # 极简 .env 加载器（只给上面两个独立入口用）
 ├─ core/
 │  ├─ loader.js         # 插件加载器（扫描 plugins/ 四个目录，支持热重载）
 │  └─ session.js        # 一次问诊会话：入口整理 → 反问收敛 → 结论 + 解释
@@ -21,38 +22,43 @@ tcm-ask/
 │  ├─ llmClient.js      # DeepSeek（OpenAI 兼容）HTTP 客户端
 │  ├─ wrap.js           # 三次调用：症状整理 / 结果解释 / 辨证后问答
 │  └─ structured.js     # 解析大模型输出的【肯定】/【否定】/【模糊】三态清单
-├─ plugins/             # ★ 条文数据：262 个插件
-│  ├─ symptoms/         #   症状 123（口语触发词 + 否定词 + 反问话术）
+├─ plugins/             # ★ 条文数据：712 个节点
+│  ├─ symptoms/         #   症状 273 + 症状筛选组 49（口语触发词 + 否定词 + 反问话术）
 │  ├─ pulses/           #   脉象 7
-│  ├─ syndromes/        #   证候 19
-│  └─ formulas/         #   方剂 113（依赖条件 + 禁忌）
-├─ web/index.html       # 问诊前端（单页，原生 JS）
+│  ├─ syndromes/        #   证候 109
+│  ├─ formulas/         #   方剂 271（依赖条件 + 禁忌）
+│  └─ provenance.json   #   每个节点/关系的出处与录入人
+├─ web/index.html       # 问诊前端（单页，原生 JS）；平台通过 /consult-app 原样端出来
 ├─ platform/            # ★ 云平台（本地多用户 demo）：患者端 + 医生录条文 + 审核 + 社区
-├─ dev/                 # ★ 开发端：可视化插件画布（不进入发布包）
-└─ data/                # 伤寒论原文资料（代码不读取，仅备查）
+├─ dev/                 # 画布：lib/ 是数据层（被平台 require），public/ 是前端（被平台端出来）
+└─ data/                # 引擎用的症状关系表 + 伤寒论/金匮原文资料（文本代码不读取）
 ```
 
 ## 插件数据模型
 
-每个插件就是一个文件 `plugins/<目录>/<name>.js`，字段只有 8 个：
+每个插件就是一个文件 `plugins/<目录>/<名字>.js`，**名字就是中文**（也是文件名），字段只有 7 个：
 
 | 字段 | 含义 | 用于 |
 |---|---|---|
-| `name` | 英文唯一标识（= 文件名） | 全部 |
-| `title` | 中文名 | 全部 |
-| `kind` | `symptom` / `pulse` / `summary` / `formula` | 全部 |
+| `name` | 中文名，同时就是文件名（如 `无汗.js` 里写 `name: '无汗'`） | 全部 |
+| `kind` | `symptom` / `symptom_group` / `pulse` / `summary` / `formula` | 全部 |
 | `trigger(text)` | 口语触发词：命中即判为「有」 | 症状 / 脉象 |
 | `negate(text)` | 否定词：命中即判为「没有」 | 症状 / 脉象 |
 | `ask` | 反问病人的原话 | 症状 / 脉象 |
 | `needs` | 依赖条件，**路径数组** | 证候 / 方剂 |
 | `contraindications` | 禁忌 / 注意事项 | 证候 / 方剂 |
 
+（`children` 是症状筛选组专用的第 8 个字段：它汇集哪些子症状。）
+
+**只有一个名字**：以前要分别填「英文 name + 中文 title」，现在只填中文那一个，画布新建节点时就是一个输入框。
+名字规则：不超过 40 字，不能含 `\ / : * ? " < > |` 和 `.`（文件名限制 + 避免和 `xxx.yes` 歧义）。
+
 `needs` 语法（路径内 AND，路径间 OR）：
 
 ```js
 needs: [
-  ['no_sweat.yes', 'wind_aversion.yes', 'severe_thirst.no'],   // 路径①
-  ['no_sweat.yes', 'cold_aversion.yes', 'severe_thirst.no']    // 路径②
+  ['无汗.yes', '恶风.yes', '大烦渴.no'],   // 路径①
+  ['无汗.yes', '恶寒.yes', '大烦渴.no']    // 路径②
 ]
 ```
 
@@ -67,21 +73,37 @@ needs: [
 
 ### 1) 配置密钥（可选）
 
-不配也能用「规则辨证」，只是没有 AI 解释。要启用 AI：
+不配也能用「规则辨证」，只是没有 AI 解释。要启用 AI，**在平台里配**：
 
-```powershell
-Copy-Item env.example .env     # 然后把 LLM_KEY= 后面填上你的 DeepSeek key
+```
+用账号登录 → /settings → 填自己的 DeepSeek key
 ```
 
-`.env`（含真实 key）**不会**进入版本库，见 `.gitignore`。
+每个账号一套、AES-256-GCM 加密存库、接口只回掩码、账号之间互不可见（管理员也看不到别人的）。
+没配的账号走纯规则辨证，**不会**借用别人的 key。
 
-### 2) 跑问诊程序
+> 根目录的 `.env` 是**旧入口**（`node server.js` / `node run-mvp.js`）才读的东西，
+> 平台（`platform/`）不看它。`.env`（含真实 key）不会进入版本库，见 `.gitignore`。
+
+### 2) 启动（只有一个入口）
 
 ```powershell
-node server.js        # 或双击 start.bat
+双击根目录的  启动平台.bat          # 等价于 node platform\server.js
 ```
 
-打开 http://127.0.0.1:3088 —— 白色主题的对话式问诊界面：
+打开 http://127.0.0.1:3095 。这一个进程就把全部功能带起来：
+
+| 页面 | 内容 |
+|---|---|
+| `/consult` | 问诊：下面那个对话式界面，整块嵌进来（`web/index.html` 一行未改） |
+| `/canvas` | 条文画布：就是 `dev/public` 那套可视化编辑器，保存 = 提交审核 |
+| `/review` | 审核台：待审草稿逐行 diff、通过/驳回、开通医生 |
+| `/community` `/settings` | 社区、每个账号自己的大模型 key |
+
+首次启动会自动跑 `platform\seed.js` 建演示数据；端口 3095 已在监听时不会再硬起第二个，
+而是直接帮你把浏览器打开。详见 [`platform/README.md`](platform/README.md)。
+
+问诊界面（白色主题，对话式）：
 
 - **对话流**：助手与病人的消息左右分栏，提问卡片直接出现在对话里（答过的卡片自动置灰）
 - **选项竖向排列**：`是 / 否 / 不清楚` 三个整行按钮，每个带一行小字说明
@@ -92,13 +114,10 @@ node server.js        # 或双击 start.bat
   前端再做一层兜底清洗 + 轻排版 —— 小标题（左侧竖条）、编号项、`·` 列表、段落各就各位
 - 输入框可一次说多个症状；`Enter` 发送、`Shift+Enter` 换行；空状态给了 4 个可点示例
 
-### 3) 用画布改条文（开发端）
+### 3) 画布本身（见上，也可单起一份做调试）
 
-```powershell
-node dev/server.js    # 或双击 dev\启动开发端.bat
-```
-
-打开 http://127.0.0.1:3090 ，详见 [`dev/README.md`](dev/README.md)。
+`/canvas` 里就是 `dev/public` 那套编辑器，详见 [`dev/README.md`](dev/README.md)。
+不经过平台、纯本地改盘调试时可以 `node dev/server.js` 单起一份（http://127.0.0.1:3090）。
 
 - 画布：分层 DAG（症状 → 证候 → 方剂），缩放/小地图。交互按 Blender 习惯：
   **拖空白 = 平移**、**Shift + 拖空白 = 框选**、**双击空白 = 就地新建节点**（弹症状/脉象/证候/方剂四选一）、
@@ -114,54 +133,57 @@ node dev/server.js    # 或双击 dev\启动开发端.bat
 .\打包.ps1
 ```
 
-输出 `dist\`（含便携 `node.exe`，对方双击 `启动中医辨证.bat` 即可，无需装 Node）。`dist/` 不进版本库。
-
-### 5) 云平台（患者端 + 医生录条文 + 审核 + 社区）
-
-```powershell
-node platform\seed.js      # 首次：建演示账号 / 帖子 / 待审草稿
-node platform\server.js    # 或双击 platform\启动平台.bat
-```
-
-打开 http://127.0.0.1:3095 —— 浅色 Instagram 风的平台首页，核心功能前置：
-
-- **患者端**：`/consult` 把上面那个问诊模块整块嵌进患者界面（`web/index.html` 一行未改），
-  结论自动进「我的辨证记录」
-- **医生端**：`/doctor` → `/canvas` 就是 `dev` 那套可视化画布；画布上点「保存」＝**提交审核**，
-  不直接改盘
-- **管理端**：`/review` 逐行 diff 审草稿，通过后自动写盘 + 引擎热重载，并登记**字段级归属**
-  （哪个节点的 `trigger`/`ask`/`needs` 是谁提供的，画布右下角实时可见）
-- **社区**：`/community` 帖子 / 评论 / 点赞，医生带「✓ 已认证医生」徽标
-- **每人一套 API Key**：`/settings` 里每个账号填自己的 DeepSeek key——AES-256-GCM 加密存库、
-  接口只回掩码、账号之间互不可见；没配的账号走纯规则辨证，不会借用别人的 key
+输出 `dist\`（含便携 `node.exe`，对方双击 `启动中医辨证.bat` 即可，无需装 Node）。`dist/` 是构建产物，不进版本库——
+仓库里不留它，需要时跑一次上面的命令即可重新生成。
 
 演示账号：`admin/admin123`、`doctor/doctor123`、`doctor2/doctor123`（待开通）、`patient/patient123`。
-详见 [`platform/README.md`](platform/README.md)。数据在 `platform/data/`（SQLite，已 gitignore）。
+平台数据在 `platform/data/`（SQLite，已 gitignore）。参数细节见 [`platform/README.md`](platform/README.md)。
 
 ## 验证脚本
 
 ```powershell
-node dev\selftest.js        # 插件解析/改写地基：262 个文件「解析→原值回灌」字节级一致（557 项断言）
-node dev\checkui.js         # 开发端前端静态体检：import/export、DOM id、资源引用
-node dev\uisimtest.js       # 开发端集成测试：DOM 仿真真跑渲染路径 + 载荷过服务端校验
-node dev\webui-contract.js  # 问诊界面接口契约：把页面发的每个请求走一遍，断言字段齐全（需先启动 server.js）
+node dev\selftest.js          # 插件解析/改写地基：712 个节点「解析→原值回灌」字节级一致（1525 项断言）
+node dev\checkui.js           # 开发端前端静态体检：import/export、DOM id、资源引用
+node dev\uisimtest.js         # 开发端集成测试：DOM 仿真真跑渲染路径 + 载荷过服务端校验
+node dev\store-test.js        # 画布状态回归：删除必须计入下等待改动数（删了又回来那条 bug）
+node dev\webui-contract.js    # 问诊界面接口契约：把页面发的每个请求走一遍，断言字段齐全（需先 node server.js）
 node dev\webui-render-test.js # 问诊界面渲染：直接执行页面脚本，验证对话流/竖排选项/结论卡片
-node platform\checkui.js    # 云平台前端静态体检：import/资源/DOM id/接口覆盖/画布注入
-node platform\selftest.js   # 云平台端到端：账号→问诊→医生提交→审核落盘→归属→社区（需先起 platform\server.js）
+node platform\checkui.js      # 云平台前端静态体检：import/资源/DOM id/接口覆盖/画布注入
+node platform\selftest.js     # 云平台端到端：账号→问诊→医生提交→审核落盘→归属→社区（需先起平台）
 ```
 
-另有引擎回归测试：`test-mvp.js`、`test-yangming.js`、`test-jueyin.js`、`test-taiyin-shaoyin.js`、`test-undo.js`、`test-asker.js`、`test-hotreload.js`、`test-negate.js`（阴性表述不被误判，30 项）。
+另有引擎回归测试：`test-yangming.js`、`test-jueyin.js`、`test-undo.js`、`test-asker.js`、
+`test-hotreload.js`、`test-negate.js`（阴性表述不被误判，31 项）。
 
 ### 整理条文用的小工具
 
 ```powershell
 node run-case.js "患者王某，男，35岁。恶寒发热，全身疼痛，无汗，咳嗽，无腹泻，脉浮紧。"
-node run-case.js "无汗，怕冷，口不渴" -f mahuang_tang   # 只看某个方剂的三元组逐条判定
+node run-case.js "无汗，怕冷，口不渴" -f 麻黄汤   # 只看某个方剂的三元组逐条判定
 ```
 
 把一段医案直接喂进引擎，打印：命中 yes / 明确 no / 候选方剂数 / 下一个反问 / 目标方剂每条三元组的满足情况。
 配合 [`skills/tcm-case-triples/SKILL.md`](skills/tcm-case-triples/SKILL.md) 使用——那份 skill 规定了
 「医案 → 结构化 → 三元组 → 真实节点名 → 提交载荷」的完整流程与自检清单。
+
+## 变更记录
+
+**2026-12 · 做减法**
+
+1. **节点名改成中文，去掉 `title` 字段**。以前要填「英文 name + 中文 title」两个，
+   现在只有一个：**中文名 = 节点名 = 文件名**（`plugins/symptoms/无汗.js` ↔ `name: '无汗'`）。
+   712 个节点已整体迁移，`needs` 引用、`provenance.json`、`.layout.json`、平台数据库里的
+   归属记录、测试脚本全部同步；旧的英文名对照表留在 `data/改名对照表.json`。
+   有 13 个标题里的 `/` 改成了「或」（`面色/肤色异常` → `面色或肤色异常`），因为 `/` 不能做文件名。
+2. **机制网（因果事件画布）整体下线**：`dev/public/mech.html` / `js/mech.js` / `js/mech-sim.js`、
+   `dev/lib/mech.js`、`data/mechanism/`、`/mech/` 页面与 `/api/mech/*` 接口、3 个测试全部删除。
+   需要找回：`git log --diff-filter=D -- data/mechanism`。
+3. **修「删了节点还留着」**。根因是「删除」没被算作改动，于是：顶栏改动数显示 0、点「重新载入」
+   不弹确认（一载入节点就回来了）、关窗口也不拦。现在删除计入改动数、载入前必弹确认、
+   关窗前有 `beforeunload` 拦截；落盘时会一并清掉该节点在 `.layout.json` 和
+   `provenance.json` 里的残留（以前删完还能在溯源里查到它）。
+4. **删冗余**：`tools/` 下 100 个一次性迁移脚本（历史都在 git 里）、`data/symptoms-list.txt`、
+   以及此前的 `dist/`（88MB 构建产物）、`dev/.backups/`、坏掉的 `打包.bat`、`start.bat` 等重复入口。
 
 ## 安全提示
 

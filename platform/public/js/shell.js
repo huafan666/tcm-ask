@@ -122,7 +122,6 @@ function navItems(user) {
   }
   if (user && user.role === 'admin') {
     items.push({ key: 'review', href: '/review', label: '审核台', ico: 'review' })
-    items.push({ key: 'mech', href: '/mech', label: '机制网', ico: 'chart' })
   }
   items.push({ key: 'me', href: user ? '/me' : '/login', label: user ? '我的' : '登录', ico: 'me' })
   if (user) items.push({ key: 'settings', href: '/settings', label: '设置', ico: 'gear' })

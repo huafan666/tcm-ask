@@ -1,0 +1,4 @@
+module.exports = {
+  name: '胆结石点压痛',
+  ask: '是不是胆结石点压起来痛？'
+}

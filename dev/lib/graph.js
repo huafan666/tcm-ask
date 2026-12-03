@@ -34,7 +34,10 @@ const { loadAll } = require(path.join(ROOT, 'core/loader'))
 const { Engine } = require(path.join(ROOT, 'engine/engine'))
 const { Asker } = require(path.join(ROOT, 'engine/asker'))
 
-const NAME_RE = /^[a-z][a-z0-9_]*$/
+// 节点名 = 中文名 = 文件名。规则在 parse.isValidNodeName 里统一维护。
+function nameOk(name) {
+  return P.isValidNodeName(name)
+}
 
 // ------------------------------------------------------------
 // 基础工具
@@ -266,7 +269,7 @@ function computePlan(payload) {
   for (const r of payload.renamed || []) {
     if (!live[r.from]) { errors.push(`重命名失败：节点不存在 ${r.from}`); continue }
     if (r.from === r.to) continue
-    if (!NAME_RE.test(r.to)) { errors.push(`重命名目标不合法（小写字母/数字/下划线，字母开头）：${r.to}`); continue }
+    if (!nameOk(r.to)) { errors.push(`重命名目标不合法（不能为空、不超过 ${P.NAME_MAX} 字、不含 \\ / : * ? " < > | 和 .）：${r.to}`); continue }
     if (live[r.to]) { errors.push(`重命名冲突：已存在节点 ${r.to}`); continue }
     renameMap[r.from] = r.to
   }
@@ -299,11 +302,10 @@ function computePlan(payload) {
   const createdList = []
   const createdNames = new Set()
   for (const c of payload.created || []) {
-    if (!c || !c.name) { errors.push('新增节点缺少 name'); continue }
-    if (!NAME_RE.test(c.name)) { errors.push(`新增节点 name 不合法：${c.name}（小写字母/数字/下划线，字母开头）`); continue }
-    if (live[c.name]) { errors.push(`新增节点 name 已存在：${c.name}`); continue }
+    if (!c || !c.name) { errors.push('新增节点缺少名字'); continue }
+    if (!nameOk(c.name)) { errors.push(`新增节点名字不合法：${c.name}（不能为空、不超过 ${P.NAME_MAX} 字、不含 \\ / : * ? " < > | 和 .）`); continue }
+    if (live[c.name]) { errors.push(`新增节点名字已存在：${c.name}`); continue }
     if (createdNames.has(c.name)) { errors.push(`新增节点重复：${c.name}`); continue }
-    if (!c.title) { errors.push(`新增节点缺少中文标题：${c.name}`); continue }
     if (!P.DIR_OF_KIND[c.kind]) { errors.push(`新增节点 kind 不合法：${c.kind}`); continue }
     createdNames.add(c.name)
     createdList.push(c)
@@ -340,7 +342,6 @@ function computePlan(payload) {
     if (!u || !u.name) { errors.push('更新项缺少 name'); continue }
     if (!live[u.name]) { errors.push(`更新失败：节点不存在 ${u.name}`); continue }
     if (deleteSet.has(u.name)) continue
-    if ('title' in u && !u.title) { errors.push(`节点 ${u.name} 的标题不能为空`); continue }
     if ('kind' in u && !P.DIR_OF_KIND[u.kind]) { errors.push(`节点 ${u.name} 的 kind 不合法：${u.kind}`); continue }
     if ('needs' in u) checkNeeds(u.name, u.needs, `节点 ${u.name}`)
     updatedMap[u.name] = u
@@ -348,7 +349,7 @@ function computePlan(payload) {
   for (const c of createdList) {
     if ('needs' in c) checkNeeds(c.name, c.needs, `新节点 ${c.name}`)
     if ((c.kind === 'symptom' || c.kind === 'pulse') && (!c.trigger || !c.trigger.length)) {
-      notes.push(`新节点「${c.title}」没有任何触发关键词：病人说的话永远不会激活它，只能靠反问确认`)
+      notes.push(`新节点「${c.name}」没有任何触发关键词：病人说的话永远不会激活它，只能靠反问确认`)
     }
   }
   if (errors.length) return { ok: false, errors, notes, files: [], layout: payload.layout || null }
@@ -391,7 +392,6 @@ function computePlan(payload) {
         continue
       }
       const desired = {}
-      if ('title' in u) desired.title = u.title
       if ('kind' in u) desired.kind = u.kind
       if ('ask' in u) desired.ask = norm(u.ask)
       if ('trigger' in u) desired.trigger = norm(u.trigger)
@@ -459,7 +459,7 @@ function computePlan(payload) {
   for (const c of createdList) {
     const dir = P.DIR_OF_KIND[c.kind]
     finalText[c.name] = P.generatePluginSource({
-      name: c.name, title: c.title, kind: c.kind,
+      name: c.name, kind: c.kind,
       trigger: c.trigger || [], negate: c.negate || [], ask: c.ask || null,
       needs: c.needs || [], contraindications: c.contraindications || []
     })
@@ -604,7 +604,27 @@ function applySave(payload) {
   }
 
   let layoutResult = null
-  if (payload && payload.layout) layoutResult = saveLayout(payload.layout)
+  const deletedNames = plan._deleted || []
+  if (payload && payload.layout) {
+    // 布局文件按名字存坐标，节点删了/改名了必须跟着走，否则 layout.json 会越攒越脏
+    let layout = payload.layout
+    const nodes = Object.assign({}, layout.nodes || {})
+    let touched = false
+    for (const n of deletedNames) {
+      if (n in nodes) { delete nodes[n]; touched = true }
+    }
+    for (const r of (payload.renamed || [])) {
+      if (!r || !r.from || !r.to || r.from === r.to) continue
+      if (r.from in nodes) { nodes[r.to] = nodes[r.from]; delete nodes[r.from]; touched = true }
+    }
+    if (touched) layout = Object.assign({}, layout, { nodes })
+    layoutResult = saveLayout(layout)
+  }
+
+  // 删除节点时把它的条文出处/关系备注一并清掉（否则删了还查得到「它是谁提供的」）
+  for (const n of deletedNames) {
+    try { provenance.dropNodeInProvenance(n) } catch (e) { console.error('[graph] 清理 provenance 失败:', e.message) }
+  }
 
   // 落盘后复核
   const origError = console.error

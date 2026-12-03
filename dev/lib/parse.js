@@ -6,7 +6,7 @@
 // 设计目标（这是整个开发端最关键的一环）：
 //   插件文件里带着作者手写的条文注释，例如：
 //       // 第26条: 服桂枝汤大汗出后大烦渴不解脉洪大者，白虎加人参汤主之。
-//       needs: [['severe_thirst.yes', 'cold_aversion.no']],
+//       needs: [['大烦渴.yes', '恶寒.no']],
 //   因此保存时**绝不整文件重新生成**，只能：
 //     1) 把源码扫描成「顶层成员 → 值区间」表；
 //     2) 只替换语义上真的变化了的字段；
@@ -227,7 +227,7 @@ function unquote(raw) {
  * 项目里确实存在「数组内部带行注释」的写法，例如
  *   needs: [
  *     // (1) 发汗已 后：身灼热
- *     ['sweat.yes','burning.yes'],
+ *     ['汗出.yes','身体灼热.yes'],
  *   ]
  * 解析字面量时必须先把注释剔掉，否则这两类文件会被误判为「自定义写法」而无法编辑。
  */
@@ -529,8 +529,8 @@ function patchPluginSource(text, desired, opts) {
     changedFields.push(key + ':removed')
   }
 
-  // ---- 字符串字段 ----
-  for (const key of ['name', 'title', 'kind', 'ask']) {
+  // ---- 字符串字段（name 现在是唯一的名字，title 已废弃） ----
+  for (const key of ['name', 'kind', 'ask']) {
     if (!(key in desired)) continue
     const want = desired[key]
     const rec = fields[key]
@@ -735,8 +735,9 @@ function rewriteNeedsRefs(text, opts) {
   const ops = []
   for (const L of lits) {
     const val = unquote(L.raw)
-    const m = /^([A-Za-z_$][\w$]*)(\.(yes|no))?$/.exec(val)
-    if (!m) continue
+    // 节点名可以是中文（现在是中文了），所以这里不能只认 ASCII 标识符
+    const m = /^(.*?)(\.(yes|no))?$/.exec(val)
+    if (!m || !m[1]) continue
     const ref = m[1]
     const suffix = m[2] || ''
     if (renameMap[ref]) ops.push({ start: L.start, end: L.end, text: quoteLike(L.raw, renameMap[ref] + suffix) })
@@ -797,12 +798,42 @@ const DIR_OF_KIND = {
 }
 const KIND_OF_DIR = { symptoms: 'symptom', pulses: 'pulse', syndromes: 'summary', formulas: 'formula' }
 
+// Windows 文件名非法字符；以及「.」——它会把 'xxx.yes' / 'xxx.no' 的解析搞乱
+const NAME_ILLEGAL = /[\\/:*?"<>|.]/
+const NAME_MAX = 40
+
+/**
+ * 节点名现在就是中文名（同时也是文件名），规则放宽到「人类可读」：
+ *   · 非空、≤40 字、首尾不留空白
+ *   · 不含 \ / : * ? " < > | 和 .
+ * 中文、括号、顿号、加减号都可以。
+ */
+function isValidNodeName(name) {
+  const s = String(name == null ? '' : name)
+  if (!s.trim()) return false
+  if (s !== s.trim()) return false
+  if (s.length > NAME_MAX) return false
+  if (NAME_ILLEGAL.test(s)) return false
+  if (/[\u0000-\u001f\u007f]/.test(s)) return false
+  return true
+}
+
+/** 把用户输入的名字规整成合法的（去非法字符、压缩空白） */
+function sanitizeNodeName(name) {
+  return String(name == null ? '' : name)
+    .replace(/[\u0000-\u001f\u007f]/g, '')
+    .replace(NAME_ILLEGAL, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, NAME_MAX)
+}
+
 function generatePluginSource(model) {
   const kind = model.kind || 'symptom'
   const out = []
   out.push('module.exports = {')
+  // 只有一个名字（中文），不再写 title
   out.push('  name: ' + litString(model.name) + ',')
-  out.push('  title: ' + litString(model.title) + ',')
   if (kind !== 'symptom' || model.forceKind) out.push('  kind: ' + litString(kind) + ',')
 
   const isLeaf = kind === 'symptom' || kind === 'pulse' || kind === 'symptom_group'
@@ -861,6 +892,9 @@ module.exports = {
   refToCond,
   deepEqual,
   pathsEqual,
+  isValidNodeName,
+  sanitizeNodeName,
+  NAME_MAX,
   DIR_OF_KIND,
   KIND_OF_DIR
 }

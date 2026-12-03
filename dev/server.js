@@ -3,8 +3,9 @@
 // ============================================================
 // 中医辨证助手 · 开发端服务器（零依赖，仅本机）
 //
-//   启动:  node dev/server.js        （或双击 dev/启动开发端.bat）
+//   启动:  node dev/server.js
 //   地址:  http://127.0.0.1:3090
+//   （平时不用单起：平台的 /canvas 就是这一份，改条文走提交审核）
 //
 // 只监听 127.0.0.1，永远不会进入 dist 打包（打包脚本只复制明确的文件清单）。
 // 所有写操作都被限制在 plugins/ 下的 .js 文件，且写盘前会先做一次「临时目录
@@ -17,7 +18,6 @@ const path = require('node:path')
 
 const graph = require('./lib/graph')
 const provenance = require('./lib/provenance')
-const mech = require('./lib/mech')
 
 const HOST = '127.0.0.1'
 const PORT = Number(process.env.DEV_PORT || 3090)
@@ -194,46 +194,7 @@ const api = {
     return { ok: true, scope: 'node', node: rec }
   },
 
-  'POST /api/reload-main': async () => ({ ok: true, reload: await notifyMainReload() }),
-
-  // ----------------------------------------------------------
-  // 因果事件网（管理员画布 /mech.html）
-  // 和插件那条线完全隔离：只读写 data/mechanism/*.json，不碰 plugins/。
-  // ----------------------------------------------------------
-  'GET /api/mech/load': async () => {
-    const g = mech.load()
-    return Object.assign({ ok: true }, g, {
-      counts: mech.counts(g),
-      examples: mech.listExamples(),
-      kinds: mech.KINDS,
-      logics: mech.LOGICS,
-      file: path.relative(mech.ROOT, mech.GRAPH_FILE).replace(/\\/g, '/')
-    })
-  },
-
-  'GET /api/mech/example': async (req, res, url) => {
-    const id = url.searchParams.get('id')
-    return Object.assign({ ok: true }, mech.loadExample(id))
-  },
-
-  // 机制网要「锚定」到可观测节点上，所以画布需要现有的症状/证候/方剂清单，
-  // 用来做输入补全和「关联的节点不存在」检查。只读。
-  'GET /api/mech/refs': async () => {
-    const r = graph.freshRegistry()
-    const pick = kinds => kinds
-      .flatMap(k => (r.byKind[k] || []))
-      .map(n => ({ name: n, title: (r.registry[n] && r.registry[n].title) || n }))
-      .sort((a, b) => a.name.localeCompare(b.name))
-    return {
-      ok: true,
-      // 症状筛选组也是「病人身上看得见的」，所以一起给画布做补全
-      symptoms: pick(['symptom', 'symptom_group', 'pulse']),
-      summaries: pick(['summary']),
-      formulas: pick(['formula'])
-    }
-  },
-
-  'POST /api/mech/save': async (req, res, url, body) => mech.save(body && body.graph ? body.graph : body)
+  'POST /api/reload-main': async () => ({ ok: true, reload: await notifyMainReload() })
 }
 
 // ------------------------------------------------------------
@@ -282,7 +243,6 @@ server.listen(PORT, HOST, () => {
   console.log('=========================================================')
   console.log('  中医辨证助手 · 开发端（插件画布）')
   console.log(`  地址:   http://${HOST}:${PORT}`)
-  console.log(`  机制网: http://${HOST}:${PORT}/mech.html   （因果事件画布，另存一份数据）`)
   console.log(`  主服务: http://${HOST}:${MAIN_PORT}  （保存后会自动通知它重载）`)
   console.log('---------------------------------------------------------')
   console.log(`  插件:   ${g.stats.total} 个（症状 ${g.stats.byKind.symptom} / 脉象 ${g.stats.byKind.pulse} / 证候 ${g.stats.byKind.summary} / 方剂 ${g.stats.byKind.formula}）`)

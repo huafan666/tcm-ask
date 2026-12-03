@@ -1,7 +1,7 @@
 // llm/structured.js
 // 解析 LLM1 症状整理器输出的三态标记文本【肯定】/【否定】/【模糊】，
 // 映射到规则引擎的 yes/no。因为引擎的 feed() 只做子串匹配，LLM 输出的
-// "【否定】口渴" 会被 thirsty.trigger 的 "口渴" 子串误判为 yes。
+// "【否定】口渴" 会被 口渴.trigger 的 "口渴" 子串误判为 yes。
 // 这个解析器直接用标题/触发词把每行定位到具体症状对象并设态，稳定可靠。
 //
 // 用法：applyStructured(engine, registry, llmText)

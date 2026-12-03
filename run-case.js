@@ -3,7 +3,7 @@
 // 把一段医案/口语直接喂进引擎，看看现在能推出什么——整理三元组时的即时验证工具。
 //
 //   node run-case.js "患者王某，男，35岁。恶寒发热，全身疼痛，无汗，咳嗽，无腹泻，脉浮紧。"
-//   node run-case.js -f mahuang_tang "无汗，怕冷，口不渴"      # 只看某个节点的路径逐条判定
+//   node run-case.js -f 麻黄汤 "无汗，怕冷，口不渴"      # 只看某个节点的路径逐条判定
 //   node run-case.js                                          # 从标准输入读
 
 const path = require('path')

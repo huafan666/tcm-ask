@@ -151,7 +151,7 @@ console.log('\n[4] 医生提交 → 管理员审核 → 落盘 + 归属')
   const CANON = ['头后面痛', '后脖子痛', '后脑勺痛', '风池痛']
   const token = '自测' + Date.now().toString(36)
   const payload = {
-    updated: [{ name: 'fengchi_tong', trigger: CANON.concat([token]) }],
+    updated: [{ name: '风池穴痛', trigger: CANON.concat([token]) }],
     dryRun: false
   }
   const sub = await doctor.req('/api/save', { method: 'POST', body: payload })
@@ -168,7 +168,7 @@ console.log('\n[4] 医生提交 → 管理员审核 → 落盘 + 归属')
 
   const detail = await admin.req('/api/drafts/' + draftId)
   ok('详情含逐行 diff', detail.data.draft.files.length >= 1 && Array.isArray(detail.data.draft.files[0].diff), detail.data.draft.files && detail.data.draft.files.length)
-  ok('详情标出字段级改动', detail.data.draft.items.some(i => i.name === 'fengchi_tong' && i.field === 'trigger'), detail.data.draft.items)
+  ok('详情标出字段级改动', detail.data.draft.items.some(i => i.name === '风池穴痛' && i.field === 'trigger'), detail.data.draft.items)
 
   const rej = await admin.req('/api/drafts/' + draftId + '/reject', { method: 'POST', body: { note: '' } })
   ok('驳回必须写原因（400）', rej.status === 400, rej.data)
@@ -184,17 +184,17 @@ console.log('\n[4] 医生提交 → 管理员审核 → 落盘 + 归属')
     for (const p of ['plugins/provenance.json', '../plugins/provenance.json']) {
       try { prov = JSON.parse(readFileSync(p, 'utf8')); break } catch (_) {}
     }
-    const rec = prov && prov.nodes ? prov.nodes.fengchi_tong : null
+    const rec = prov && prov.nodes ? prov.nodes["风池穴痛"] : null
     ok('provenance 记录了录入人', !!rec && rec.by === '张明远', rec)
     ok('provenance 保留了原典出处', !!rec && rec.source === 'shanghanlun', rec && rec.source)
   }
 
   // 溯源三件套：自定义说明 / 编辑历史 / 关系（边）
   {
-    const note = await doctor.req('/api/provenance/note', { method: 'POST', body: { name: 'fengchi_tong', note: '自测：这条别人也遇到过' } })
+    const note = await doctor.req('/api/provenance/note', { method: 'POST', body: { name: '风池穴痛', note: '自测：这条别人也遇到过' } })
     ok('可以给节点写自定义说明', note.status === 200 && note.data.ok === true, note.data)
 
-    const hist = await doctor.req('/api/attribution/history/fengchi_tong')
+    const hist = await doctor.req('/api/attribution/history/' + encodeURIComponent('风池穴痛'))
     ok('历史接口返回时间线', hist.status === 200 && Array.isArray(hist.data.timeline), hist.data && Object.keys(hist.data))
     ok('历史里带审核人', (hist.data.timeline || []).some(t => t.reviewer === '平台管理员'), (hist.data.timeline || [])[0])
     ok('历史里带说明', !!(hist.data.provenance && hist.data.provenance.note), hist.data.provenance)
@@ -205,15 +205,15 @@ console.log('\n[4] 医生提交 → 管理员审核 → 落盘 + 归属')
     ok('日志里记了这次备注', logItems.some(x => x.type === 'note' && /自测：这条别人也遇到过/.test(x.text)), logItems[0])
     ok('日志按时间倒序', logItems.length < 2 || String(logItems[0].at) >= String(logItems[logItems.length - 1].at), logItems.map(x => x.at))
 
-    const edges = await doctor.req('/api/attribution/edges/fengchi_tong')
+    const edges = await doctor.req('/api/attribution/edges/' + encodeURIComponent('风池穴痛'))
     ok('关系接口可用', edges.status === 200 && Array.isArray(edges.data.items), edges.data)
 
     // 清掉自测说明，别污染数据
-    const clear = await doctor.req('/api/provenance/note', { method: 'POST', body: { name: 'fengchi_tong', note: '' } })
+    const clear = await doctor.req('/api/provenance/note', { method: 'POST', body: { name: '风池穴痛', note: '' } })
     ok('说明可以清空', clear.status === 200 && clear.data.ok === true, clear.data)
   }
 
-  const attr = await admin.req('/api/attribution/node/fengchi_tong')
+  const attr = await admin.req('/api/attribution/node/' + encodeURIComponent('风池穴痛'))
   const trig = attr.data.items.find(i => i.field === 'trigger')
   ok('归属能查到 trigger 字段的提供者', !!trig && trig.author.displayName === '张明远', attr.data.items)
 
@@ -221,11 +221,11 @@ console.log('\n[4] 医生提交 → 管理员审核 → 落盘 + 归属')
   ok('贡献榜有记录', board.data.items.some(c => c.display_name === '张明远'), board.data.items)
 
   const graph2 = await doctor.req('/api/graph')
-  const node = graph2.data.nodes.find(n => n.name === 'fengchi_tong')
+  const node = graph2.data.nodes.find(n => n.name === '风池穴痛')
   ok('落盘后条文图已热重载（触发词生效）', !!node && Array.isArray(node.trigger) && node.trigger.includes(token), node && node.trigger)
 
   // 还原成标准触发词，保证本测试可重复执行
-  const restore = await doctor.req('/api/save', { method: 'POST', body: { updated: [{ name: 'fengchi_tong', trigger: CANON }], dryRun: false } })
+  const restore = await doctor.req('/api/save', { method: 'POST', body: { updated: [{ name: '风池穴痛', trigger: CANON }], dryRun: false } })
   const restored = await admin.req('/api/drafts/' + restore.data.draftId + '/approve', { method: 'POST', body: { note: '自测还原' } })
   ok('还原标准触发词', restored.data.ok === true, restored.data)
 }
@@ -346,73 +346,19 @@ console.log('\n[9] 静态页面')
   ok('问诊模块（原 web/index.html）可访问', app.status === 200 && app.text.includes('中医辨证助手'), app.status)
 }
 
-console.log('\n[10] 机制网（管理员专属的因果事件画布）')
+console.log('\n[10] 机制网已下线：确认接口和页面都不存在了')
 {
-  const MECH_FILE = path.join(HERE, '..', 'data', 'mechanism', 'graph.json')
-  const before = fs.existsSync(MECH_FILE) ? fs.readFileSync(MECH_FILE, 'utf8') : null
-  try {
-    // ---- 权限：只给管理员 ----
-    const a1 = await anon.req('/api/mech/load')
-    ok('匿名读机制网被拒（401）', a1.status === 401, a1.status)
-    const p1 = await patient.req('/api/mech/load')
-    ok('患者读机制网被拒（403）', p1.status === 403, p1.status)
-    const d1 = await doctor.req('/api/mech/load')
-    ok('医生也读不了（管理员专属，403）', d1.status === 403, d1.status)
-
-    // ---- 管理员读写 ----
-    const a2 = await admin.req('/api/mech/load')
-    ok('管理员能读机制网', a2.status === 200 && a2.data.ok === true, a2.status)
-    ok('返回带 nodes / edges', Array.isArray(a2.data.nodes) && Array.isArray(a2.data.edges), Object.keys(a2.data || {}))
-    ok('带示例清单', Array.isArray(a2.data.examples) && a2.data.examples.length > 0, a2.data.examples)
-
-    const ex = await admin.req('/api/mech/example?id=mahuang_tang')
-    ok('能取麻黄汤示例', ex.status === 200 && ex.data.nodes.length > 10,
-      { status: ex.status, n: ex.data && ex.data.nodes && ex.data.nodes.length })
-
-    const refs = await admin.req('/api/mech/refs')
-    ok('refs 里有症状（含筛选组，供锚定用）', refs.data.symptoms.length > 250, refs.data.symptoms && refs.data.symptoms.length)
-    ok('refs 里有 no_sweat（示例要用它锚定）', refs.data.symptoms.some(s => s.name === 'no_sweat'))
-    ok('refs 里有方剂', refs.data.formulas.length > 200, refs.data.formulas && refs.data.formulas.length)
-
-    // ---- 保存：落盘 → 读回 → 记录保存人 ----
-    const saved = await admin.req('/api/mech/save', {
-      method: 'POST', body: { graph: { nodes: ex.data.nodes, edges: ex.data.edges } }
-    })
-    ok('管理员保存成功', saved.status === 200 && saved.data.ok === true, saved.data)
-    ok('保存记下了是谁改的', /admin/.test(String(saved.data.savedBy || '')), saved.data.savedBy)
-    const back = await admin.req('/api/mech/load')
-    ok('读回节点数一致', back.data.nodes.length === ex.data.nodes.length,
-      { want: ex.data.nodes.length, got: back.data.nodes.length })
-    ok('读回 updatedBy 是管理员', !!back.data.updatedBy, back.data.updatedBy)
-
-    const bad = await admin.req('/api/mech/save', { method: 'POST', body: { graph: {} } })
-    ok('坏载荷被拒（400）', bad.status === 400, bad.status)
-    const ds = await doctor.req('/api/mech/save', { method: 'POST', body: { graph: { nodes: [], edges: [] } } })
-    ok('医生保存被拒（403）', ds.status === 403, ds.status)
-    const as = await anon.req('/api/mech/save', { method: 'POST', body: { graph: { nodes: [], edges: [] } } })
-    ok('匿名保存被拒（401）', as.status === 401, as.status)
-
-    // ---- 页面路由：管理员专属 + 相对路径要能解析 ----
-    const pa = await anon.req('/mech/')
-    ok('匿名访问 /mech/ 跳登录', pa.status === 302 && String(pa.headers.get('location') || '').includes('/login'), pa.status)
-    const pp = await patient.req('/mech/')
-    ok('患者访问 /mech/ 被拒', pp.status === 302, pp.status)
-    const dd = await doctor.req('/mech/')
-    ok('医生访问 /mech/ 被拒（管理员专属）', dd.status === 302, dd.status)
-    const aa = await admin.req('/mech')
-    ok('/mech 自动补斜杠（否则相对路径会 404）', aa.status === 302 && aa.headers.get('location') === '/mech/', aa.headers.get('location'))
-    const page = await admin.req('/mech/')
-    ok('管理员能打开画布页', page.status === 200 && page.text.includes('因果事件画布'), page.status)
-    for (const f of ['/mech/mech.css', '/mech/style.css', '/mech/js/mech.js', '/mech/js/mech-sim.js']) {
-      const r = await admin.req(f)
-      ok(`GET ${f} 可访问`, r.status === 200, r.status)
-    }
-    const leak = await admin.req('/mech/js/app.js')
-    ok('白名单外的文件读不到（不会漏出插件画布脚本）', leak.status === 404, leak.status)
-  } finally {
-    if (before !== null) fs.writeFileSync(MECH_FILE, before, 'utf8')
+  const gone = [
+    ['GET', '/api/mech/load', anon],
+    ['GET', '/api/mech/refs', admin],
+    ['POST', '/api/mech/save', admin]
+  ]
+  for (const [m, p, who] of gone) {
+    const r = await who.req(p, m === 'GET' ? undefined : { method: m, body: { graph: { nodes: [], edges: [] } } })
+    ok(`${m} ${p} 已下线（404）`, r.status === 404, r.status)
   }
-  ok('测试后画布文件已还原', (fs.existsSync(MECH_FILE) ? fs.readFileSync(MECH_FILE, 'utf8') : '') === (before || ''))
+  const mp = await admin.req('/mech/')
+  ok('/mech/ 页面已下线（404）', mp.status === 404, mp.status)
 }
 
 console.log('\n============================================')

@@ -233,14 +233,13 @@ function toast(msg) {
 
 /* ---------------- 日志弹窗（唯一保留的弹窗） ---------------- */
 async function openLog(name) {
-  const def = nodeOf(name)
   const overlay = document.createElement('div')
   overlay.className = 'tcm-modal'
   overlay.innerHTML = `
     <div class="mm">
       <div class="mm-head">
-        <div class="mm-title">${esc((def && def.title) || name)}
-          <span class="muted" style="font-weight:400;font-size:11.5px">${esc(name)} · 日志</span></div>
+        <div class="mm-title">${esc(name)}
+          <span class="muted" style="font-weight:400;font-size:11.5px">日志</span></div>
         <button class="mm-x" data-close>×</button>
       </div>
       <div class="mm-body"><span class="muted">读取中…</span></div>

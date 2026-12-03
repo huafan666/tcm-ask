@@ -19,105 +19,105 @@
 //   · 系统里包含哪些症状，由它引用的既有「维度分组」自动汇总（不重复维护）
 //
 // `rep`：闸门答「有」时要直接点亮的代表症状。
-//   闸门「是不是身上会出汗？」答「有」，就等于已经确认了「有汗（sweat）」，
+//   闸门「是不是身上会出汗？」答「有」，就等于已经确认了「有汗（汗出）」，
 //   不能再拿一句同义的问题重问一遍（用户：出汗的问题同一个就可以了）。
 //
 // groups 里写的是已有的 symptom_group 名字，生成器会把它们的 children 合并去重。
 
 const SYSTEMS = [
   {
-    name: 'sys_cold_heat', order: 1,
+    name: '寒热（怕冷、发热）', order: 1,
     title: '寒热（怕冷、发热）',
     ask: '是不是有怕冷、发热，或者一阵冷一阵热？',
-    groups: ['cold_any', 'fever_any'],
+    groups: ['寒冷感（怕冷、发冷、身上凉）', '发热（身上热、体温高）'],
     // 似冷非冷似热非热属寒热范畴，但它不是具体的寒/热症状，
-    // 故意不进 cold_any/fever_any（否则那两组被污染），用 extra 让「寒热」这一问仍能管住它
-    extra: ['pseudo_cold_heat']
+    // 故意不进 寒冷感（怕冷、发冷、身上凉）/发热（身上热、体温高）（否则那两组被污染），用 extra 让「寒热」这一问仍能管住它
+    extra: ['似冷非冷似热非热']
   },
   {
-    name: 'sys_sweat', order: 2,
+    name: '出汗（有没有、什么时候出）', order: 2,
     title: '出汗（有没有、什么时候出）',
     // 只问「有没有汗」这一件事——怎么出（自汗/盗汗/冷汗/头汗）留给细化问
     ask: '是不是身上会出汗？',
     // 答「有」就等于确认「有汗」，别再问一遍「是不是身上有汗」
-    rep: 'sweat',
-    groups: ['sweat_any'],
-    extra: ['no_sweat']
+    rep: '汗出',
+    groups: ['出汗'],
+    extra: ['无汗']
   },
   {
-    name: 'sys_head', order: 3,
+    name: '头面（头痛、头晕、眼睛、气色）', order: 3,
     title: '头面（头痛、头晕、眼睛、气色）',
     // 原来是「头和身子怎么样——头痛、头晕、身上酸重，或者手脚发麻无力、气色变差？」：
     // 一句话里塞了头、身子、手脚、气色四码事，病人没法答是/否。这里拆成两个系统。
     ask: '头或脸有没有不对劲——头痛、头晕、眼睛不舒服，或者脸色变差？',
-    groups: ['head_pain_any', 'dizziness_any', 'eye_any', 'complexion_any'],
-    extra: ['er_ming']
+    groups: ['头部疼痛（头、颈）', '头晕', '眼睛异常', '面色或肤色异常'],
+    extra: ['耳鸣']
   },
   {
-    name: 'sys_body', order: 4,
+    name: '身体四肢（酸痛、麻木、乏力、抽筋、消瘦）', order: 4,
     title: '身体四肢（酸痛、麻木、乏力、抽筋、消瘦）',
     ask: '身体和手脚有没有不对劲——酸痛发沉、发麻没劲、抽筋，或者人明显变瘦？',
-    groups: ['body_pain_any', 'limb_any', 'lowback_any',
-      'energy_any', 'emaciation_any', 'spasm_any']
+    groups: ['身体四肢疼痛（头颈以下）', '肢体活动异常', '腰腿不适',
+      '乏力或身重', '形体衰退（消瘦、脱发、白发）', '抽筋痉挛（肌肉不自主动）']
   },
   {
-    name: 'sys_diet', order: 5,
+    name: '饮食（胃口、口渴、口味）', order: 5,
     title: '饮食（胃口、口渴、口味）',
     ask: '吃喝有没有不对劲——吃不下、特别想吃、口渴，或者嘴里发苦发酸？',
-    groups: ['appetite_any', 'thirst_any', 'taste_any'],
+    groups: ['食欲异常', '口渴（想喝水）', '口中味觉异常'],
     // 口干只想漱口不想咽是瘀血特异表现，故意不进口渴族；喜冷饮是饮食偏好。
     // 两者都属「饮食」这一问，用 extra 挂上，答「没有」时能一起判否。
-    extra: ['thirst_rinse_only', 'cold_drink_desire']
+    extra: ['口干只想漱口不想咽', '喜冷饮或吃冰']
   },
   {
-    name: 'sys_chest_abdomen', order: 6,
+    name: '胸腹（胸闷、腹痛、呕吐）', order: 6,
     title: '胸腹（胸闷、腹痛、呕吐）',
     ask: '胸口或肚子有没有不对劲——胀、痛、恶心想吐、心慌、打嗝？',
-    groups: ['hypochondrium_any', 'abdomen_any', 'palpitation_any',
-      'vomit_any', 'belch_any', 'mass_any'],
-    extra: ['nausea', 'qi_surge', 'xiazhui']
+    groups: ['胸胁（胸口和两侧肋骨下）不舒服', '腹部（肚子）不舒服', '心慌心悸',
+      '呕吐（胃里的东西经口吐出来）', '嗳气打嗝（胃里的气从嘴里出来）', '包块或肿块'],
+    extra: ['恶心（想吐但没吐）', '气上冲', '下坠']
   },
   {
-    name: 'sys_bowel', order: 7,
+    name: '大便', order: 7,
     title: '大便',
     ask: '大便有没有不对劲——干硬、稀溏、次数多、带血，还是发黑？',
-    groups: ['stool_any', 'diarrhea_any']
+    groups: ['大便异常', '下利（大便稀薄、次数多）']
   },
   {
-    name: 'sys_urine', order: 8,
+    name: '小便', order: 8,
     title: '小便',
     ask: '小便有没有不对劲——次数多、尿不出、颜色很深，或者带血？',
-    groups: ['urination_any']
+    groups: ['小便异常']
   },
   {
-    name: 'sys_resp', order: 9,
+    name: '呼吸咽喉（咳嗽、气喘、咽）', order: 9,
     title: '呼吸咽喉（咳嗽、气喘、咽）',
     ask: '呼吸或嗓子有没有不对劲——咳嗽、气喘、痰多、咽痛咽干？',
-    groups: ['cough_any', 'dyspnea_any', 'mouth_throat_any']
+    groups: ['咳嗽', '喘（呼吸急迫、接不上气）', '口咽部不适']
   },
   {
-    name: 'sys_sleep', order: 10,
+    name: '睡眠', order: 10,
     title: '睡眠',
     ask: '睡觉有没有不对劲——睡不着、容易醒、睡得浅、多梦，还是白天老想睡？',
-    groups: ['sleep_any']
+    groups: ['睡眠异常']
   },
   {
-    name: 'sys_mental', order: 11,
+    name: '情绪神志', order: 11,
     title: '情绪神志',
     ask: '情绪或神志有没有不对劲——烦躁坐不住、想哭，或者说胡话发狂？',
-    groups: ['mental_any']
+    groups: ['神志情绪异常']
   },
   {
-    name: 'sys_skin_water', order: 12,
+    name: '皮肤与水肿', order: 12,
     title: '皮肤与水肿',
     ask: '皮肤或身上有没有肿——痒、起疹、干燥，或者脸、手脚肿起来？',
-    groups: ['skin_any', 'edema_any']
+    groups: ['皮肤异常', '水肿（身上肿起来）']
   },
   {
-    name: 'sys_gyneco', order: 13,
+    name: '妇科或生殖', order: 13,
     title: '妇科/生殖',
     ask: '月经、白带或下阴生殖方面有没有异常？（不相关就说没有）',
-    groups: ['gyneco_any', 'reproductive_state_any']
+    groups: ['妇科或生殖方面异常', '孕产状态']
   }
 ]
 

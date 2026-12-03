@@ -46,7 +46,7 @@ whenToUse: 当用户贴出一段医案/病例/古籍条文（或图片），并�
 node -e "const {loadAll}=require('./core/loader');const {registry,byKind}=loadAll(require('path').join(__dirname,'plugins'));console.log(Object.keys(registry).length, JSON.stringify(Object.fromEntries(Object.entries(byKind).map(([k,v])=>[k,v.length]))))"
 ```
 
-输出形如 `262 {"symptom":123,"pulse":7,"summary":19,"formula":113}`。
+输出形如 `712 {"symptom":280,"symptom_group":49,"pulse":8,"summary":98,"formula":277}`。
 
 ## 1. 四步流水线
 
@@ -106,8 +106,8 @@ node -e "const {loadAll}=require('./core/loader');const {registry}=loadAll(requi
 
 ```js
 needs: [
-  ['no_sweat.yes', 'cold_aversion.yes', 'severe_thirst.no'],   // 三元组1
-  ['no_sweat.yes', 'wind_aversion.yes', 'chuan.yes', 'severe_thirst.no'], // 三元组2
+  ['无汗.yes', '恶寒.yes', '大烦渴.no'],   // 三元组1
+  ['无汗.yes', '恶风.yes', '喘.yes', '大烦渴.no'], // 三元组2
 ]
 ```
 
@@ -116,7 +116,7 @@ needs: [
 ```json
 {
   "updated": [
-    { "name": "mahuang_tang", "needs": [["no_sweat.yes","cold_aversion.yes","severe_thirst.no"]] }
+    { "name": "麻黄汤", "needs": [["无汗.yes","恶寒.yes","大烦渴.no"]] }
   ],
   "created": [
     { "name": "new_formula_x", "title": "某方", "kind": "formula",
@@ -135,7 +135,7 @@ needs: [
 3. **但**：只要有**任意一条**路径被某个条件**明确否定**（要求 yes 而实际 no，或反之），整个节点直接 `no` —— 即使别的路径只是「还不知道」。这叫 **⚠ 路径冲突**，是三元组最常见的事故源；
 
    **由此得出一条硬规矩**：多路径节点的各条路径之间，**绝不能出现同一个节点的 yes/no 互斥**。
-   反例（痉病踩过）：①`no_sweat.yes+…` ②`sweat.yes+…` → 病人一说「没汗」，②被否死，整个证候判 no，
+   反例（痉病踩过）：①`无汗.yes+…` ②`汗出.yes+…` → 病人一说「没汗」，②被否死，整个证候判 no，
    哪怕①的条件全都满足。互斥的分流条件（有汗/无汗）应当放进**另一个更具体的节点**（如刚痉/柔痉），
    而不是同一个节点的不同路径里。
 4. **空路径 `[[]]` 会永远成立**，所有写入接口都拒绝它；
@@ -145,9 +145,8 @@ needs: [
 ## 3. 质检（每次整理完必须跑）
 
 ```powershell
-node test-negate.js          # 阴性表述不被误判成阳性（30 项）
-node test-mvp.js             # 引擎回归
-node dev\selftest.js         # 插件解析/回写字节级一致（557 项）
+node test-negate.js          # 阴性表述不被误判成阳性（31 项）
+node dev\selftest.js         # 插件解析/回写字节级一致（1525 项）
 node platform\checkui.js     # 平台前端静态体检
 ```
 
@@ -164,10 +163,10 @@ node platform\checkui.js     # 平台前端静态体检
 
 1. **舌脉基本不参与判定**：`plugins/pulses/` 里只有 7 个脉象节点，绝大多数方剂 `needs` 不引用它们。
    医案里的「脉浮紧」「舌淡红苔薄白」**先记录在医案表里，不要硬塞进 needs**，否则等于给方剂加了一条谁都满足不了的条件。
-   想让它参与，得先补脉象节点 + 明确哪些方剂依赖脉（历史上刻意没做，见 `mahuang_tang.js` 注释）。
-2. **路径偏松的既有条目**：例如 `xiaoqinglong_tang` 第三条路径是「咳 + 无汗」，任何感冒咳嗽无汗的人都会点亮它。
+   想让它参与，得先补脉象节点 + 明确哪些方剂依赖脉（历史上刻意没做，见 `麻黄汤.js` 注释）。
+2. **路径偏松的既有条目**：例如 `小青龙汤` 第三条路径是「咳 + 无汗」，任何感冒咳嗽无汗的人都会点亮它。
    整理同类方剂时**不要照抄这种松路径**；遇到旧的松路径可以在输出里单列「建议收紧」。
-3. **缺「状态类」节点**：医案常写「体力尚可/精神好/纳寐可」这类整体状态，现在只有 `tili_cha`（体力很差）。
+3. **缺「状态类」节点**：医案常写「体力尚可/精神好/纳寐可」这类整体状态，现在只有 `体力很差`（体力很差）。
    阴性写不出来就只能靠 `xxx.no` 的近似词，遇到这种情况标 NEW 并建议补节点。
 
 ## 5. 新建节点模板
@@ -221,10 +220,10 @@ module.exports = {
 
 ```json
 { "sources": { "shanghanlun": { "label": "伤寒论原方", "author": "张仲景", "dynasty": "东汉" } },
-  "nodes":   { "mahuang_tang": { "source": "shanghanlun", "refs": ["35"], "by": "system:shanghanlun" } } }
+  "nodes":   { "麻黄汤": { "source": "shanghanlun", "refs": ["35"], "by": "system:shanghanlun" } } }
 ```
 
-- 批量标注现有条文：`node tools/annotate-shanghanlun.js --write`（条号从插件注释「第X条」自动提取）
+- 新增条文时在画布上填「出处」即可（平台画布右下角「溯源」→ 备注）；批量补标注的旧脚本已随 `tools/` 一起删除
 - 新增条文时**必须**同时补一条 provenance，否则开发端显示「条文来源：未标注」
 - 两层归属互补：provenance 管「出自哪本书哪一条」，平台的 `attributions` 表管「是谁改的哪个字段」
 
@@ -246,17 +245,16 @@ module.exports = {
 
 **逐条过、逐条审**，绝不批量静默入库。
 
+原文和切好的条文都在 `data/texts/`（`金匮要略-条文.json` / `伤寒论-条文.json`），直接读 JSON 即可：
+
 ```powershell
-node tools\jingui-extract.js             # 概览：25 篇 / 721 条
-node tools\jingui-extract.js --chapter 2 # 第二篇逐条列表（简体 + id）
-node tools\jingui-extract.js --write     # 写 data/texts/金匮要略-条文.json
+node -e "const j=require('./data/texts/金匮要略-条文.json');const ks=Object.keys(j);console.log(ks.length,'篇');for(const k of ks)console.log(k,j[k].length||'')"
 ```
 
 四条硬约束（2026-11 用户定）：
 
-1. **只出简体**：wikisource 原文繁体，引擎 trigger 全简体。抽取脚本按 `data/texts/繁简对照.json`
-   自动转换，尾随报告「原文里出现、对照表没有、简体语料也没有」的字——是繁体就补进表里，
-   本来就是同一个字（之/者/不/曰/枚）的忽略。**不要把繁体原文给用户看，他只要简体。**
+1. **只出简体**：wikisource 原文繁体，引擎 trigger 全简体。`data/texts/繁简对照.json` 是转换表；
+   繁体原文只留在 `data/texts/`，**不要把繁体给用户看，他只要简体。**
 2. **编号用能检索到的**：内部 id `金匮2.7`（篇号.篇内行序），对外引用一律用 **篇名 + 条文首句**，
    例如「金匮要略·痉湿暍病脉证并治第二 · 太阳病，发热无汗，反恶寒者」。不要冒充教材条号。
 3. **脉象先不做**：`plugins/pulses/` 不再扩，脉象条件不写进 needs。条文的判断只落在
@@ -265,7 +263,7 @@ node tools\jingui-extract.js --write     # 写 data/texts/金匮要略-条文.js
 4. **审核闸门 + 必查重**：提案先写 `data/review/金匮要略-批N.md`，**用户确认前不得写入 plugins/**，
    每批 3~5 条。每个准备新建的节点都必须先跑：
    ```powershell
-   node tools\find-node.js 口噤 背反张 面赤
+   node -e "const {loadAll}=require('./core/loader');const {registry}=loadAll(require('path').join(__dirname,'plugins'));const kw=['口噤','背反张','面赤'];for(const n of Object.keys(registry)){const t=(registry[n].title||'')+(registry[n].trigger?registry[n].trigger.toString():'');if(kw.some(k=>t.includes(k)))console.log(n,'|',registry[n].title)}"
    ```
    库里有语义等价的就复用；语义不等价的（如「面赤」vs「里寒外热(面赤)」）要在提案里
    写明为什么不复用，并检查**触发词是否撞车**（撞车就必须从旧节点里摘掉那个词）。
@@ -282,17 +280,17 @@ node tools\jingui-extract.js --write     # 写 data/texts/金匮要略-条文.js
 
 结构化：阳性 = 恶寒/发热/体痛/无汗/咳嗽；阴性 = 无腹泻、体力尚可；舌脉 = 舌淡红苔薄白、脉浮紧。
 
-映射：恶寒→`cold_aversion`、发热→`fever`、体痛→`body_pain`、无汗→`no_sweat`、咳→`cough`、
-无腹泻→`diarrhea.no`、脉浮→`floating_pulse`、脉紧→`tight_pulse`。
+映射：恶寒→`恶寒`、发热→`发热`、体痛→`体痛`、无汗→`无汗`、咳→`咳`、
+无腹泻→`下利.no`、脉浮→`脉浮`、脉紧→`脉紧`。
 
 三元组（麻黄汤）：
 
 ```
-1. no_sweat.yes + cold_aversion.yes + severe_thirst.no
-2. no_sweat.yes + wind_aversion.yes + severe_thirst.no
-3. no_sweat.yes + wind_aversion.yes + chuan.yes + severe_thirst.no
+1. 无汗.yes + 恶寒.yes + 大烦渴.no
+2. 无汗.yes + 恶风.yes + 大烦渴.no
+3. 无汗.yes + 恶风.yes + 喘.yes + 大烦渴.no
 ```
 
-引擎实跑结果（`node run-case.js "<医案>" -f mahuang_tang`）：`下利=no`（「无腹泻」被正确识别）、`葛根汤` 不再被误点亮、
-`桂枝汤=no`（无汗挡掉）、`麻黄汤` 三条路径都还差 `severe_thirst.no`（医案没提口渴）→ 仍需反问「是不是不渴」。
+引擎实跑结果（`node run-case.js "<医案>" -f 麻黄汤`）：`下利=no`（「无腹泻」被正确识别）、`葛根汤` 不再被误点亮、
+`桂枝汤=no`（无汗挡掉）、`麻黄汤` 三条路径都还差 `大烦渴.no`（医案没提口渴）→ 仍需反问「是不是不渴」。
 **结论：这条医案本身不写「不渴」，就不该硬判麻黄汤——这正是三元组里阴性条件必须来自原文的原因。**

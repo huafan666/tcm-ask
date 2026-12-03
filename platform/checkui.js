@@ -108,75 +108,19 @@ else if (!read(path.join(PUBLIC, 'js', 'canvas-bridge.js')).includes("'/canvas/j
 }
 console.log('  完成')
 
-// ---------- 6) 机制网（管理员专属的因果事件画布）----------
-console.log('\n[6] 机制网 /mech/')
+// ---------- 6) 机制网：已下线，确认没留下半截引用 ----------
+console.log('\n[6] 机制网（已下线）')
 {
   const DEV_PUBLIC = path.join(__dirname, '..', 'dev', 'public')
-  const MECH_HTML = path.join(DEV_PUBLIC, 'mech.html')
-  const MECH_JS = path.join(DEV_PUBLIC, 'js', 'mech.js')
-
-  if (!serverSrc.includes("'/mech'")) err('server.js 里没有 /mech 路由')
-  if (!serverSrc.includes('MECH_FILES')) err('server.js 里没有 MECH_FILES 白名单（会让人顺着 /mech/ 读到插件画布的 js）')
-
-  // 白名单里每个文件都得真的存在
-  const block = /const MECH_FILES = \{([\s\S]*?)\}/.exec(serverSrc)
-  if (!block) err('读不到 MECH_FILES 定义')
-  else {
-    const pairs = [...block[1].matchAll(/'([^']*)'\s*:\s*'([^']+)'/g)]
-    if (!pairs.length) err('MECH_FILES 是空的')
-    for (const [, , target] of pairs) {
-      if (!fs.existsSync(path.join(DEV_PUBLIC, target))) err(`MECH_FILES 指向了不存在的 ${target}`)
-    }
-    console.log(`  白名单 ${pairs.length} 个文件`)
+  for (const f of ['mech.html', 'js/mech.js', 'js/mech-sim.js']) {
+    if (fs.existsSync(path.join(DEV_PUBLIC, f))) err(`机制网已下线，但 dev/public/${f} 还在`)
   }
-
-  // 页面和脚本必须存在
-  if (!fs.existsSync(MECH_HTML)) err('缺少 dev/public/mech.html')
-  if (!fs.existsSync(MECH_JS)) err('缺少 dev/public/js/mech.js')
-
-  // 只给管理员：页面守卫 + 四个接口的 auth
-  const guard = serverSrc.slice(serverSrc.indexOf("'/mech'"), serverSrc.indexOf("'/mech'") + 700)
-  if (!/user\.role !== 'admin'/.test(guard)) err('/mech 页面没有「只允许管理员」的守卫')
-  for (const p of ['/api/mech/load', '/api/mech/example', '/api/mech/refs', '/api/mech/save']) {
-    const i = serverSrc.indexOf(`'${p}'`)
-    if (i < 0) { err(`缺少接口 ${p}`); continue }
-    // 取这条路由的整段源码（到下一个 add( 为止），再找 auth
-    const next = serverSrc.indexOf('\nadd(', i)
-    const near = serverSrc.slice(i, next < 0 ? i + 2000 : next)
-    if (!/auth: 'admin'/.test(near)) err(`接口 ${p} 没有 auth: 'admin'`)
+  for (const p of ['/api/mech/', "'/mech'", 'MECH_FILES']) {
+    if (serverSrc.includes(p)) err(`server.js 里还残留机制网代码：${p}`)
   }
-
-  // mech.js 用到的 id 必须在 mech.html 里（弹窗里动态生成的单独放行）
-  if (fs.existsSync(MECH_HTML) && fs.existsSync(MECH_JS)) {
-    const html = read(MECH_HTML)
-    const js = read(MECH_JS)
-
-    // mech.js 里 import 的每个相对模块，都必须在白名单里，否则平台上会 404
-    for (const m of js.matchAll(/from\s+'(\.\/[^']+)'/g)) {
-      const rel = 'js/' + m[1].replace(/^\.\//, '')
-      if (!block || !block[1].includes("'" + rel + "'")) {
-        err(`mech.js import 了 ${m[1]}，但 MECH_FILES 没放行 ${rel}（平台上会 404 → 画布白屏）`)
-      }
-    }
-
-    const dynamicOk = new Set([
-      'mn-title', 'mn-states', 'mn-kinds',      // 新建节点弹窗
-      'sim-inject-node', 'sim-inject-state'     // 推演面板（renderSim 里动态生成）
-    ])
-    const ids = new Set()
-    for (const m of js.matchAll(/getElementById\('([A-Za-z0-9_-]+)'\)/g)) ids.add(m[1])
-    for (const m of js.matchAll(/\$\('([A-Za-z0-9_-]+)'\)/g)) ids.add(m[1])
-    let checked = 0
-    for (const id of ids) {
-      if (dynamicOk.has(id)) continue
-      checked++
-      if (!html.includes('id="' + id + '"')) err(`mech.js 用到了 #${id}，但 mech.html 里没有`)
-    }
-    console.log(`  检查了 ${checked} 个 id`)
-    if (!js.includes("startsWith('/mech')") && !js.includes("indexOf('/mech')")) {
-      note('mech.js 没有识别平台路径（顶栏的返回按钮可能指错地方）')
-    }
-  }
+  if (fs.existsSync(path.join(__dirname, '..', 'data', 'mechanism'))) err('data/mechanism/ 还在')
+  if (read(path.join(PUBLIC, 'js', 'shell.js')).includes('/mech')) err('导航里还挂着机制网入口')
+  console.log('  已清理干净')
 }
 
 console.log('\n============================================')

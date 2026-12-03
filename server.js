@@ -1,6 +1,7 @@
 // server.js
-// 本地中医辨证 Web 服务器：起 HTTP 服务，提供聊天前端 + 辨证 API。
-// 双击 start.bat → node server.js → 自动打开浏览器。
+// 独立问诊 Web 服务器（127.0.0.1:3088）：起 HTTP 服务，提供聊天前端 + 辨证 API。
+// 平台的 /consult 已经覆盖了同样的功能，这一份只留作调试：
+//   node server.js → 打开 http://127.0.0.1:3088
 const http = require('http')
 const fs = require('fs')
 const path = require('path')

@@ -191,13 +191,13 @@ const url = f => 'file:///' + path.join(__dirname, 'public', 'js', f).replace(/\
   // ---- 2. 检视器渲染（各类节点）----
   const inspHost = stubEl('tab-inspect')
   const cases = [
-    ['fever', '症状（有触发词）'],
-    ['cold_aversion', '症状（有 negate）'],
-    ['floating_pulse', '脉象'],
-    ['solar_windstrike', '证候（多路径 OR）'],
-    ['gegen_tang', '方剂（多路径 + 数组内注释）'],
-    ['mahuang_tang', '方剂（3 条路径）'],
-    ['baihu_jia_renshen', '方剂（.no 条件 + 禁忌）']
+    ['发热', '症状（有触发词）'],
+    ['恶寒', '症状（有 negate）'],
+    ['脉浮', '脉象'],
+    ['太阳中风', '证候（多路径 OR）'],
+    ['葛根汤', '方剂（多路径 + 数组内注释）'],
+    ['麻黄汤', '方剂（3 条路径）'],
+    ['白虎加人参汤', '方剂（.no 条件 + 禁忌）']
   ]
   for (const [name, label] of cases) {
     ok(`检视器渲染：${label}（${name}）`, () => {
@@ -216,15 +216,15 @@ const url = f => 'file:///' + path.join(__dirname, 'public', 'js', f).replace(/\
   })
 
   // ---- 3. 带模拟结果的渲染 ----
-  const sim = graph.simulate({ no_sweat: 'yes', wind_aversion: 'yes', severe_thirst: 'no', fever: 'yes' })
+  const sim = graph.simulate({ '无汗': 'yes', '恶风': 'yes', '大烦渴': 'no', '发热': 'yes' })
   ok('检视器在「有模拟结果」时渲染', () => {
     store.S.sim = sim
-    store.S.sel = new Set(['mahuang_tang'])
+    store.S.sel = new Set(['麻黄汤'])
     inspector.renderInspector(inspHost)
     if (!inspHost.innerHTML) throw new Error('空')
   })
   ok('连线检视器渲染', () => {
-    const edge = { from: 'mahuang_tang', to: 'no_sweat', path: 0, cond: 0 }
+    const edge = { from: '麻黄汤', to: '无汗', path: 0, cond: 0 }
     if (inspector.renderEdgeInspector) inspector.renderEdgeInspector(inspHost, edge)
     else throw new Error('没有导出 renderEdgeInspector')
   })
@@ -241,12 +241,12 @@ const url = f => 'file:///' + path.join(__dirname, 'public', 'js', f).replace(/\
   })
   ok('模拟面板：有结果时渲染', () => {
     store.S.sim = sim
-    store.S.simInput = { no_sweat: 'yes', wind_aversion: 'yes', severe_thirst: 'no' }
+    store.S.simInput = { '无汗': 'yes', '恶风': 'yes', '大烦渴': 'no' }
     panels.renderSimPanel(simHost)
     if (!simHost.innerHTML) throw new Error('空')
   })
   ok('模拟面板：含路径冲突时渲染', () => {
-    store.S.sim = graph.simulate({ taiyang_disease: 'no', fever: 'yes', sweat: 'yes' })
+    store.S.sim = graph.simulate({ '太阳之为病': 'no', '发热': 'yes', '汗出': 'yes' })
     panels.renderSimPanel(simHost)
     const html = simHost.innerHTML
     if (!/冲突/.test(html)) throw new Error('未在界面上出现「冲突」字样（冲突数=' + (store.S.sim.conflicts || []).length + '）')
@@ -258,13 +258,13 @@ const url = f => 'file:///' + path.join(__dirname, 'public', 'js', f).replace(/\
     if (!chainHost.innerHTML) throw new Error('空')
   })
   ok('条文反向面板：渲染风温病（数组内注释的节点）', async () => {
-    store.S.sel = new Set(['wind_warm_disease'])
+    store.S.sel = new Set(['风温病'])
     panels.renderChainPanel(chainHost)
     await new Promise(r => setTimeout(r, 300))
     if (!chainHost.innerHTML) throw new Error('空')
   })
 
-  const walk = graph.walkthrough({ truth: { no_sweat: 'yes', wind_aversion: 'yes', severe_thirst: 'no' }, maxSteps: 12 })
+  const walk = graph.walkthrough({ truth: { '无汗': 'yes', '恶风': 'yes', '大烦渴': 'no' }, maxSteps: 12 })
   ok('问诊回放面板：渲染回放结果', async () => {
     store.S.walk = walk
     panels.renderWalkPanel(walkHost)
@@ -274,35 +274,35 @@ const url = f => 'file:///' + path.join(__dirname, 'public', 'js', f).replace(/\
 
   // ---- 5. 编辑操作后仍能渲染 ----
   ok('编辑：加触发关键词', () => {
-    store.update('fever', { trigger: ['发热', '发烧', '浑身发烫'] })
-    if (store.node('fever').trigger.length !== 3) throw new Error('没生效')
+    store.update('发热', { trigger: ['发热', '发烧', '浑身发烫'] })
+    if (store.node('发热').trigger.length !== 3) throw new Error('没生效')
     inspector.renderInspector(inspHost)
   })
   ok('编辑：给方剂加一条新路径并加条件', () => {
-    const before = store.node('baihu_jia_renshen').needs.length
+    const before = store.node('白虎加人参汤').needs.length
     // 约定：pathIndex === 当前路径数 表示「追加一条新路径」
-    store.addCondition('baihu_jia_renshen', 'fever', 'yes', before)
-    if (store.node('baihu_jia_renshen').needs.length !== before + 1) throw new Error('新路径没加上')
+    store.addCondition('白虎加人参汤', '发热', 'yes', before)
+    if (store.node('白虎加人参汤').needs.length !== before + 1) throw new Error('新路径没加上')
     inspector.renderInspector(inspHost)
   })
   ok('编辑：重复点「新增路径」不会堆积空路径', () => {
-    const n = store.node('baihu_jia_renshen')
-    store.addPath('baihu_jia_renshen')
-    store.addPath('baihu_jia_renshen')
-    const empties = store.node('baihu_jia_renshen').needs.filter(p => p.length === 0).length
+    const n = store.node('白虎加人参汤')
+    store.addPath('白虎加人参汤')
+    store.addPath('白虎加人参汤')
+    const empties = store.node('白虎加人参汤').needs.filter(p => p.length === 0).length
     if (empties > 1) throw new Error('空路径堆积了：' + empties + ' 条')
   })
   ok('编辑：切换极性', () => {
-    store.setPolarity('baihu_jia_renshen', 0, 0, 'no')
-    if (store.node('baihu_jia_renshen').needs[0][0].pol !== 'no') throw new Error('极性没变')
+    store.setPolarity('白虎加人参汤', 0, 0, 'no')
+    if (store.node('白虎加人参汤').needs[0][0].pol !== 'no') throw new Error('极性没变')
     inspector.renderInspector(inspHost)
   })
   ok('编辑：删除条件', () => {
-    store.removeCondition('baihu_jia_renshen', 0, 0)
+    store.removeCondition('白虎加人参汤', 0, 0)
     inspector.renderInspector(inspHost)
   })
   ok('编辑：改名（引用同步）', () => {
-    store.renameNode('fever', 'fever_tmp')
+    store.renameNode('发热', 'fever_tmp')
     if (!store.node('fever_tmp')) throw new Error('改名失败')
     const users = store.allNodes().filter(n => n.needs.some(p => p.some(c => c.ref === 'fever_tmp')))
     if (!users.length) throw new Error('引用没同步到新名字')
@@ -316,7 +316,7 @@ const url = f => 'file:///' + path.join(__dirname, 'public', 'js', f).replace(/\
 
   // ---- 6. 保存载荷真实可用 ----
   ok('服务端会拒绝空路径（空路径在引擎里等于永真，必须拦住）', () => {
-    const bad = graph.previewSave({ updated: [{ name: 'fever', needs: [[{ ref: 'cold_aversion', pol: 'yes' }], []] }] })
+    const bad = graph.previewSave({ updated: [{ name: '发热', needs: [[{ ref: '恶寒', pol: 'yes' }], []] }] })
     if (bad.ok) throw new Error('空路径竟然通过了校验')
     if (!/为空/.test((bad.errors || []).join(''))) throw new Error('错误信息没点明是空路径：' + (bad.errors || []).join('；'))
   })
@@ -324,10 +324,10 @@ const url = f => 'file:///' + path.join(__dirname, 'public', 'js', f).replace(/\
   ok('保存载荷能被服务端接受（dryRun，不写盘）', async () => {
     // 上一步「重复点新增路径」按设计会留下一条空路径（服务端会拒绝），
     // 这里先删掉它，确保本项测的是「合法改动」这条主路径
-    const baihu = store.node('baihu_jia_renshen')
+    const baihu = store.node('白虎加人参汤')
     if (baihu) {
       for (let i = baihu.needs.length - 1; i >= 0; i--) {
-        if (!baihu.needs[i].length) store.removePath('baihu_jia_renshen', i)
+        if (!baihu.needs[i].length) store.removePath('白虎加人参汤', i)
       }
     }
     const payload = store.buildPayload()
@@ -343,7 +343,7 @@ const url = f => 'file:///' + path.join(__dirname, 'public', 'js', f).replace(/\
     let n = 0
     while (store.undo()) { n++; if (n > 200) break }
     const names = store.allNodes().map(x => x.name)
-    if (!names.includes('fever')) throw new Error('fever 没回来')
+    if (!names.includes('发热')) throw new Error('fever 没回来')
     if (store.dirtyNames().length !== 0) throw new Error('仍有脏改动：' + store.dirtyNames().join(','))
   })
 
@@ -400,7 +400,7 @@ const url = f => 'file:///' + path.join(__dirname, 'public', 'js', f).replace(/\
   })
 
   ok('选中方剂后，画布上出现「路径一览」并写出具体症状中文名', async () => {
-    store.S.sel = new Set(['mahuang_tang'])
+    store.S.sel = new Set(['麻黄汤'])
     store.S.sim = null
     canvas.render()
     await new Promise(r => setTimeout(r, 60))   // render 内部走 requestAnimationFrame
@@ -419,8 +419,8 @@ const url = f => 'file:///' + path.join(__dirname, 'public', 'js', f).replace(/\
   })
 
   ok('检视器「还缺 N 项」写出具体症状名（不再是光秃秃的数字）', () => {
-    store.S.sim = graph.simulate({ no_sweat: 'yes', wind_aversion: 'yes', severe_thirst: 'no' })
-    store.S.sel = new Set(['mahuang_tang'])
+    store.S.sim = graph.simulate({ '无汗': 'yes', '恶风': 'yes', '大烦渴': 'no' })
+    store.S.sel = new Set(['麻黄汤'])
     inspector.renderInspector(inspHost)
     const html = inspHost.innerHTML
     if (!/还缺 [^<（]{2,} 待确认/.test(html)) {
@@ -429,7 +429,7 @@ const url = f => 'file:///' + path.join(__dirname, 'public', 'js', f).replace(/\
   })
 
   ok('被阻断的方剂列出全部卡死它的条件', () => {
-    const sim = graph.simulate({ auto_sweat: 'yes', no_sweat: 'no' })
+    const sim = graph.simulate({ '自汗出': 'yes', '无汗': 'no' })
     store.S.sim = sim
     panels.renderSimPanel(simHost)
     if (!/被 [^<]*无汗[^<]*阻断/.test(simHost.innerHTML)) {

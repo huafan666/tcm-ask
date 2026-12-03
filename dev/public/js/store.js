@@ -69,7 +69,7 @@ export function loadGraph(data) {
   for (const n of data.nodes) {
     const node = {
       name: n.name,
-      title: n.title,
+      title: n.title || n.name,
       kind: n.kind,
       dir: n.dir,
       file: n.file,
@@ -91,7 +91,7 @@ export function loadGraph(data) {
       needsBaseline: null,
       created: false,
       orig: {
-        name: n.name, title: n.title, kind: n.kind,
+        name: n.name, kind: n.kind,
         trigger: clone(n.trigger || []), negate: clone(n.negate || []),
         ask: n.ask || '', needs: clone(n.needs || []),
         contraindications: clone(n.contraindications || [])
@@ -161,7 +161,6 @@ export function diffOf(n) {
   if (n.created) return null
   const o = n.orig
   const d = {}
-  if (n.title !== o.title) d.title = n.title
   if (n.kind !== o.kind) d.kind = n.kind
   if ((n.ask || '') !== (o.ask || '')) d.ask = n.ask || null
   if (!arrEq(n.trigger, o.trigger)) d.trigger = n.trigger
@@ -192,8 +191,26 @@ export function dirtyNames() {
   return S.order.filter(n => S.nodes.has(n) && isDirty(n))
 }
 
+/**
+ * 待保存改动的完整口径：字段改动 + 新建 + 删除 + 布局。
+ * 以前只算「还留在画布上的节点」，于是「只删了一个节点」会被当成 0 处改动：
+ * 徽标不亮、点「重新载入」不弹确认、关窗口也不拦 —— 删除就这么静默丢了，节点又回来了。
+ */
+export function pendingChanges() {
+  const edited = dirtyNames().length
+  const deleted = S.deleted.size
+  const count = edited + deleted
+  let label = ''
+  if (edited && deleted) label = `${edited} 处改动 · ${deleted} 处删除`
+  else if (edited) label = `${edited} 处改动`
+  else if (deleted) label = `${deleted} 处删除`
+  else if (S.layoutDirty) label = '布局已变'
+  return { count, edited, deleted, layout: !!S.layoutDirty, label }
+}
+
 export function recomputeDirty() {
-  const n = dirtyNames().length
+  const p = pendingChanges()
+  const n = p.count || (p.layout ? 1 : 0)
   emit('dirty', n)
   return n
 }
@@ -234,7 +251,7 @@ export function mkNode(spec) {
   const name = spec.name
   const node = {
     name,
-    title: spec.title,
+    title: name,   // 兼容展示层：title 恒等于 name（title 字段已废弃）
     kind: spec.kind,
     dir: S.dirs[spec.kind] || 'symptoms',
     file: name + '.js',
@@ -276,6 +293,7 @@ export function renameNode(from, to) {
   if (!n || S.nodes.has(to)) return false
   snap()
   n.name = to
+  n.title = to
   n.file = to + '.js'
   if (!n.created && !n.renamedFrom) n.renamedFrom = from
   // 移动键
@@ -429,7 +447,7 @@ export function buildPayload() {
   for (const n of allNodes()) {
     if (n.created) {
       created.push({
-        name: n.name, title: n.title, kind: n.kind,
+        name: n.name, kind: n.kind,
         trigger: n.trigger, negate: n.negate, ask: n.ask || null,
         needs: n.needs, contraindications: n.contraindications
       })
@@ -449,5 +467,33 @@ export function buildPayload() {
 }
 
 export function hasChanges() {
-  return dirtyNames().length > 0
+  const p = pendingChanges()
+  return p.count > 0 || p.layout
+}
+
+/**
+ * 保存成功（或医生提交审核）后把「当前模型」当成新基准：
+ * 清掉 created / deleted / renamedFrom / needsBaseline，否则删除会留在 deleted 集合里，
+ * 下次保存又把它当一次删除提交（报「删除失败：节点不存在」）。
+ */
+export function markSaved() {
+  for (const n of allNodes()) {
+    n.orig = {
+      name: n.name, kind: n.kind,
+      trigger: clone(n.trigger), negate: clone(n.negate),
+      ask: n.ask || '', needs: clone(n.needs),
+      contraindications: clone(n.contraindications)
+    }
+    n.created = false
+    n.renamedFrom = null
+    n.needsBaseline = null
+    n.fileHash = null
+  }
+  S.created = new Set()
+  S.deleted = new Set()
+  S.layoutDirty = false
+  S.undo = []
+  S.redo = []
+  recomputeDirty()
+  emit('model-changed')
 }

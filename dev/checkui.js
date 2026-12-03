@@ -13,12 +13,11 @@ const path = require('node:path')
 
 const JS_DIR = path.join(__dirname, 'public', 'js')
 
-// 开发端现在是多个页面：插件画布 index.html + 因果事件画布 mech.html。
-// getElementById 检查按「所有页面 id 的并集」来做——一个 id 只要在某个页面里
+// 开发端页面：插件画布 index.html（js/app.js 是主控，其余模块被它 import）。
+// getElementById 检查按「所有页面 id 的并集」来做——一个 id 只要在页面里
 // 存在就算通过（同一个 js 模块只服务一个页面，不需要知道是哪个）。
 const PAGES = [
-  { html: 'index.html', js: 'js/app.js' },
-  { html: 'mech.html', js: 'js/mech.js' }
+  { html: 'index.html', js: 'js/app.js' }
 ].map(p => Object.assign({}, p, { abs: path.join(__dirname, 'public', p.html) }))
   .filter(p => fs.existsSync(p.abs))
 

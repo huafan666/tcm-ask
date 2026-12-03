@@ -19,7 +19,6 @@ const path = require('node:path')
 
 const { loadAll } = require('../core/loader')
 const graph = require('../dev/lib/graph')
-const mech = require('../dev/lib/mech')
 const db = require('./db')
 const auth = require('./auth')
 const review = require('./review')
@@ -32,17 +31,6 @@ const PUBLIC_DIR = path.join(__dirname, 'public')
 const CANVAS_DIR = path.join(ROOT, 'dev', 'public')
 const WEB_DIR = path.join(ROOT, 'web')
 const PLUGINS_DIR = path.join(ROOT, 'plugins')
-
-// 管理员专属的「因果事件画布」：页面就是开发端那份 mech.html，
-// 但只放行它用得到的几个文件（别让人顺着 /mech/ 摸到插件画布的 js）
-const MECH_FILES = {
-  '': 'mech.html',
-  'mech.html': 'mech.html',
-  'mech.css': 'mech.css',
-  'style.css': 'style.css',
-  'js/mech.js': 'js/mech.js',
-  'js/mech-sim.js': 'js/mech-sim.js'        // 推演引擎，mech.js 会 import 它
-}
 
 const HOST = process.env.PLATFORM_HOST || '127.0.0.1'
 const PORT = Number(process.env.PLATFORM_PORT || 3095)
@@ -532,51 +520,11 @@ add('DELETE', '/api/posts/:id', ctx => {
 })
 
 // ============================================================
-// 六·五、因果事件画布（机制网）—— 管理员专属
-//   和 plugins/ 的 needs 图是两套东西：needs 图是诊断索引，这张是机制网。
-//   数据落在 data/mechanism/graph.json（进 git、可 diff），
-//   开发端 /mech.html 和平台 /mech/ 读的是同一份文件。
+// 六·五、机制网（因果事件画布）—— 已下线
+//   以前有一套管理员专属的机制网（data/mechanism/graph.json + /mech/ 页面），
+//   和 plugins/ 的 needs 图是两套东西。用不上，2026-12 整体删除。
+//   要找回：git log --diff-filter=D -- data/mechanism 及 dev/public/mech.html。
 // ============================================================
-
-add('GET', '/api/mech/load', () => {
-  const g = mech.load()
-  return Object.assign({ ok: true }, g, {
-    counts: mech.counts(g),
-    examples: mech.listExamples(),
-    file: path.relative(ROOT, mech.GRAPH_FILE).replace(/\\/g, '/')
-  })
-}, { auth: 'admin' })
-
-add('GET', '/api/mech/example', ctx => {
-  const id = ctx.query.get('id')
-  return Object.assign({ ok: true }, mech.loadExample(id))
-}, { auth: 'admin' })
-
-// 机制网要锚在可观测节点上，所以画布需要现有的症状/证候/方剂清单做补全和校验
-add('GET', '/api/mech/refs', () => {
-  const reg = registryState.registry
-  const byKind = registryState.byKind
-  const pick = kinds => kinds
-    .flatMap(k => byKind[k] || [])
-    .map(n => ({ name: n, title: (reg[n] && reg[n].title) || n }))
-    .sort((a, b) => a.name.localeCompare(b.name))
-  return {
-    ok: true,
-    symptoms: pick(['symptom', 'symptom_group', 'pulse']),
-    summaries: pick(['summary']),
-    formulas: pick(['formula'])
-  }
-}, { auth: 'admin' })
-
-add('POST', '/api/mech/save', ctx => {
-  const user = auth.requireRole(ctx.req, ['admin'])
-  const payload = ctx.body || {}
-  const payloadGraph = payload.graph || payload
-  if (!Array.isArray(payloadGraph.nodes) || !Array.isArray(payloadGraph.edges)) {
-    throw new HttpError(400, '画布数据不完整（缺少 nodes / edges）')
-  }
-  return mech.save(payloadGraph, { by: `${user.display_name}（${user.username}）` })
-}, { auth: 'admin' })
 
 // ============================================================
 // 七、首页聚合 & 管理台
@@ -689,24 +637,6 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
-    if (pathname === '/mech' || pathname.startsWith('/mech/')) {
-      const user = auth.userFromReq(req)
-      if (!user || user.role !== 'admin') {
-        res.writeHead(302, { Location: '/login?next=/mech' })
-        return res.end()
-      }
-      // 页面里用的是 ./mech.css、./js/mech.js 这种相对路径，
-      // 所以必须以「带斜杠的目录地址」访问，否则会解析到站点根 → 404
-      if (pathname === '/mech') {
-        res.writeHead(302, { Location: '/mech/' })
-        return res.end()
-      }
-      const rel = pathname.slice('/mech/'.length)
-      const target = MECH_FILES[rel]
-      if (!target) return sendText(res, '未找到: ' + pathname, 404)
-      return sendFile(res, path.join(CANVAS_DIR, target))
-    }
-
     // ---- 条文画布（dev/public，注入平台脚本）----
     // 注意：画布页面里用的是 ./style.css、./js/app.js 这种相对路径，
     // 所以必须以「带斜杠的目录地址」访问；/canvas 不带斜杠时浏览器会解析成
@@ -764,7 +694,6 @@ server.listen(PORT, HOST, () => {
   console.log(`  地址:   http://${HOST}:${PORT}`)
   console.log('---------------------------------------------------------')
   console.log(`  条文库: ${s.total} 个（症状 ${s.symptoms} / 脉象 ${s.pulses} / 证候 ${s.syndromes} / 方剂 ${s.formulas}）`)
-  console.log(`  机制网: http://${HOST}:${PORT}/mech/   （管理员专属，因果事件画布）`)
   console.log(`  数据库: ${db.DB_PATH}`)
   console.log(`  待审:   ${review.pendingCount()} 份条文草稿`)
   console.log('---------------------------------------------------------')
