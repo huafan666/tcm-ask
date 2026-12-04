@@ -6,7 +6,8 @@ module.exports = {
   needs: [
     ['譫语.yes', '喜冷饮或吃冰.yes', '恶寒.no', '气色差或面色不好.no'],
     ['发热.yes', '只发热不发冷.yes', '便秘.yes'],
-    ['躁烦.yes', '呕逆.no', '下利.no', '恶寒.no']
+    ['躁烦.yes', '呕逆.no', '下利.no', '恶寒.no'],
+    ['胃持续的痛.yes']
   ],
   contraindications: ['譫语(里热实)', '调胃缓和通便', '热实内结用']
 }

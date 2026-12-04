@@ -8,6 +8,8 @@
 //   提交载荷时用 needsBaseline 作为比较基准 —— 这样「只因改名产生的引用变化」
 //   不会被当成用户改动而触发整段 needs 重写。
 
+import { BAND, WRAP_PER_COL, ROW_GAP } from './layout.js'
+
 export const S = {
   nodes: new Map(),
   order: [],
@@ -279,12 +281,32 @@ export function addNode(spec) {
   S.nodes.set(n.name, n)
   S.order.push(n.name)
   S.created.add(n.name)
-  const col = { symptom_group: -1, symptom: 0, pulse: 0, summary: 1, formula: 2 }[n.kind] ?? 0
-  if (!S.layout.nodes[n.name]) S.layout.nodes[n.name] = { x: 80 + col * 360, y: 80 + Object.keys(S.layout.nodes).length * 10 }
+  if (!S.layout.nodes[n.name]) S.layout.nodes[n.name] = nextSlot(n.name, n.kind)
   S.sel = new Set([n.name])
   recomputeDirty()
   emit('model-changed')
   return n
+}
+
+/**
+ * 新建节点的落点：放进它所属区域的**最后一列**底部；
+ * 那一列已经排满 WRAP_PER_COL 个，就另起一列（跟自动布局的规则保持一致）。
+ */
+function nextSlot(name, kind) {
+  const band = BAND[kind] != null ? BAND[kind] : 0
+  const same = []
+  for (const [nm, p] of Object.entries(S.layout.nodes)) {
+    if (nm === name) continue
+    const nd = S.nodes.get(nm)
+    if (!nd) continue
+    const b = BAND[nd.kind] != null ? BAND[nd.kind] : 0
+    if (b === band) same.push(p)
+  }
+  if (!same.length) return { x: 80 + band * 3000, y: 90 }   // 这个区域还空着
+  const lastX = Math.max(...same.map(p => p.x))
+  const col = same.filter(p => p.x === lastX)
+  if (col.length >= WRAP_PER_COL) return { x: lastX + 300, y: 90 }
+  return { x: lastX, y: Math.max(...col.map(p => p.y)) + ROW_GAP }
 }
 
 /** 改名：同步更新所有 needs 引用（前端显示层），并把结果记入 needsBaseline */

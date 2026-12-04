@@ -2,7 +2,7 @@ module.exports = {
   name: '腰腿不适',
   kind: 'symptom_group',
   // 症状筛选组（部位）：腰腿不适
-  trigger(text) { return ['腰', '腿酸', '腰腿'].some(k => text.includes(k)) },
+  trigger(text) { return ['腰', '腿酸', '腰腿', '腰腿不舒服', '腰和腿难受'].some(k => text.includes(k)) },
   ask: '是不是腰或者腰腿这一带不舒服——酸、痛、困、发凉？',
   children: ['腰酸', '腰腿酸困', '腰部发冷', '腰痛'],
   contraindications: ['【症状筛选组】只做粗筛，不参与证候/方剂的推理判定', '规则：任一子症状成立 ⇒ 本组成立；某个子症状被否定**不会**把本组判成不成立', '维度：部位｜未归入本组的：腿脚本身的疼痛（归 肢体活动异常）、腰以下的水肿（归水肿）']

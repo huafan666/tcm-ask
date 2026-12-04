@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T09:17:11.399Z",
+  "generatedAt": "2026-12-04T03:19:44.701Z",
   "sources": {
     "shanghanlun": {
       "label": "伤寒论原方",
@@ -898,7 +898,8 @@
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
-      "by": "system:shanghanlun"
+      "by": "张三",
+      "byAt": "2026-12-04"
     },
     "补骨脂": {
       "source": "shanghanlun",
@@ -1305,7 +1306,8 @@
       "refs": [
         "303"
       ],
-      "by": "system:shanghanlun"
+      "by": "张三",
+      "byAt": "2026-12-04"
     },
     "黄连黄芩": {
       "source": "shanghanlun",
@@ -1378,7 +1380,8 @@
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
-      "by": "system:shanghanlun"
+      "by": "张三",
+      "byAt": "2026-12-04"
     },
     "茯苓桂枝白术甘草汤(苓桂术甘汤)": {
       "source": "shanghanlun",
@@ -1527,7 +1530,8 @@
       "refs": [
         "105"
       ],
-      "by": "system:shanghanlun"
+      "by": "张三",
+      "byAt": "2026-12-04"
     },
     "通脉四逆汤": {
       "source": "shanghanlun",
@@ -2147,7 +2151,8 @@
       "refs": [
         "金匮要略·百合病狐惑阴阳毒病脉证并治第三 · 目赤如鸠眼；七、八日，目四眦黑。若能食者，脓已成也，赤小豆当归散主之"
       ],
-      "by": "system:jinkui"
+      "by": "张三",
+      "byAt": "2026-12-04"
     },
     "升麻鳖甲汤": {
       "source": "jinkui",
@@ -5052,6 +5057,139 @@
         "302"
       ],
       "by": "system:shanghanlun-batch6"
+    },
+    "中极穴痛": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "太溪穴压痛": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "脸颊痒": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "膀胱结石方剂": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "肾结石方剂": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "双足底痒": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "胃持续的痛": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "喜欢热饮": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "厚朴槐花": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "痔疮有脓": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "小便痛": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "滑石黄檗": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "鼻涕多": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "鼻塞": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "鼻涕倒流": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "覆盆子败龟板": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "耳朵湿": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "肾气不足": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
+    },
+    "肺阳不足": {
+      "source": "manual",
+      "label": "人工录入",
+      "refs": [],
+      "by": "张三",
+      "byAt": "2026-12-04"
     }
   },
   "edges": {}
