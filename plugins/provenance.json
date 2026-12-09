@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T03:19:44.701Z",
+  "generatedAt": "2026-12-09T02:29:48.617Z",
   "sources": {
     "shanghanlun": {
       "label": "伤寒论原方",
@@ -151,12 +151,6 @@
       "refs": [],
       "by": "system:shanghanlun"
     },
-    "喘": {
-      "source": "shanghanlun",
-      "label": "伤寒论原方",
-      "refs": [],
-      "by": "system:shanghanlun"
-    },
     "下利清谷": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
@@ -182,12 +176,6 @@
       "by": "system:shanghanlun"
     },
     "便秘": {
-      "source": "shanghanlun",
-      "label": "伤寒论原方",
-      "refs": [],
-      "by": "system:shanghanlun"
-    },
-    "咳": {
       "source": "shanghanlun",
       "label": "伤寒论原方",
       "refs": [],
@@ -4458,14 +4446,6 @@
       ],
       "by": "system:symptom-group"
     },
-    "下利（大便稀薄、次数多）": {
-      "source": "group",
-      "label": "症状筛选组（动作维度）",
-      "refs": [
-        "汇集：diarrhea、chronic_diarrhea、clear_grain_diarrhea、duck_stool、qi_li"
-      ],
-      "by": "system:symptom-group"
-    },
     "咳嗽": {
       "source": "group",
       "label": "症状筛选组（动作维度）",
@@ -4474,27 +4454,11 @@
       ],
       "by": "system:symptom-group"
     },
-    "喘（呼吸急迫、接不上气）": {
-      "source": "group",
-      "label": "症状筛选组（动作维度）",
-      "refs": [
-        "汇集：chuan、short_breath、orthopnea"
-      ],
-      "by": "system:symptom-group"
-    },
     "嗳气打嗝（胃里的气从嘴里出来）": {
       "source": "group",
       "label": "症状筛选组（动作维度）",
       "refs": [
         "汇集：belching、belch_food_smell、hiccup"
-      ],
-      "by": "system:symptom-group"
-    },
-    "出汗": {
-      "source": "group",
-      "label": "症状筛选组（动作维度）",
-      "refs": [
-        "汇集：sweat、auto_sweat、night_sweat、cold_sweat、head_sweat_only、leak_sweat、yellow_sweat、waist_split_sweat、shouhan"
       ],
       "by": "system:symptom-group"
     },
@@ -4554,27 +4518,11 @@
       ],
       "by": "system:symptom-group"
     },
-    "发热（身上热、体温高）": {
-      "source": "group",
-      "label": "症状筛选组（感觉维度）",
-      "refs": [
-        "汇集：fever、tidal_fever、alternating_cold_heat、zijue_shenre、burning、heat_only_no_chill、periodic_chill_fever、hand_foot_hot、shuangzu_re、heart_hot"
-      ],
-      "by": "system:symptom-group"
-    },
     "寒冷感（怕冷、发冷、身上凉）": {
       "source": "group",
       "label": "症状筛选组（感觉维度）",
       "refs": [
         "汇集：cold_aversion、wind_aversion、mild_cold、back_cold_patch、genital_cold、lower_back_cold、lower_leg_cold、xigaiyixialeng、lower_abdomen_cold_fan、heart_cold_weak、chill_predominant、cold_extremities、joint_cold_aggravated"
-      ],
-      "by": "system:symptom-group"
-    },
-    "口渴（想喝水）": {
-      "source": "group",
-      "label": "症状筛选组（感觉维度）",
-      "refs": [
-        "汇集：thirsty、severe_thirst"
       ],
       "by": "system:symptom-group"
     },
@@ -4783,14 +4731,6 @@
       "label": "问诊系统层（十问歌第 1 问）",
       "refs": [
         "维度分组：cold_any、fever_any"
-      ],
-      "by": "system:symptom-system"
-    },
-    "出汗（有没有、什么时候出）": {
-      "source": "system",
-      "label": "问诊系统层（十问歌第 2 问）",
-      "refs": [
-        "维度分组：sweat_any"
       ],
       "by": "system:symptom-system"
     },
@@ -5164,13 +5104,6 @@
       "byAt": "2026-12-04"
     },
     "覆盆子败龟板": {
-      "source": "manual",
-      "label": "人工录入",
-      "refs": [],
-      "by": "张三",
-      "byAt": "2026-12-04"
-    },
-    "耳朵湿": {
       "source": "manual",
       "label": "人工录入",
       "refs": [],

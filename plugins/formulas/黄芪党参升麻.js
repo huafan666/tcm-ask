@@ -1,5 +1,5 @@
 module.exports = {
-  name: '黄芪 党参 升麻',
+  name: '黄芪党参升麻',
   kind: 'formula',
   needs: [
     ['中气不足.yes'],

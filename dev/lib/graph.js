@@ -86,7 +86,51 @@ function lineDiff(before, after) {
 // 一、读盘建图
 // ------------------------------------------------------------
 
+// buildGraph 要读+解析 700 多个文件（约 570ms），而画布每次载入/保存都会调它。
+// 这里只缓存**一份**图，用「文件数 + mtime + 大小」算指纹（748 次 stat ≈ 21ms）判断要不要重算。
+// 只在内存里留一个对象，不落盘、不会越攒越多。
+let graphCache = { sig: '', graph: null }
+
+function pluginFingerprint() {
+  let h = 0
+  let n = 0
+  for (const dir of ['symptoms', 'pulses', 'syndromes', 'formulas']) {
+    const full = path.join(PLUGINS, dir)
+    let files
+    try { files = fs.readdirSync(full) } catch (_) { continue }
+    for (const f of files) {
+      if (!f.endsWith('.js')) continue
+      try {
+        const st = fs.statSync(path.join(full, f))
+        h = (h * 31 + Math.round(st.mtimeMs) + st.size) % 1e9
+        n++
+      } catch (_) {}
+    }
+  }
+  // 布局和条文出处也影响 /api/graph 的输出
+  for (const extra of [LAYOUT_FILE, path.join(PLUGINS, 'provenance.json')]) {
+    try {
+      const st = fs.statSync(extra)
+      h = (h * 31 + Math.round(st.mtimeMs) + st.size) % 1e9
+    } catch (_) {}
+  }
+  return n + ':' + h
+}
+
+/** 明确作废缓存（写盘之后调用，比自己重新 stat 更稳） */
+function invalidateGraphCache() {
+  graphCache = { sig: '', graph: null }
+}
+
 function buildGraph() {
+  const sig = pluginFingerprint()
+  if (graphCache.graph && graphCache.sig === sig) return graphCache.graph
+  const g = buildGraphUncached()
+  graphCache = { sig, graph: g }
+  return g
+}
+
+function buildGraphUncached() {
   const { registry, byKind } = freshRegistry()
   const nodes = []
   const names = Object.keys(registry)
@@ -626,6 +670,9 @@ function applySave(payload) {
     try { provenance.dropNodeInProvenance(n) } catch (e) { console.error('[graph] 清理 provenance 失败:', e.message) }
   }
 
+  // 刚写过盘 / 改过布局 / 动过 provenance —— 图缓存作废
+  invalidateGraphCache()
+
   // 落盘后复核
   const origError = console.error
   const logs = []
@@ -865,7 +912,7 @@ function walkthrough(input) {
 
 module.exports = {
   ROOT, PLUGINS, LAYOUT_FILE, BACKUP_DIR,
-  buildGraph, readLayout, saveLayout, readSource,
+  buildGraph, invalidateGraphCache, readLayout, saveLayout, readSource,
   computePlan, verifyPlan, previewSave, applySave,
   simulate, explainNode, reverseTree, walkthrough,
   freshRegistry, lineDiff, sha256
