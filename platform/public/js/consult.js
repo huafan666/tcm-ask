@@ -1,4 +1,4 @@
-﻿// platform/public/js/consult.js
+// platform/public/js/consult.js
 // ============================================================
 // 问诊页：左边一列只有导航（问诊 / 记录 / 统计），右边整片都是聊天
 //   · 聊天照微信：自己说的话在右、引擎在左、带头像和时��、等待时三个跳点
@@ -26,6 +26,7 @@ let resultData = null
 let chainData = null
 let myHistory = []
 let currentView = 'chat'
+let hasLLM = false
 
 // ============================================================
 // 视图切换
@@ -161,6 +162,13 @@ function askQuestion(q) {
   ])
 }
 
+/** 真·AI 解释？规则兜底时 explanation 就是状态 dump（以「状态:」开头），那种不算 */
+function realExplain() {
+  const t = (resultData && resultData.explanation) || ''
+  const s = String(t).trim()
+  return !!s && !s.startsWith('状态:') && s.length > 30
+}
+
 function condHtml(c) {
   return '<span class="cond-chip' + (c.satisfied ? ' ok' : '') + '">' +
     (c.negated ? '非·' : '') + esc(c.title || c.name) + '</span>'
@@ -193,9 +201,13 @@ function resultCardHtml() {
           '　' + (t.path || []).map(c => (c.negated ? '非' : '') + (c.title || c.name) + (c.satisfied ? ' ✓' : '')).join(' · ')).join('\n\n') +
         '</div></details>'
       : '') +
-    (resultData && resultData.explanation
-      ? '<details><summary>AI 解释</summary><div class="ri-body">' + esc(resultData.explanation) + '</div></details>'
-      : '') +
+    (realExplain()
+      ? '<details open><summary>AI 解释</summary><div class="ri-body">' + esc(resultData.explanation) + '</div></details>'
+      : '<div class="ri-note">这次没有 AI 解释：' +
+        (hasLLM
+          ? '大模型调用失败（网络 / Key 失效 / 超时）。到 <a href="/settings">设置</a> 点「测试连接」看看能不能通。'
+          : '还没配置 Key。到 <a href="/settings">设置</a> 填一个就能连 AI 解释。') +
+        '下面的「依据」是规则推出来的，照样可用。</div>') +
     '</div>'
 }
 
@@ -391,13 +403,24 @@ async function boot() {
   try {
     const d = await api.consultNew()
     sid = d.id
-    addMsg('sys', '开始新的问诊' + (d.hasLLM ? ' · AI 解释已开' : ' · 纯规则辨证'))
+    hasLLM = !!d.hasLLM
+    paintLLMBadge()
+    addMsg('sys', '开始新的问诊' + (hasLLM ? ' · AI 解释已开' : ' · 纯规则辨证（没配 Key）'))
     addMsg('bot', esc(d.intro || '你好，我在。说说哪里不舒服，或者直接按 1 / 2 / 3 答我的问题。'))
     if (d.question) askQuestion(d.question)
   } catch (e) {
     addMsg('bot', '启动失败：' + esc(e.message))
   }
   loadHistory()
+}
+
+/** 把 AI 状态直接印在提示条上，省得猜「AI 到底有没有开」 */
+function paintLLMBadge() {
+  const host = document.getElementById('llm-state')
+  if (!host) return
+  host.innerHTML = hasLLM
+    ? 'AI 解释：<b style="color:#5c9c72">已开</b>'
+    : 'AI 解释：<b>未配置</b> · <a href="/settings">去设置 Key</a>'
 }
 
 async function restart() {

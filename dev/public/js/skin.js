@@ -16,7 +16,7 @@ const LS_WP = 'tcm.devWallpaper'
 const LS_WP_OP = 'tcm.devWallpaperOpacity'
 
 export const SKINS = [
-  { id: 'ink', label: '水墨 · 浓墨', desc: '黑底白墨（默认）', tokens: {}, wallpaperOpacity: 0.5, invert: 0 },
+  { id: 'ink', label: '水墨 · 浓墨', desc: '黑底白墨（默认）', tokens: {}, wallpaperOpacity: 0.6, invert: 0 },
   {
     id: 'ink-black',
     label: '水墨 · 纯黑',
@@ -25,7 +25,7 @@ export const SKINS = [
       '--bg': '#000000', '--bg-canvas': '#000000', '--bg-rgb': '0,0,0', '--panel': '#0a0a0a', '--card': '#111111',
       '--input': '#080808', '--text': '#f5f5f5', '--text-2': '#a0a0a0', '--text-3': '#808080'
     },
-    wallpaperOpacity: 0.52,
+    wallpaperOpacity: 0.62,
     invert: 0
   },
   {
@@ -37,7 +37,7 @@ export const SKINS = [
       '--input': '#1a1a1a', '--text': '#f0f0f0', '--text-2': '#b0b0b0', '--text-3': '#8e8e8e',
       '--border': 'rgba(255,255,255,.12)', '--border-strong': 'rgba(255,255,255,.2)'
     },
-    wallpaperOpacity: 0.5,
+    wallpaperOpacity: 0.58,
     invert: 0
   }
 ]
