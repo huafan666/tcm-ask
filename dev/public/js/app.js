@@ -153,10 +153,9 @@ function wireHooks() {
     if (!t) return
     const f = node(from)
     if (from === to) { toast('不能把节点连到自己', 'warn'); return }
-    const paths = t.needs.length || 1
     openModal({
       title: '新增依赖条件',
-      width: 'min(560px,92vw)',
+      width: 'min(680px,94vw)',
       body: `<div class="modal-note">
         把「<b>${esc(f ? f.title : from)}</b>」加入「<b>${esc(t.title)}</b>」的依赖条件。
         <br>含义：<b>是</b> = 必须有这个症状；<b>非</b> = 必须没有（用来排除）。
@@ -167,19 +166,17 @@ function wireHooks() {
           <label><input type="radio" name="lp" value="yes" ${pol === 'yes' ? 'checked' : ''}> 是（必须有）</label>
           <label><input type="radio" name="lp" value="no" ${pol === 'no' ? 'checked' : ''}> 非（必须没有）</label>
         </div></div>
-      <div class="form-row"><div class="form-label">加入哪条路径</div>
-        <select class="select" id="lp-path">
-          ${Array.from({ length: paths }, (_, i) => `<option value="${i}">路径 ${i + 1}（现有 ${t.needs[i] ? t.needs[i].length : 0} 个条件）</option>`).join('')}
-          <option value="new">＋ 新建一条路径（OR）</option>
-        </select></div>`,
+      <div class="form-row"><div class="form-label">加入哪条路径（点一行选中，能先看清里面有什么）</div>
+        <div id="lp-path">${pathPickerHtml(t)}</div></div>`,
       buttons: [
         { label: '取消', onClick: c => c() },
         {
           label: '添加', kind: 'primary', onClick: (c, body) => {
+            const picked = body.querySelector('input[name=lp-path]:checked')
+            if (!picked) { toast('先选一条路径', 'warn'); return }
             const p = body.querySelector('input[name=lp]:checked').value
-            const pv = body.querySelector('#lp-path').value
-            if (pv === 'new') addCond(to, from, p, node(to).needs.length)
-            else addCond(to, from, p, Number(pv))
+            if (picked.value === 'new') addCond(to, from, p, node(to).needs.length)
+            else addCond(to, from, p, Number(picked.value))
             c()
           }
         }
@@ -195,6 +192,37 @@ function wireHooks() {
   }
 }
 
+/** 一条路径里的条件 chip（是 / 非） */
+function condChipsHtml(list) {
+  if (!list || !list.length) return '<span class="tiny dim">（这条路径还没有条件；空路径会被当成「永远成立」，保存时会被拦）</span>'
+  return list.map(c => {
+    const n = node(c.ref)
+    const ttl = n ? (n.title || c.ref) : c.ref
+    return `<span class="cond-chip${c.pol === 'no' ? ' neg' : ''}" title="${esc(c.ref)}">${c.pol === 'no' ? '非·' : ''}${esc(ttl)}</span>`
+  }).join('')
+}
+
+/** 路径选择器：每条路径先列出它包含的条件，选中一行才算选好 */
+function pathPickerHtml(t) {
+  const paths = t.needs.length ? t.needs : [[]]
+  const rows = paths.map((p, i) => `
+    <label class="path-opt">
+      <input type="radio" name="lp-path" value="${i}">
+      <span class="path-opt-body">
+        <span class="path-opt-head"><b>路径 ${i + 1}</b>
+          <span class="tiny dim">现有 ${p.length} 个条件 · 本路径内全部满足</span></span>
+        <span class="row-wrap path-opt-conds">${condChipsHtml(p)}</span>
+      </span>
+    </label>`).join('')
+  return rows + `
+    <label class="path-opt path-opt-new">
+      <input type="radio" name="lp-path" value="new">
+      <span class="path-opt-body">
+        <span class="path-opt-head"><b>＋ 新建一条路径</b>
+          <span class="tiny dim">和上面几条是「或」的关系</span></span>
+      </span>
+    </label>`
+}
 function addCond(target, ref, pol, pathIndex) {
   const t = node(target)
   if (!t) return
@@ -696,17 +724,46 @@ function showSpotDialog(opts) {
     m.close()
     if (fromNode) {                                  // 拖线模式：连上，并且把目标节点搬到这里
       if (name === o.from) { toast('不能把节点连到自己', 'warn'); return }
-      addCondition(name, o.from, pol, 0)
-      // 线是从世界坐标 world 拖出来的：目标节点如果不在那儿，就顺势搬过来，
-      // 不然会留下一条跨半个画布的长线（双击能搬，拉线确认也该能搬）
-      if (world) {
-        S.layout.nodes[name] = { x: Math.round(world.x), y: Math.round(world.y) }
-        S.layoutDirty = true
+      const finish = pathIndex => {
+        addCondition(name, o.from, pol, pathIndex)
+        // 线是从世界坐标 world 拖出来的：目标节点如果不在那儿，就顺势搬过来，
+        // 不然会留下一条跨半个画布的长线（双击能搬，拉线确认也该能搬）
+        if (world) {
+          S.layout.nodes[name] = { x: Math.round(world.x), y: Math.round(world.y) }
+          S.layoutDirty = true
+        }
+        S.sel = new Set([name])
+        S.selEdge = null
+        render(); renderList(); refreshRight()
+        toast(`已连上（路径 ${pathIndex + 1}），并把「${n.title || name}」搬到这里（未保存）`, 'ok', 5000)
       }
-      S.sel = new Set([name])
-      S.selEdge = null
-      render(); renderList(); refreshRight()
-      toast(`已连上，并把「${n.title || name}」搬到这里：${fromNode.title || o.from} ${pol === 'no' ? '（非）' : '（是）'} → ${n.title || name}（未保存）`, 'ok', 5000)
+      const paths = n.needs.length || 0
+      if (paths > 1) {                               // 多条路径：先看清里面有什么，再决定加到哪条
+        openModal({
+          title: `「${n.title || name}」有多条路径，加到哪一条？`,
+          width: 'min(680px,94vw)',
+          body: `<div class="modal-note">
+              这个节点有 <b>${paths}</b> 条路径，路径之间是<b>或</b>的关系。
+              <br>看下面每条路径里已有哪些条件，再加「<b>${esc(fromNode.title || o.from)}</b>」（${pol === 'no' ? '非' : '是'}）。
+              <br>同一路径内的条件必须<b>全部满足</b>，所以放错路径会改变推理结果。
+            </div>
+            <div class="form-row"><div class="form-label">选一条路径</div>
+              <div id="lp-path">${pathPickerHtml(n)}</div></div>`,
+          buttons: [
+            { label: '取消', onClick: c => c() },
+            {
+              label: '加到这条', kind: 'primary', onClick: (c, body) => {
+                const picked = body.querySelector('input[name=lp-path]:checked')
+                if (!picked) { toast('先选一条路径', 'warn'); return }
+                c()
+                finish(picked.value === 'new' ? n.needs.length : Number(picked.value))
+              }
+            }
+          ]
+        })
+        return
+      }
+      finish(0)
       return
     }
     S.layout.nodes[name] = { x: Math.round(world.x), y: Math.round(world.y) }

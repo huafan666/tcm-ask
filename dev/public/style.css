@@ -1865,3 +1865,21 @@ kbd{
 .tag {
   background-image: linear-gradient(rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
 }
+
+/* ============================================================
+   路径选择器：每条路径先摊开里面有什么，再让你选
+   ============================================================ */
+.path-opt{
+  display:flex;align-items:flex-start;gap:8px;
+  padding:8px 10px;margin-top:6px;cursor:pointer;
+  border:1px solid var(--border);border-radius:var(--r-sm);
+  background:rgba(var(--panel-rgb), calc(var(--panel-alpha) * .55));
+}
+.path-opt:hover{border-color:var(--border-strong);background:rgba(var(--panel-rgb), calc(var(--panel-alpha) * .75))}
+.path-opt:has(input:checked){border-color:var(--accent);background:rgba(255,255,255,.09)}
+.path-opt input{margin-top:3px;flex:none;accent-color:var(--accent);cursor:pointer}
+.path-opt-body{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.path-opt-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.path-opt-conds{gap:4px}
+.path-opt-new{align-items:center}
+.cond-chip.neg{border-color:rgba(255,255,255,.28);color:var(--text-2)}
