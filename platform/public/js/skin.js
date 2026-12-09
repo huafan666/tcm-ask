@@ -12,6 +12,7 @@
 const LS_SKIN = 'tcm.skin'
 const LS_WP = 'tcm.wallpaper'
 const LS_WP_OP = 'tcm.wallpaperOpacity'
+const LS_CARD = 'tcm.cardAlpha'
 
 // 一套皮肤 = 一组变量，键名和 app.css 的 :root 对应，覆盖是无缝的
 export const SKINS = [
@@ -26,7 +27,7 @@ export const SKINS = [
       '--line': 'rgba(20,20,20,.16)', '--line-soft': 'rgba(20,20,20,.09)',
       '--wash': 'rgba(20,20,20,.05)', '--wash-2': 'rgba(20,20,20,.09)'
     },
-    wallpaperOpacity: 0.5,
+    wallpaperOpacity: 0.62,
     invert: 0
   },
   {
@@ -40,7 +41,7 @@ export const SKINS = [
       '--line': 'rgba(16,19,22,.18)', '--line-soft': 'rgba(16,19,22,.10)',
       '--wash': 'rgba(16,19,22,.06)', '--wash-2': 'rgba(16,19,22,.10)'
     },
-    wallpaperOpacity: 0.6,
+    wallpaperOpacity: 0.66,
     invert: 0
   },
   {
@@ -54,7 +55,7 @@ export const SKINS = [
       '--line': 'rgba(255,255,255,.20)', '--line-soft': 'rgba(255,255,255,.11)',
       '--wash': 'rgba(255,255,255,.06)', '--wash-2': 'rgba(255,255,255,.11)'
     },
-    wallpaperOpacity: 0.75,
+    wallpaperOpacity: 0.72,
     invert: 1
   }
 ]
@@ -81,7 +82,12 @@ export function currentSkinId() {
 export function currentSkin() {
   return SKINS.find(s => s.id === currentSkinId()) || SKINS[0]
 }
-export function currentWallpaper() { return read(LS_WP, '') || '' }
+/** 当前背景图；第一次用（从没设置过）默认给「晕染」，用户清空过就是真的不用 */
+export function currentWallpaper() {
+  const raw = read(LS_WP, null)
+  if (raw === null) return DEFAULT_BACKGROUNDS[0].url
+  return raw
+}
 export function currentWallpaperOpacity() {
   const raw = read(LS_WP_OP, '')
   if (raw === '') return currentSkin().wallpaperOpacity

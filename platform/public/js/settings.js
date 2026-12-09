@@ -3,7 +3,7 @@
 import { api } from './api.js'
 import { bootShell, esc, timeAgo, toast, $ } from './shell.js'
 import {
-  SKINS, currentSkinId, currentWallpaper, currentWallpaperOpacity, currentCardAlpha,
+  SKINS, DEFAULT_BACKGROUNDS, currentSkinId, currentWallpaper, currentWallpaperOpacity, currentCardAlpha,
   applySkin, applyWallpaper, applyWallpaperOpacity, applyCardAlpha, resetAppearance,
   fileToWallpaper, listBackgrounds
 } from './skin.js'
@@ -175,7 +175,8 @@ function bind() {
 }
 
 render()
-renderAppearance()
+// 外观面板在下面定义（函数声明会提升，但 bgAssets 这类 let 变量有暂时性死区，
+// 所以必须等下面那段代码走完再画，别在这里调 renderAppearance()）
 
 // ============================================================
 // 外观：水墨皮肤 + 背景图（内置 / 用户文件夹 / 本机上传）+ 框底透明度
@@ -185,7 +186,7 @@ renderAppearance()
 //       2. platform/data/ink/                   自己的图（不进仓库，随便放大图）
 //       3. 本机上传                              存浏览器，不落盘
 // ============================================================
-let bgAssets = { defaults: [], user: [] }
+let bgAssets = { defaults: DEFAULT_BACKGROUNDS, user: [] }
 
 function thumbRow(list, opts) {
   if (!list.length) return ''
@@ -262,6 +263,9 @@ function renderAppearance() {
       </div>
     </div>`
 }
+
+// 先画一次（内置列表兜底），接口拿到「用户文件夹」的图后再画一次
+try { renderAppearance() } catch (e) { console.error('[外观] 面板渲染失败', e) }
 
 const appSlot = document.getElementById('appearance-slot')
 appSlot.addEventListener('click', e => {

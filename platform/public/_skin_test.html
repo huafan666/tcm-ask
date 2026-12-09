@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>skin 自检</title>
+<link rel="stylesheet" href="/p/css/app.css">
+</head>
+<body>
+<div class="card" style="margin:20px">
+  <h3>skin 自检</h3>
+  <pre id="out">跑着呢…</pre>
+</div>
+<script type="module">
+const lines = []
+try {
+  const skin = await import('/p/js/skin.js')
+  lines.push('import ok')
+  lines.push('currentWallpaper() = ' + skin.currentWallpaper())
+  lines.push('currentSkinId() = ' + skin.currentSkinId())
+  lines.push('currentCardAlpha() = ' + skin.currentCardAlpha())
+  try {
+    skin.bootSkin()
+    lines.push('bootSkin ok')
+  } catch (e) {
+    lines.push('BOOT ERROR: ' + (e && e.stack ? e.stack : e))
+  }
+  lines.push('style attr = ' + document.documentElement.getAttribute('style'))
+  lines.push('computed --wallpaper = ' + getComputedStyle(document.documentElement).getPropertyValue('--wallpaper'))
+  lines.push('computed --wallpaper-opacity = ' + getComputedStyle(document.documentElement).getPropertyValue('--wallpaper-opacity'))
+  lines.push('computed --card-alpha = ' + getComputedStyle(document.documentElement).getPropertyValue('--card-alpha'))
+  const before = getComputedStyle(document.documentElement, '::before')
+  lines.push('::before bg = ' + before.backgroundImage + ' | opacity=' + before.opacity)
+  const list = await skin.listBackgrounds()
+  lines.push('listBackgrounds.defaults = ' + list.defaults.map(d => d.label).join(','))
+  lines.push('listBackgrounds.user = ' + list.user.map(d => d.label).join(','))
+} catch (e) {
+  lines.push('FATAL: ' + (e && e.stack ? e.stack : e))
+}
+document.getElementById('out').textContent = lines.join('\n')
+</script>
+</body>
+</html>
