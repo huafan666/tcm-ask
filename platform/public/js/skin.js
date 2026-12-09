@@ -1,56 +1,71 @@
 // platform/public/js/skin.js
 // ============================================================
-// 外观（皮肤）模块：一套皮肤 = 一组 CSS 变量 + 一张壁纸
-//   · 每个页面只要 import 这个文件，就会自动套用上次选的外观（壁纸也一起）
-//   · 换壁纸只是换 --wallpaper，卡片/边框/圆角这些「框」是统一的，不会变形
-//   · 全部存在 localStorage，不动数据库；换设备各管各的
+// 外观（水墨）模块：一套皮肤 = 一组 CSS 变量 + 一张背景图
+//   · 每个页面都经由 shell.js 调用 bootSkin()，自动套用上次选的外观
+//   · 换的只是「纸色」和「背景图」；卡片 / 弹层 / 按钮这些「框」是同一套，
+//     换背景不会让任何框变形（框的规则全在 app.css 里）
+//   · 背景图三选一：内置水墨（/p/assets/ink/default/）· 用户文件夹（/p/ink-user/）
+//     · 本机上传（存 localStorage，不落盘、不入库）
+//   · 层次：html 铺纸 → html::before 叠背景图 → body（透明）在上面
 // ============================================================
 
 const LS_SKIN = 'tcm.skin'
 const LS_WP = 'tcm.wallpaper'
 const LS_WP_OP = 'tcm.wallpaperOpacity'
 
-// 一套皮肤 = 一组变量。键名和 app.css 的 :root 完全对应，所以覆盖是无缝的
+// 一套皮肤 = 一组变量，键名和 app.css 的 :root 对应，覆盖是无缝的
 export const SKINS = [
   {
     id: 'ink',
-    label: '水墨 · 黑白',
-    desc: '纯黑白，最安静',
+    label: '水墨 · 白',
+    desc: '宣纸白底，墨色最正',
     tokens: {
-      '--bg': '#ffffff', '--paper': '#ffffff', '--paper-2': '#f6f6f6',
-      '--card': '#ffffff', '--ink': '#111111', '--ink-2': '#3f3f3f', '--ink-3': '#767676',
-      '--line': '#e3e3e3', '--line-soft': '#efefef',
-      '--seal': '#111111', '--seal-soft': '#f0f0f0', '--ink-blue': '#111111'
+      '--paper': '#fcfbf7', '--paper-2': '#f4f3ee', '--paper-3': '#eceae4',
+      '--card-rgb': '255,254,251', '--card-solid': '#fffefb', '--card-alpha': '.68',
+      '--ink': '#141414', '--ink-2': '#3a3a3c', '--ink-3': '#6b6c6e', '--ink-4': '#9a9b9d', '--ink-5': '#c9c9c7',
+      '--line': 'rgba(20,20,20,.16)', '--line-soft': 'rgba(20,20,20,.09)',
+      '--wash': 'rgba(20,20,20,.05)', '--wash-2': 'rgba(20,20,20,.09)'
     },
-    wallpaperOpacity: 0.10
+    wallpaperOpacity: 0.5,
+    invert: 0
   },
   {
-    id: 'ink-paper',
-    label: '水墨 · 旧纸',
-    desc: '带一点旧纸的暖灰（不刺眼）',
+    id: 'ink-mist',
+    label: '水墨 · 雾',
+    desc: '冷一点的纸，墨更沉，适合白天看',
     tokens: {
-      '--bg': '#f7f5f0', '--paper': '#f7f5f0', '--paper-2': '#efece4',
-      '--card': '#fffdf8', '--ink': '#141414', '--ink-2': '#454545', '--ink-3': '#7b7b7b',
-      '--line': '#dedad0', '--line-soft': '#ebe7de',
-      '--seal': '#141414', '--seal-soft': '#efebe3', '--ink-blue': '#141414'
+      '--paper': '#f4f5f5', '--paper-2': '#ecedee', '--paper-3': '#e2e4e5',
+      '--card-rgb': '251,251,252', '--card-solid': '#fbfbfc', '--card-alpha': '.62',
+      '--ink': '#101316', '--ink-2': '#33383c', '--ink-3': '#63696d', '--ink-4': '#949a9e', '--ink-5': '#c3c7ca',
+      '--line': 'rgba(16,19,22,.18)', '--line-soft': 'rgba(16,19,22,.10)',
+      '--wash': 'rgba(16,19,22,.06)', '--wash-2': 'rgba(16,19,22,.10)'
     },
-    wallpaperOpacity: 0.14
+    wallpaperOpacity: 0.6,
+    invert: 0
   },
   {
     id: 'ink-night',
     label: '水墨 · 夜',
-    desc: '黑底白墨，晚上看不刺眼',
+    desc: '黑纸白墨，夜里看不刺眼（背景图自动反相）',
     tokens: {
-      '--bg': '#0d0d0d', '--paper': '#0d0d0d', '--paper-2': '#161616',
-      '--card': '#171717', '--ink': '#f0f0f0', '--ink-2': '#b4b4b4', '--ink-3': '#8a8a8a',
-      '--line': '#2a2a2a', '--line-soft': '#222222',
-      '--seal': '#ffffff', '--seal-soft': '#232323', '--ink-blue': '#e8e8e8'
+      '--paper': '#0e0f10', '--paper-2': '#151718', '--paper-3': '#1e2124',
+      '--card-rgb': '20,22,23', '--card-solid': '#141617', '--card-alpha': '.66',
+      '--ink': '#ededed', '--ink-2': '#c2c4c6', '--ink-3': '#8e9295', '--ink-4': '#686c6f', '--ink-5': '#3a3d40',
+      '--line': 'rgba(255,255,255,.20)', '--line-soft': 'rgba(255,255,255,.11)',
+      '--wash': 'rgba(255,255,255,.06)', '--wash-2': 'rgba(255,255,255,.11)'
     },
-    wallpaperOpacity: 0.18
+    wallpaperOpacity: 0.75,
+    invert: 1
   }
 ]
 
-export function listSkins() { return SKINS.slice() }
+// 内置水墨（仓库里真有这几个文件；接口拿不到时用这份兜底）
+export const DEFAULT_BACKGROUNDS = [
+  { label: '晕染', url: '/p/assets/ink/default/' + encodeURIComponent('晕染.svg') },
+  { label: '远山', url: '/p/assets/ink/default/' + encodeURIComponent('远山.svg') },
+  { label: '泼点', url: '/p/assets/ink/default/' + encodeURIComponent('泼点.svg') },
+  { label: '兰竹', url: '/p/assets/ink/default/' + encodeURIComponent('兰竹.svg') }
+]
 
 function read(key, fallback) {
   try { const v = localStorage.getItem(key); return v === null ? fallback : v } catch (_) { return fallback }
@@ -66,11 +81,11 @@ export function currentSkinId() {
 export function currentSkin() {
   return SKINS.find(s => s.id === currentSkinId()) || SKINS[0]
 }
-export function currentWallpaper() {
-  return read(LS_WP, '') || ''
-}
+export function currentWallpaper() { return read(LS_WP, '') || '' }
 export function currentWallpaperOpacity() {
-  const n = Number(read(LS_WP_OP, ''))
+  const raw = read(LS_WP_OP, '')
+  if (raw === '') return currentSkin().wallpaperOpacity
+  const n = Number(raw)
   return Number.isFinite(n) ? n : currentSkin().wallpaperOpacity
 }
 
@@ -85,16 +100,19 @@ export function applySkin(id) {
     document.head.appendChild(el)
   }
   el.textContent = ':root{' + Object.entries(skin.tokens).map(([k, v]) => k + ':' + v).join(';') + '}'
+  document.documentElement.style.setProperty('--wallpaper-invert', skin.invert ? '1' : '0')
   if (!read(LS_WP_OP, '')) applyWallpaperOpacity(skin.wallpaperOpacity)
+  if (!read(LS_CARD, '')) applyCardAlpha(skin.tokens['--card-alpha'])
   document.documentElement.dataset.skin = skin.id
   return skin
 }
 
-/** 换壁纸：dataUrl 或 URL；传空 = 去掉壁纸 */
+/** 换背景图：可以是 /p/... 路径，也可以是上传得到的 data URL；传空 = 不用背景图 */
 export function applyWallpaper(url) {
   write(LS_WP, url || '')
   const v = url ? `url("${url}")` : 'none'
   document.documentElement.style.setProperty('--wallpaper', v)
+  document.documentElement.classList.toggle('has-wallpaper', !!url)
 }
 
 export function applyWallpaperOpacity(op) {
@@ -103,15 +121,46 @@ export function applyWallpaperOpacity(op) {
   document.documentElement.style.setProperty('--wallpaper-opacity', String(n))
 }
 
-/** 恢复默认：黑白水墨 + 无壁纸 */
-export function resetAppearance() {
-  applySkin('ink')
-  applyWallpaper('')
-  applyWallpaperOpacity(SKINS[0].wallpaperOpacity)
+/** 框底的白度：0 = 完全透明（背景图直接透出来），1 = 实心纸。默认跟皮肤走 */
+export function currentCardAlpha() {
+  const raw = read(LS_CARD, '')
+  if (raw !== '') {
+    const n = Number(raw)
+    if (Number.isFinite(n)) return n
+  }
+  return Number(currentSkin().tokens['--card-alpha']) || 0.68
+}
+export function applyCardAlpha(a) {
+  const n = Math.max(0, Math.min(1, Number(a)))
+  write(LS_CARD, String(n))
+  document.documentElement.style.setProperty('--card-alpha', String(n))
 }
 
-// 读图 → 控制体积（壁纸放 localStorage，别撑爆配额：压到长边 1920、jpeg 0.82）
-export function fileToWallpaper(file, maxSide = 1920) {
+/** 恢复默认：水墨 · 白 + 内置「晕染」 */
+export function resetAppearance() {
+  write(LS_WP_OP, '')
+  write(LS_CARD, '')
+  applySkin('ink')
+  applyWallpaper(DEFAULT_BACKGROUNDS[0].url)
+  applyWallpaperOpacity(SKINS[0].wallpaperOpacity)
+  applyCardAlpha(SKINS[0].tokens['--card-alpha'])
+}
+
+/** 列可选的背景图：内置 + 用户文件夹（这两个文件夹都不需要上传，放进去就出现） */
+export async function listBackgrounds() {
+  const fallback = { defaults: DEFAULT_BACKGROUNDS, user: [] }
+  if (typeof fetch !== 'function') return fallback
+  try {
+    const r = await fetch('/api/appearance/assets', { credentials: 'same-origin' })
+    const j = await r.json()
+    if (!j || !j.ok) return fallback
+    const defaults = (j.defaults && j.defaults.length) ? j.defaults : DEFAULT_BACKGROUNDS
+    return { defaults, user: j.user || [] }
+  } catch (_) { return fallback }
+}
+
+// 读图 → 控制体积（这种存 localStorage，别撑爆配额：压到长边 1280、jpeg 0.74）
+export function fileToWallpaper(file, maxSide = 1280) {
   return new Promise((resolve, reject) => {
     if (!file) return reject(new Error('没有选文件'))
     if (!/^image\//.test(file.type)) return reject(new Error('请选择图片文件'))
@@ -127,8 +176,10 @@ export function fileToWallpaper(file, maxSide = 1920) {
         c.width = Math.max(1, Math.round(img.width * scale))
         c.height = Math.max(1, Math.round(img.height * scale))
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
-        const out = c.toDataURL('image/jpeg', 0.82)
-        if (out.length > 4.5 * 1024 * 1024) return reject(new Error('图片太大，换一张小一点的'))
+        const out = c.toDataURL('image/jpeg', 0.74)
+        if (out.length > 2.5 * 1024 * 1024) {
+          return reject(new Error('图片太大（>' + Math.round(out.length / 1024) + 'KB）。大图请直接放进 platform/data/ink/ 文件夹，那里不限体积'))
+        }
         resolve(out)
       }
       img.src = src
@@ -142,4 +193,5 @@ export function bootSkin() {
   applySkin(currentSkinId())
   applyWallpaper(currentWallpaper())
   applyWallpaperOpacity(currentWallpaperOpacity())
+  applyCardAlpha(currentCardAlpha())
 }

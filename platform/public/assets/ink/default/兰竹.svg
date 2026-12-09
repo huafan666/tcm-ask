@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <!-- 水墨 · 兰竹：几笔撇叶从左侧扫出，笔尖细、笔肚重 -->
+  <defs>
+    <filter id="brush" x="-20%" y="-40%" width="140%" height="180%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.03" numOctaves="4" seed="17" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a1a1a" stop-opacity="0.05"/>
+      <stop offset="45%" stop-color="#1a1a1a" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#1a1a1a" stop-opacity="0.74"/>
+    </linearGradient>
+    <linearGradient id="leaf2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a1a1a" stop-opacity="0.04"/>
+      <stop offset="60%" stop-color="#1a1a1a" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#1a1a1a" stop-opacity="0.50"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#brush)">
+    <path d="M-40 700 C 240 660, 520 560, 780 500 C 900 472, 980 466, 1040 470
+             C 940 500, 760 560, 560 620 C 340 686, 140 716, -40 726 Z" fill="url(#leaf)"/>
+    <path d="M-60 600 C 200 570, 460 500, 660 430 C 760 396, 830 384, 880 382
+             C 800 420, 640 480, 460 540 C 280 600, 120 630, -60 646 Z" fill="url(#leaf2)"/>
+    <path d="M-40 810 C 260 790, 560 740, 820 690 C 940 666, 1020 658, 1080 660
+             C 950 700, 720 760, 470 800 C 260 834, 100 850, -40 856 Z" fill="url(#leaf2)"/>
+    <path d="M-40 460 C 180 430, 380 370, 520 300 C 590 266, 640 250, 676 246
+             C 600 300, 460 372, 320 424 C 180 476, 60 502, -40 514 Z" fill="url(#leaf)"/>
+  </g>
+
+  <g filter="url(#brush)" fill="none" stroke="#1a1a1a" stroke-linecap="round">
+    <path d="M1100 320 q160 60 340 44" stroke-width="1.6" opacity="0.14"/>
+    <path d="M1000 780 q180 40 400 16" stroke-width="1.2" opacity="0.10"/>
+  </g>
+</svg>

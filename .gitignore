@@ -21,6 +21,18 @@ platform/*.db
 platform/*.db-wal
 platform/*.db-shm
 
+# ===== 外观素材：内置的进仓库，用户自己的不进 =====
+# 内置水墨背景（小、SVG 优先、<300KB）→ platform/public/assets/ink/default/   ← 提交
+# 用户自己的背景/大图                          → platform/data/ink/             ← 不提交（已被上面 platform/data/ 覆盖，这里写明白）
+# 临时上传的图不落盘（存浏览器 localStorage）
+platform/data/ink/
+platform/public/assets/ink/user/
+platform/public/assets/ink/buttons/*.psd
+platform/public/assets/ink/buttons/*.ai
+
+# ===== 大型资料：医案 PDF 52MB，已从 git 历史里剔除，别再放回仓库 =====
+data/yian/
+
 # ===== 依赖与日志 =====
 node_modules/
 package-lock.json

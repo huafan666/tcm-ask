@@ -3,8 +3,9 @@
 import { api } from './api.js'
 import { bootShell, esc, timeAgo, toast, $ } from './shell.js'
 import {
-  SKINS, currentSkinId, currentWallpaper, currentWallpaperOpacity,
-  applySkin, applyWallpaper, applyWallpaperOpacity, resetAppearance, fileToWallpaper
+  SKINS, currentSkinId, currentWallpaper, currentWallpaperOpacity, currentCardAlpha,
+  applySkin, applyWallpaper, applyWallpaperOpacity, applyCardAlpha, resetAppearance,
+  fileToWallpaper, listBackgrounds
 } from './skin.js'
 
 const shell = await bootShell('settings', { requireLogin: true })
@@ -177,22 +178,40 @@ render()
 renderAppearance()
 
 // ============================================================
-// 外观：皮肤（黑白水墨 / 旧纸 / 夜）+ 一键换壁纸
-//   换的只是壁纸和一组颜色变量；卡片、边框、圆角这些「框」是统一的
+// 外观：水墨皮肤 + 背景图（内置 / 用户文件夹 / 本机上传）+ 框底透明度
+//   · 「框」（卡片、弹层、按钮）的规矩全在 app.css 里，这里只改纸色和背景
+//   · 背景图三处来源：
+//       1. platform/public/assets/ink/default/  内置水墨（进仓库）
+//       2. platform/data/ink/                   自己的图（不进仓库，随便放大图）
+//       3. 本机上传                              存浏览器，不落盘
 // ============================================================
+let bgAssets = { defaults: [], user: [] }
+
+function thumbRow(list, opts) {
+  if (!list.length) return ''
+  return list.map(it => {
+    const active = currentWallpaper() === it.url
+    return `<button class="tag ${active ? 'active' : ''}" data-bg="${esc(it.url)}" title="${esc(it.url)}">
+      <span class="bg-thumb" style="background-image:url('${esc(it.url)}')"></span>${esc(it.label)}
+    </button>`
+  }).join('')
+}
+
 function renderAppearance() {
   const doc = document.getElementById('appearance-slot')
   if (!doc) return
   const curId = currentSkinId()
   const wp = currentWallpaper()
   const op = Math.round(currentWallpaperOpacity() * 100)
+  const ca = Math.round(currentCardAlpha() * 100)
+  const isUploaded = wp.startsWith('data:')
 
   doc.innerHTML = `
     <div class="card">
       <div class="spread" style="margin-bottom:10px">
         <div>
           <h3>外观</h3>
-          <div class="tiny dim">只改颜色和壁纸，所有卡片/边框都是同一套「框」，不会变形</div>
+          <div class="tiny dim">只换纸色和背景图；卡片、弹层、按钮是同一套「框」，换背景不会变形</div>
         </div>
         <button class="btn btn-sm" id="btn-appearance-reset">恢复默认</button>
       </div>
@@ -208,19 +227,38 @@ function renderAppearance() {
       </div>
 
       <div class="field" style="margin-top:14px">
-        <label class="label">壁纸</label>
-        <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
-          <input type="file" id="wp-file" accept="image/*" style="display:none">
-          <button class="btn btn-sm" id="btn-wp-pick">${wp ? '换一张壁纸…' : '选择图片作壁纸…'}</button>
-          ${wp ? '<button class="btn btn-sm btn-danger" id="btn-wp-clear">去掉壁纸</button>' : ''}
-          <span class="tiny dim">建议水墨 / 黑白纹样，横图更好看</span>
+        <label class="label">背景图</label>
+        <div class="tiny dim" style="margin-bottom:6px">内置水墨（跟着仓库走）</div>
+        <div class="row-wrap" id="bg-builtin">
+          <button class="tag ${wp ? '' : 'active'}" data-bg="">不用背景</button>
+          ${thumbRow(bgAssets.defaults)}
         </div>
-        <div class="row" style="gap:10px;align-items:center;margin-top:10px">
-          <span class="tiny dim" style="min-width:56px">显示强度</span>
-          <input type="range" id="wp-op" min="0" max="60" value="${op}" style="flex:1;max-width:260px">
+        <div class="tiny dim" style="margin:10px 0 6px">
+          我自己的图（把图片放进 <span class="mono">platform\data\ink\</span>，刷新即可选；这个文件夹不进 git）
+        </div>
+        <div class="row-wrap" id="bg-user">
+          ${bgAssets.user.length ? thumbRow(bgAssets.user) : '<span class="tiny dim">还没有。放进去任意 png / jpg / webp / svg 都行，大小不限</span>'}
+        </div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">
+          <input type="file" id="wp-file" accept="image/*" style="display:none">
+          <button class="btn btn-sm" id="btn-wp-pick">临时上传一张（存在本机浏览器）</button>
+          ${wp ? '<button class="btn btn-sm btn-danger" id="btn-wp-clear">去掉背景图</button>' : ''}
+          ${isUploaded ? '<span class="badge badge-soft">当前用的是本机上传的图</span>' : ''}
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:14px">
+        <div class="row" style="gap:10px;align-items:center">
+          <span class="tiny dim" style="min-width:64px">背景强度</span>
+          <input type="range" id="wp-op" min="0" max="100" value="${op}" style="flex:1;max-width:260px">
           <span class="tiny mono" id="wp-op-val">${op}%</span>
         </div>
-        <div class="hint" style="margin-top:6px">强度越低越不抢内容；0% 等于不显示。设置只存在本机浏览器，不动账号数据。</div>
+        <div class="row" style="gap:10px;align-items:center;margin-top:8px">
+          <span class="tiny dim" style="min-width:64px">框底白度</span>
+          <input type="range" id="card-alpha" min="0" max="100" value="${ca}" style="flex:1;max-width:260px">
+          <span class="tiny mono" id="card-alpha-val">${ca}%</span>
+        </div>
+        <div class="hint" style="margin-top:6px">背景强度 0% 等于不看背景图；框底白度越低，背景图越能从卡片里透出来（0% 全透，文字可能不好读）。设置只存本机浏览器。</div>
       </div>
     </div>`
 }
@@ -232,6 +270,13 @@ appSlot.addEventListener('click', e => {
     applySkin(skinBtn.dataset.skin)
     renderAppearance()
     toast('已切换皮肤：' + skinBtn.textContent.trim(), 'ok')
+    return
+  }
+  const bgBtn = e.target.closest('[data-bg]')
+  if (bgBtn) {
+    applyWallpaper(bgBtn.dataset.bg || '')
+    renderAppearance()
+    toast(bgBtn.dataset.bg ? '背景图已换上' : '背景图已去掉', 'ok')
     return
   }
   if (e.target.id === 'btn-appearance-reset') {
@@ -248,7 +293,7 @@ appSlot.addEventListener('click', e => {
   if (e.target.id === 'btn-wp-clear') {
     applyWallpaper('')
     renderAppearance()
-    toast('壁纸已去掉', 'ok')
+    toast('背景图已去掉', 'ok')
   }
 })
 
@@ -260,8 +305,8 @@ appSlot.addEventListener('change', async e => {
       const url = await fileToWallpaper(f)
       applyWallpaper(url)
       renderAppearance()
-      toast('壁纸已换上（只在本机生效）', 'ok')
-    } catch (err) { toast(err.message || '换壁纸失败', 'err') }
+      toast('背景图已换上（只在本机生效）', 'ok')
+    } catch (err) { toast(err.message || '换背景图失败', 'err') }
   }
 })
 
@@ -271,8 +316,21 @@ appSlot.addEventListener('input', e => {
     applyWallpaperOpacity(v / 100)
     const lab = document.getElementById('wp-op-val')
     if (lab) lab.textContent = v + '%'
+    return
+  }
+  if (e.target.id === 'card-alpha') {
+    const v = Number(e.target.value)
+    applyCardAlpha(v / 100)
+    const lab = document.getElementById('card-alpha-val')
+    if (lab) lab.textContent = v + '%'
   }
 })
+
+// 背景图清单（内置 + 用户文件夹）是异步拿的，拿到后再画一次；拿不到就用兜底列表
+listBackgrounds().then(a => {
+  bgAssets = a
+  renderAppearance()
+}).catch(() => {})
 
 $('#aside').innerHTML = `
   <div class="card">

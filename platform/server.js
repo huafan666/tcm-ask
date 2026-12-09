@@ -234,6 +234,35 @@ add('DELETE', '/api/auth/avatar', ctx => {
 })
 
 // ============================================================
+// 一·四、外观素材：背景图分两个文件夹，互不干扰
+//   · 内置（进仓库）： platform/public/assets/ink/default/*.svg|jpg|png
+//                       → 就是界面默认的那几张水墨，体积小，随便提交
+//   · 用户（不进仓库）： platform/data/ink/*  （platform/data/ 已在 .gitignore 里）
+//                       → 自己拍的照片 / 收藏的大图放这里，不会被 git 记录
+//   · 用户也可以直接在「外观」里上传小图，那种存在浏览器本地，不落盘、不入库
+// ============================================================
+const INK_DEFAULT_DIR = path.join(PUBLIC_DIR, 'assets', 'ink', 'default')
+const INK_USER_DIR = path.join(__dirname, 'data', 'ink')
+const INK_EXT_RE = /\.(svg|png|jpe?g|webp)$/i
+// 用户文件夹不在仓库里，启动时确保它存在（第一次用的人不用自己建目录）
+try { fs.mkdirSync(INK_USER_DIR, { recursive: true }) } catch (_) {}
+
+function listInk(dir, baseUrl) {
+  try {
+    return fs.readdirSync(dir)
+      .filter(f => INK_EXT_RE.test(f))
+      .sort((a, b) => a.localeCompare(b, 'zh-Hans-CN'))
+      .map(f => ({ label: f.replace(INK_EXT_RE, ''), url: baseUrl + encodeURIComponent(f) }))
+  } catch (_) { return [] }
+}
+
+add('GET', '/api/appearance/assets', () => ({
+  ok: true,
+  defaults: listInk(INK_DEFAULT_DIR, '/p/assets/ink/default/'),
+  user: listInk(INK_USER_DIR, '/p/ink-user/')
+}))
+
+// ============================================================
 // 一·五、每个账号自己的大模型 API 配置（默认 DeepSeek）
 //   · 明文 key 只在内存里，库里存 AES-256-GCM 密文
 //   · 接口只回掩码，任何人都读不到别人的 key
@@ -680,6 +709,13 @@ const server = http.createServer(async (req, res) => {
     // ---- 页面 ----
     const page = PAGE_MAP[pathname]
     if (page) return sendFile(res, path.join(PUBLIC_DIR, page))
+
+    // ---- 用户自己的背景图（platform/data/ink，不进仓库）----
+    if (pathname.startsWith('/p/ink-user/')) {
+      const f = safeJoin(INK_USER_DIR, pathname.slice('/p/ink-user/'.length))
+      if (f && INK_EXT_RE.test(f) && fs.existsSync(f) && fs.statSync(f).isFile()) return sendFile(res, f)
+      return sendText(res, '没有这张图：把图片放进 platform/data/ink/ 就可以在外观里选到', 404)
+    }
 
     // ---- 静态资源（/p/ 前缀 或 根路径兜底）----
     const relStatic = pathname.startsWith('/p/') ? pathname.slice(3) : pathname
