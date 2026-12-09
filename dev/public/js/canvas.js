@@ -100,6 +100,7 @@ function applyView() {
   updateMinimapViewport()
   // 视口挪动到「够远」了才重建（否则平移时每帧重建 1.8 万个元素）
   if (cullKeyNow() !== lastCullKey) scheduleViewportRender()
+  persistView()          // 视野一变就记下来（防抖），保存/重新载入后能回到原处
 }
 
 export function screenToWorld(clientX, clientY) {
@@ -108,6 +109,36 @@ export function screenToWorld(clientX, clientY) {
     x: (clientX - r.left - S.view.x) / S.view.k,
     y: (clientY - r.top - S.view.y) / S.view.k
   }
+}
+
+// ------------------------------------------------------------
+// 视图（平移 + 缩放）记住：保存 / 重新载入后回到上次看的地方，
+// 不再每次都被 fitView 缩成一张全图
+// ------------------------------------------------------------
+const LS_VIEW = 'tcm.devView'
+let viewSaveTimer = 0
+
+function persistView() {
+  if (viewSaveTimer) return                     // 拖动时防抖，别每帧都写 localStorage
+  viewSaveTimer = setTimeout(() => {
+    viewSaveTimer = 0
+    try {
+      localStorage.setItem(LS_VIEW, JSON.stringify({
+        x: Math.round(S.view.x), y: Math.round(S.view.y), k: +Number(S.view.k).toFixed(3)
+      }))
+    } catch (_) {}
+  }, 350)
+}
+
+/** 读回上次的视野；没存过返回 null */
+export function restoreView() {
+  try {
+    const raw = localStorage.getItem(LS_VIEW)
+    if (!raw) return null
+    const v = JSON.parse(raw)
+    if (typeof v.x === 'number' && typeof v.y === 'number' && typeof v.k === 'number' && v.k > 0) return v
+  } catch (_) {}
+  return null
 }
 
 export function setView(x, y, k) {

@@ -6,7 +6,7 @@ import {
   undo, redo, renameNode, deleteNode, usersOf, update, recomputeDirty, addNode, addCondition
 } from './store.js'
 import * as api from './api.js'
-import { initCanvas, render, fitView, zoomBy, relayoutAll, centerOn, hooks } from './canvas.js'
+import { initCanvas, render, fitView, setView, restoreView, zoomBy, relayoutAll, centerOn, hooks } from './canvas.js'
 import * as inspector from './inspector.js'
 import * as panels from './panels.js'
 import { toast, openModal, confirmDialog, promptDialog, showSourceDialog, esc, el } from './ui.js'
@@ -105,7 +105,12 @@ async function reload() {
     render()
     refreshRight()
     setStatus(`已载入 ${allNodes().length} 个插件`)
-    setTimeout(() => fitView(false), 60)
+    // 保存 / 重新载入后回到上次看的地方；只有第一次来（没存过）才自适应全图
+    setTimeout(() => {
+      const v = restoreView()
+      if (v) setView(v.x, v.y, v.k)
+      else fitView(false)
+    }, 60)
   } catch (e) {
     toast(e.message, 'err')
   }
