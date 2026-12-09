@@ -3,36 +3,38 @@
    变量集中在 :root，页面只写结构，不写颜色。 */
 
 :root {
-  /* ===== 水墨 · 宣纸 ===== */
-  --paper: #f4f1e8;          /* 宣纸底 */
-  --paper-2: #ece7d9;        /* 稍深一点的纸 */
-  --bg: #f4f1e8;
-  --card: #fffdf7;           /* 卡片（生宣白） */
-  --ink: #1f1d1a;            /* 焦墨 */
-  --ink-2: #55504a;          /* 重墨 */
-  --ink-3: #857e73;          /* 淡墨 */
-  --line: #d9d2c2;           /* 纸纹分界 */
-  --line-soft: #e8e2d4;
-  --seal: #a8322a;           /* 朱砂（印章红，主强调色） */
-  --seal-soft: #f5e4e1;
-  --ink-blue: #33465e;       /* 靛（次强调 / 链接） */
-  --indigo-soft: #e4e8ef;
-  /* 兼容旧变量名（页面里还在用） */
-  --pink: #a8322a;
-  --blue: #33465e;
-  --blue-dark: #26364a;
-  --green: #4a5d4a;
-  --red: #a8322a;
-  --amber: #8a6a2f;
-  --grad: linear-gradient(135deg, #6b665c, #a8322a);
+  /* ===== 水墨 · 黑白（明度分层，没有彩色） ===== */
+  --paper: #ffffff;
+  --paper-2: #f6f6f6;
+  --bg: #ffffff;
+  --card: #ffffff;
+  --ink: #111111;            /* 焦墨 */
+  --ink-2: #3f3f3f;          /* 重墨 */
+  --ink-3: #767676;          /* 淡墨 */
+  --line: #e3e3e3;
+  --line-soft: #efefef;
+  --seal: #111111;           /* 强调 = 墨本身 */
+  --seal-soft: #f0f0f0;
+  --ink-blue: #111111;
+  --indigo-soft: #f0f0f0;
+  /* 兼容旧变量名 */
+  --pink: #111111;
+  --blue: #111111;
+  --blue-dark: #000000;
+  --green: #3f3f3f;
+  --red: #111111;
+  --amber: #5c5c5c;
+  --grad: linear-gradient(135deg, #4a4a4a, #111111);
   --radius: 10px;
   --radius-sm: 6px;
-  --shadow-sm: 0 1px 2px rgba(60, 50, 40, .06);
-  --shadow: 0 2px 8px rgba(60, 50, 40, .07), 0 14px 34px rgba(60, 50, 40, .06);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05);
+  --shadow: 0 2px 8px rgba(0, 0, 0, .06), 0 14px 34px rgba(0, 0, 0, .05);
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-  /* 标题用宋/楷，正文保持无衬线（长文好读） */
   --font-serif: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  /* 壁纸层（皮肤模块会覆盖这两个变量） */
+  --wallpaper: none;
+  --wallpaper-opacity: 0;
 }
 
 * { box-sizing: border-box; }
@@ -428,12 +430,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -.01em; }
    水墨风收尾：宣纸纹底、宋体标题、朱砂细线
    ============================================================ */
 body {
-  background-color: var(--paper);
-  background-image:
-    radial-gradient(circle at 18% 12%, rgba(120, 104, 80, .05), transparent 42%),
-    radial-gradient(circle at 82% 78%, rgba(120, 104, 80, .045), transparent 46%),
-    repeating-linear-gradient(92deg, rgba(122, 108, 84, .022) 0 2px, transparent 2px 5px);
-  background-attachment: fixed;
+  background-color: var(--bg);
+  background-image: none;
 }
 h1, h2, h3, .brand-name, .hero h1, .modal h3 {
   font-family: var(--font-serif);
@@ -451,3 +449,20 @@ h1, h2, h3, .brand-name, .hero h1, .modal h3 {
 .nav-item.active, .nav-item:hover { background: rgba(31, 29, 26, .06); }
 a { color: var(--ink-blue); }
 ::selection { background: rgba(168, 50, 42, .16); }
+
+/* ============================================================
+   壁纸层（皮肤模块控制：--wallpaper / --wallpaper-opacity）
+   ============================================================ */
+html::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: var(--wallpaper);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: var(--wallpaper-opacity);
+  pointer-events: none;
+  z-index: 0;
+}
+body { position: relative; z-index: 1; background-color: var(--bg); }

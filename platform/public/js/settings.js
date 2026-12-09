@@ -1,7 +1,11 @@
 // platform/public/js/settings.js
-// 每个账号自己的大模型 API 配置（默认 DeepSeek，服务端加密保存）
+// 每个账号自己的大模型 API 配置（默认 DeepSeek，服务端加密保存）+ 外观（皮肤 / 壁纸）
 import { api } from './api.js'
 import { bootShell, esc, timeAgo, toast, $ } from './shell.js'
+import {
+  SKINS, currentSkinId, currentWallpaper, currentWallpaperOpacity,
+  applySkin, applyWallpaper, applyWallpaperOpacity, resetAppearance, fileToWallpaper
+} from './skin.js'
 
 const shell = await bootShell('settings', { requireLogin: true })
 const user = shell.user
@@ -170,6 +174,105 @@ function bind() {
 }
 
 render()
+renderAppearance()
+
+// ============================================================
+// 外观：皮肤（黑白水墨 / 旧纸 / 夜）+ 一键换壁纸
+//   换的只是壁纸和一组颜色变量；卡片、边框、圆角这些「框」是统一的
+// ============================================================
+function renderAppearance() {
+  const doc = document.getElementById('appearance-slot')
+  if (!doc) return
+  const curId = currentSkinId()
+  const wp = currentWallpaper()
+  const op = Math.round(currentWallpaperOpacity() * 100)
+
+  doc.innerHTML = `
+    <div class="card">
+      <div class="spread" style="margin-bottom:10px">
+        <div>
+          <h3>外观</h3>
+          <div class="tiny dim">只改颜色和壁纸，所有卡片/边框都是同一套「框」，不会变形</div>
+        </div>
+        <button class="btn btn-sm" id="btn-appearance-reset">恢复默认</button>
+      </div>
+
+      <div class="field">
+        <label class="label">皮肤</label>
+        <div class="row" style="gap:8px;flex-wrap:wrap" id="skin-picker">
+          ${SKINS.map(s => `
+            <button class="btn btn-sm ${s.id === curId ? 'btn-primary' : ''}" data-skin="${s.id}" title="${esc(s.desc)}">
+              ${esc(s.label)}
+            </button>`).join('')}
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:14px">
+        <label class="label">壁纸</label>
+        <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+          <input type="file" id="wp-file" accept="image/*" style="display:none">
+          <button class="btn btn-sm" id="btn-wp-pick">${wp ? '换一张壁纸…' : '选择图片作壁纸…'}</button>
+          ${wp ? '<button class="btn btn-sm btn-danger" id="btn-wp-clear">去掉壁纸</button>' : ''}
+          <span class="tiny dim">建议水墨 / 黑白纹样，横图更好看</span>
+        </div>
+        <div class="row" style="gap:10px;align-items:center;margin-top:10px">
+          <span class="tiny dim" style="min-width:56px">显示强度</span>
+          <input type="range" id="wp-op" min="0" max="60" value="${op}" style="flex:1;max-width:260px">
+          <span class="tiny mono" id="wp-op-val">${op}%</span>
+        </div>
+        <div class="hint" style="margin-top:6px">强度越低越不抢内容；0% 等于不显示。设置只存在本机浏览器，不动账号数据。</div>
+      </div>
+    </div>`
+}
+
+const appSlot = document.getElementById('appearance-slot')
+appSlot.addEventListener('click', e => {
+  const skinBtn = e.target.closest('[data-skin]')
+  if (skinBtn) {
+    applySkin(skinBtn.dataset.skin)
+    renderAppearance()
+    toast('已切换皮肤：' + skinBtn.textContent.trim(), 'ok')
+    return
+  }
+  if (e.target.id === 'btn-appearance-reset') {
+    resetAppearance()
+    renderAppearance()
+    toast('已恢复默认外观', 'ok')
+    return
+  }
+  if (e.target.id === 'btn-wp-pick') {
+    const f = document.getElementById('wp-file')
+    if (f) f.click()
+    return
+  }
+  if (e.target.id === 'btn-wp-clear') {
+    applyWallpaper('')
+    renderAppearance()
+    toast('壁纸已去掉', 'ok')
+  }
+})
+
+appSlot.addEventListener('change', async e => {
+  if (e.target.id === 'wp-file') {
+    const f = e.target.files && e.target.files[0]
+    if (!f) return
+    try {
+      const url = await fileToWallpaper(f)
+      applyWallpaper(url)
+      renderAppearance()
+      toast('壁纸已换上（只在本机生效）', 'ok')
+    } catch (err) { toast(err.message || '换壁纸失败', 'err') }
+  }
+})
+
+appSlot.addEventListener('input', e => {
+  if (e.target.id === 'wp-op') {
+    const v = Number(e.target.value)
+    applyWallpaperOpacity(v / 100)
+    const lab = document.getElementById('wp-op-val')
+    if (lab) lab.textContent = v + '%'
+  }
+})
 
 $('#aside').innerHTML = `
   <div class="card">

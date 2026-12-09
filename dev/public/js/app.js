@@ -12,6 +12,10 @@ import * as panels from './panels.js'
 import { toast, openModal, confirmDialog, promptDialog, showSourceDialog, esc, el } from './ui.js'
 import { autoLayout, nodeSize } from './layout.js'
 import { isValidNodeName, NAME_MAX } from './parse-rules.js'
+import {
+  SKINS, currentSkinId, currentWallpaper, currentWallpaperOpacity,
+  applySkin, applyWallpaper, applyWallpaperOpacity, resetAppearance, fileToWallpaper, bootSkin
+} from './skin.js'
 
 const KIND_LABEL = { symptom: '症状', symptom_group: '症状筛选', pulse: '脉象', summary: '证候', formula: '方剂' }
 const KIND_ORDER = ['symptom_group', 'symptom', 'pulse', 'summary', 'formula']
@@ -22,6 +26,7 @@ let activeTab = 'inspect'
 // ------------------------------------------------------------
 
 async function boot() {
+  bootSkin()
   initCanvas()
   wireHooks()
   wireToolbar()
@@ -883,6 +888,8 @@ function renderKeyHelp() {
 function wireKeyHelp() {
   const btn = document.getElementById('keyhelp-toggle')
   if (btn) btn.addEventListener('click', () => toggleKeyHelp())
+  const ap = document.getElementById('btn-appearance')
+  if (ap) ap.addEventListener('click', openAppearanceDialog)
   renderKeyHelp()
   // 选中态变化 / 打开对话框时，提示内容跟着换
   on('model-changed', () => renderKeyHelp())
@@ -902,6 +909,80 @@ function toggleKeyHelp() {
   try { localStorage.setItem('tcm.keyhelp', keyhelpOn ? '1' : '0') } catch (_) {}
   renderKeyHelp()
   toast(keyhelpOn ? '操作提示已打开（? 键切换）' : '操作提示已隐藏（? 键切换）', 'ok', 3000)
+}
+
+// ------------------------------------------------------------
+// 外观：换皮肤 / 换壁纸（只改颜色和壁纸；节点框、面板框一律不变形）
+// ------------------------------------------------------------
+function openAppearanceDialog() {
+  const render = () => {
+    const cur = currentSkinId()
+    const wp = currentWallpaper()
+    const op = Math.round(currentWallpaperOpacity() * 100)
+    return `<div class="stack">
+      <div class="form-row"><div class="form-label">皮肤</div>
+        <div class="radio-row">
+          ${SKINS.map(s => `<button class="btn btn-sm ${s.id === cur ? 'btn-primary' : ''}" data-skin="${s.id}" title="${esc(s.desc)}">${esc(s.label)}</button>`).join('')}
+        </div></div>
+      <div class="form-row"><div class="form-label">壁纸</div>
+        <div class="radio-row">
+          <input type="file" id="ap-file" accept="image/*" style="display:none">
+          <button class="btn btn-sm" id="ap-pick">${wp ? '换一张…' : '选择图片…'}</button>
+          ${wp ? '<button class="btn btn-sm btn-ghost" id="ap-clear">去掉壁纸</button>' : ''}
+        </div></div>
+      <div class="form-row"><div class="form-label">壁纸强度 <span class="mono" id="ap-op-val">${op}%</span></div>
+        <input type="range" id="ap-op" min="0" max="60" value="${op}" style="width:100%">
+      </div>
+      <div class="hint">只影响观感：节点/面板的尺寸与圆角不变。设置存本机浏览器。</div>
+    </div>`
+  }
+  const m = openModal({
+    title: '外观',
+    width: 'min(620px,94vw)',
+    body: render(),
+    buttons: [
+      { label: '恢复默认', onClick: (c, body) => { resetAppearance(); body.innerHTML = render(); bind(body); toast('已恢复默认外观', 'ok') } },
+      { label: '关闭', kind: 'primary', onClick: c => c() }
+    ],
+    hint: '点按钮即时生效，不用保存'
+  })
+
+  const bind = body => {
+    body.querySelectorAll('[data-skin]').forEach(b => b.addEventListener('click', () => {
+      applySkin(b.dataset.skin)
+      body.innerHTML = render()
+      bind(body)
+    }))
+    const pick = body.querySelector('#ap-pick')
+    const file = body.querySelector('#ap-file')
+    if (pick && file) {
+      pick.addEventListener('click', () => file.click())
+      file.addEventListener('change', async () => {
+        const f = file.files && file.files[0]
+        if (!f) return
+        try {
+          applyWallpaper(await fileToWallpaper(f))
+          body.innerHTML = render()
+          bind(body)
+          toast('壁纸已换（只在本机生效）', 'ok')
+        } catch (e) { toast(e.message || '换壁纸失败', 'err') }
+      })
+    }
+    const clr = body.querySelector('#ap-clear')
+    if (clr) clr.addEventListener('click', () => {
+      applyWallpaper('')
+      body.innerHTML = render()
+      bind(body)
+      toast('壁纸已去掉', 'ok')
+    })
+    const op = body.querySelector('#ap-op')
+    if (op) op.addEventListener('input', () => {
+      applyWallpaperOpacity(Number(op.value) / 100)
+      const lab = body.querySelector('#ap-op-val')
+      if (lab) lab.textContent = op.value + '%'
+    })
+  }
+  bind(m.body)
 }
 
 // ------------------------------------------------------------

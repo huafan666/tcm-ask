@@ -1,6 +1,10 @@
 // platform/public/js/shell.js
 // 左导航 / 头像 / 时间 / toast / modal 等全站共用件
 import { api } from './api.js'
+import { bootSkin } from './skin.js'
+
+// 每个页面都经过这里 → 外观（皮肤 + 壁纸）在这里统一套用
+bootSkin()
 
 export const $ = (sel, root) => (root || document).querySelector(sel)
 export const $$ = (sel, root) => [...(root || document).querySelectorAll(sel)]

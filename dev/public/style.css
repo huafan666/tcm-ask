@@ -9,63 +9,63 @@
 /* ===== 变量 ===== */
 :root{
   /* --- 底色层（深蓝灰，非纯黑） --- */
-  --bg:#14120f;              /* 页面底 */
-  --bg-canvas:#0f0e0b;       /* 画布底 */
-  --panel:#1a1713;           /* 面板 / 顶栏 / 状态栏 */
-  --card:#211d18;            /* 卡片 / 按钮 / 输入外壳 */
-  --input:#17140f;           /* 输入框内底 */
-  --hover:rgba(255,255,255,.045);
-  --hover-strong:rgba(255,255,255,.075);
-  --active-row:rgba(184,65,47,.14);
+  --bg:#0b0b0b;              /* 页面底 */
+  --bg-canvas:#080808;       /* 画布底 */
+  --panel:#131313;           /* 面板 / 顶栏 / 状态栏 */
+  --card:#1b1b1b;            /* 卡片 / 按钮 / 输入外壳 */
+  --input:#101010;           /* 输入框内底 */
+  --hover:rgba(255,255,255,.05);
+  --hover-strong:rgba(255,255,255,.09);
+  --active-row:rgba(255,255,255,.10);
 
   /* --- 边框 --- */
-  --border:rgba(226,215,192,.10);
-  --border-strong:rgba(226,215,192,.17);
-  --border-input:rgba(226,215,192,.15);
+  --border:rgba(255,255,255,.10);
+  --border-strong:rgba(255,255,255,.18);
+  --border-input:rgba(255,255,255,.16);
 
   /* --- 文字 --- */
-  --text:#ece5d6;            /* 主文字 */
-  --text-2:#a89d89;          /* 次要文字 */
-  --text-3:#8b8272;          /* 三级 / 节点 name */
-  --text-disabled:#6a6256;   /* 禁用 / 占位 */
-  --text-toolbar:#9c9280;    /* 工具条与提示小字 */
-  --text-bright:#c9c0ae;     /* 面板小标题 */
+  --text:#f2f2f2;            /* 主文字 */
+  --text-2:#a8a8a8;          /* 次要文字 */
+  --text-3:#8a8a8a;          /* 三级 / 节点 name */
+  --text-disabled:#6a6a6a;   /* 禁用 / 占位 */
+  --text-toolbar:#9c9c9c;    /* 工具条与提示小字 */
+  --text-bright:#d0d0d0;     /* 面板小标题 */
 
   /* --- 主色（保存 / 聚焦 / 框选 / 正在拖的连线） --- */
-  --accent:#b8412f;
-  --accent-hover:#9b3223;
-  --accent-soft:rgba(184,65,47,.16);
-  --accent-ring:rgba(184,65,47,.20);
-  --accent-text:#e8a598;
-  --accent-ink:#fdf6ef;      /* 主色底上的深色文字 */
+  --accent:#e8e8e8;
+  --accent-hover:#ffffff;
+  --accent-soft:rgba(255,255,255,.12);
+  --accent-ring:rgba(255,255,255,.16);
+  --accent-text:#ffffff;
+  --accent-ink:#0b0b0b;      /* 主色底上的深色文字 */
 
   /* --- 语义色 --- */
-  --ok:#7d9a6e;
-  --warn:#c99a4b;
-  --danger:#d1685c;
+  --ok:#d8d8d8;
+  --warn:#bdbdbd;
+  --danger:#9a9a9a;
 
   /* --- 节点种类（核心语义，四色区分度优先） --- */
-  --k-symptom:#6fa8c4;       /* 症状 · 青蓝 */
-  --k-symptom-group:#b8626a; /* 症状筛选组 · 玫红（上位粗筛层，不参与推理） */
-  --k-pulse:#8b7bb0;         /* 脉象 · 紫 */
-  --k-summary:#c99a4b;       /* 证候 · 琥珀 */
-  --k-formula:#7d9a6e;       /* 方剂 · 绿 */
+  --k-symptom:#cfcfcf;       /* 症状 · 青蓝 */
+  --k-symptom-group:#8a8a8a; /* 症状筛选组 · 玫红（上位粗筛层，不参与推理） */
+  --k-pulse:#b4b4b4;         /* 脉象 · 紫 */
+  --k-summary:#e6e6e6;       /* 证候 · 琥珀 */
+  --k-formula:#ffffff;       /* 方剂 · 绿 */
 
   /* --- 模拟状态 --- */
-  --s-yes:#7d9a6e;           /* 已知为是 */
-  --s-no:#d1685c;            /* 已知为否 */
-  --s-unknown:#6a6256;       /* 未知 / 未问 */
-  --glow-yes:rgba(125,154,110,.5);
+  --s-yes:#e8e8e8;           /* 已知为是 */
+  --s-no:#7a7a7a;            /* 已知为否 */
+  --s-unknown:#5c5c5c;       /* 未知 / 未问 */
+  --glow-yes:rgba(255,255,255,.45);
   --no-opacity:.55;          /* 判否节点整体压暗 */
   --dim-opacity:.18;         /* 聚焦模式被过滤节点 */
 
   /* --- 连线 --- */
-  --edge-yes:#7d9a6e;
-  --edge-no:#b8574c;
-  --edge-hover:#e8a598;
-  --edge-ghost:#5c5548;
-  --edge-label:#c9c0ae;
-  --edge-label-no:#b8626a;
+  --edge-yes:#d0d0d0;
+  --edge-no:#7d7d7d;
+  --edge-hover:#ffffff;
+  --edge-ghost:#565656;
+  --edge-label:#d0d0d0;
+  --edge-label-no:#9a9a9a;
   --conflict:#fb923c;        /* 引擎判否但按 OR 语义仍有路径 ⚠ */
 
   /* --- 尺寸 --- */
@@ -1705,16 +1705,22 @@ kbd{
 }
 .keyhint .sep{color:rgba(148,163,184,.45)}
 
-/* ============================================================
-   水墨：墨底上加一点宣纸纤维质感（很淡，不抢内容）
-   ============================================================ */
-body, .canvas-wrap {
-  background-image:
-    radial-gradient(circle at 22% 14%, rgba(236,229,214,.028), transparent 46%),
-    radial-gradient(circle at 78% 84%, rgba(236,229,214,.022), transparent 50%),
-    repeating-linear-gradient(92deg, rgba(236,229,214,.012) 0 2px, transparent 2px 5px);
-}
 .panel-head, .modal-head h3, .insp-title, .brand-name {
   font-family: "Songti SC", "STSong", "Source Han Serif SC", "SimSun", Georgia, serif;
   letter-spacing: .02em;
+}
+
+/* ============================================================
+   壁纸层（皮肤模块控制：--wallpaper / --wallpaper-opacity）
+   ============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: var(--wallpaper, none);
+  background-size: cover;
+  background-position: center;
+  opacity: var(--wallpaper-opacity, 0);
+  pointer-events: none;
+  z-index: 0;
 }
