@@ -315,7 +315,7 @@ function renderEdges(nodes, vp, lod) {
         if (label.length) {
           const t = el('text', {
             class: 'edge-label', x: mx, y: my, 'text-anchor': 'middle',
-            fill: c.pol === 'no' ? '#fb7185' : '#94a3b8'
+            fill: c.pol === 'no' ? '#b8626a' : '#8b8272'
           }, label.join(' '))
           frag.appendChild(t)
         }
@@ -378,7 +378,7 @@ function renderNodes(nodes, vp, lod) {
       const label = st === 'yes' ? '是' : (st === 'no' ? '否' : '未知')
       g.appendChild(el('text', {
         class: 'node-state', x: w - 12, y: badgeY + 11.5, 'text-anchor': 'end',
-        fill: st === 'yes' ? '#34d399' : (st === 'no' ? '#f87171' : '#64748b')
+        fill: st === 'yes' ? '#7d9a6e' : (st === 'no' ? '#d1685c' : '#6a6256')
       }, label))
     }
 
@@ -425,17 +425,17 @@ function renderLegend(nodes) {
       const t = byName.get(c.ref)
       const label = (t ? (t.title || t.name) : c.ref + '（不存在）') + (c.pol === 'no' ? '(非)' : '')
       const ev = condEval(n.name, c.ref, c.pol)
-      const color = ev === 'ok' ? '#34d399'
-        : ev === 'no' ? '#f87171'
-          : ev === 'unknown' ? '#94a3b8'
-            : (c.pol === 'no' ? '#fb7185' : '#5eead4')
+      const color = ev === 'ok' ? '#7d9a6e'
+        : ev === 'no' ? '#d1685c'
+          : ev === 'unknown' ? '#8b8272'
+            : (c.pol === 'no' ? '#b8626a' : '#e8a598')
       return { label, color }
     })
     const pe = ex && ex.paths ? ex.paths[pi] : null
     const status = pe
-      ? (pe.status === 'ok' ? { t: '✓ 全部满足', c: '#34d399' }
-        : pe.status === 'blocked' ? { t: '✗ 被阻断', c: '#f87171' }
-          : { t: '待确认', c: '#fbbf24' })
+      ? (pe.status === 'ok' ? { t: '✓ 全部满足', c: '#7d9a6e' }
+        : pe.status === 'blocked' ? { t: '✗ 被阻断', c: '#d1685c' }
+          : { t: '待确认', c: '#c99a4b' })
       : null
     return { pi, segs, status }
   })
@@ -459,7 +459,7 @@ function renderLegend(nodes) {
   rows.forEach((r, i) => {
     const ty = padY + headH + i * lineH + 4
     const t = el('text', { x: padX, y: ty, 'font-size': 11.5 })
-    t.appendChild(el('tspan', { fill: '#fbbf24', 'font-weight': 600 }, '路径' + (CIRCLED[r.pi] || (r.pi + 1)) + ' '))
+    t.appendChild(el('tspan', { fill: '#c99a4b', 'font-weight': 600 }, '路径' + (CIRCLED[r.pi] || (r.pi + 1)) + ' '))
     r.segs.forEach((s, k) => {
       if (k) t.appendChild(el('tspan', { fill: '#475569' }, ' · '))
       t.appendChild(el('tspan', { fill: s.color }, s.label))
@@ -472,7 +472,7 @@ function renderLegend(nodes) {
 
   if (n.needs.length > MAXROWS) {
     g.appendChild(el('text', {
-      x: padX, y: padY + headH + rows.length * lineH + 4, 'font-size': 11, fill: '#64748b'
+      x: padX, y: padY + headH + rows.length * lineH + 4, 'font-size': 11, fill: '#6a6256'
     }, `…还有 ${n.needs.length - MAXROWS} 条路径（完整列表见右侧「检视器」）`))
   }
 

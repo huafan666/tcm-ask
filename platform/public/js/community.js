@@ -42,7 +42,7 @@ async function renderDetail(id) {
         <button class="icon-btn ${post.liked ? 'liked' : ''}" id="btn-like">♡ <span id="like-n">${post.likeCount}</span></button>
         <span class="icon-btn">💬 ${post.comments.length}</span>
         ${user && (user.id === post.author.id || user.role === 'admin')
-          ? '<button class="icon-btn" id="btn-del" style="margin-left:auto;color:#e0245e">删除</button>' : ''}
+          ? '<button class="icon-btn" id="btn-del" style="margin-left:auto;color:#a8322a">删除</button>' : ''}
       </div>
     </article>
 

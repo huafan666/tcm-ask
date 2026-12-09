@@ -9,63 +9,63 @@
 /* ===== 变量 ===== */
 :root{
   /* --- 底色层（深蓝灰，非纯黑） --- */
-  --bg:#0f141b;              /* 页面底 */
-  --bg-canvas:#0d1218;       /* 画布底 */
-  --panel:#151b23;           /* 面板 / 顶栏 / 状态栏 */
-  --card:#1b232d;            /* 卡片 / 按钮 / 输入外壳 */
-  --input:#131a22;           /* 输入框内底 */
+  --bg:#14120f;              /* 页面底 */
+  --bg-canvas:#0f0e0b;       /* 画布底 */
+  --panel:#1a1713;           /* 面板 / 顶栏 / 状态栏 */
+  --card:#211d18;            /* 卡片 / 按钮 / 输入外壳 */
+  --input:#17140f;           /* 输入框内底 */
   --hover:rgba(255,255,255,.045);
   --hover-strong:rgba(255,255,255,.075);
-  --active-row:rgba(20,184,166,.10);
+  --active-row:rgba(184,65,47,.14);
 
   /* --- 边框 --- */
-  --border:rgba(255,255,255,.08);
-  --border-strong:rgba(255,255,255,.14);
-  --border-input:rgba(255,255,255,.12);
+  --border:rgba(226,215,192,.10);
+  --border-strong:rgba(226,215,192,.17);
+  --border-input:rgba(226,215,192,.15);
 
   /* --- 文字 --- */
-  --text:#e6edf5;            /* 主文字 */
-  --text-2:#93a4b8;          /* 次要文字 */
-  --text-3:#7f92a6;          /* 三级 / 节点 name */
-  --text-disabled:#5b6b7c;   /* 禁用 / 占位 */
-  --text-toolbar:#8fa3b8;    /* 工具条与提示小字 */
-  --text-bright:#b9c7d6;     /* 面板小标题 */
+  --text:#ece5d6;            /* 主文字 */
+  --text-2:#a89d89;          /* 次要文字 */
+  --text-3:#8b8272;          /* 三级 / 节点 name */
+  --text-disabled:#6a6256;   /* 禁用 / 占位 */
+  --text-toolbar:#9c9280;    /* 工具条与提示小字 */
+  --text-bright:#c9c0ae;     /* 面板小标题 */
 
   /* --- 主色（保存 / 聚焦 / 框选 / 正在拖的连线） --- */
-  --accent:#14b8a6;
-  --accent-hover:#0d9c8d;
-  --accent-soft:rgba(20,184,166,.14);
-  --accent-ring:rgba(20,184,166,.16);
-  --accent-text:#5eead4;
-  --accent-ink:#06231f;      /* 主色底上的深色文字 */
+  --accent:#b8412f;
+  --accent-hover:#9b3223;
+  --accent-soft:rgba(184,65,47,.16);
+  --accent-ring:rgba(184,65,47,.20);
+  --accent-text:#e8a598;
+  --accent-ink:#fdf6ef;      /* 主色底上的深色文字 */
 
   /* --- 语义色 --- */
-  --ok:#34d399;
-  --warn:#fbbf24;
-  --danger:#f87171;
+  --ok:#7d9a6e;
+  --warn:#c99a4b;
+  --danger:#d1685c;
 
   /* --- 节点种类（核心语义，四色区分度优先） --- */
-  --k-symptom:#38bdf8;       /* 症状 · 青蓝 */
-  --k-symptom-group:#fb7185; /* 症状筛选组 · 玫红（上位粗筛层，不参与推理） */
-  --k-pulse:#a78bfa;         /* 脉象 · 紫 */
-  --k-summary:#fbbf24;       /* 证候 · 琥珀 */
-  --k-formula:#34d399;       /* 方剂 · 绿 */
+  --k-symptom:#6fa8c4;       /* 症状 · 青蓝 */
+  --k-symptom-group:#b8626a; /* 症状筛选组 · 玫红（上位粗筛层，不参与推理） */
+  --k-pulse:#8b7bb0;         /* 脉象 · 紫 */
+  --k-summary:#c99a4b;       /* 证候 · 琥珀 */
+  --k-formula:#7d9a6e;       /* 方剂 · 绿 */
 
   /* --- 模拟状态 --- */
-  --s-yes:#34d399;           /* 已知为是 */
-  --s-no:#f87171;            /* 已知为否 */
-  --s-unknown:#64748b;       /* 未知 / 未问 */
-  --glow-yes:rgba(52,211,153,.55);
+  --s-yes:#7d9a6e;           /* 已知为是 */
+  --s-no:#d1685c;            /* 已知为否 */
+  --s-unknown:#6a6256;       /* 未知 / 未问 */
+  --glow-yes:rgba(125,154,110,.5);
   --no-opacity:.55;          /* 判否节点整体压暗 */
   --dim-opacity:.18;         /* 聚焦模式被过滤节点 */
 
   /* --- 连线 --- */
-  --edge-yes:#3f6f6a;
-  --edge-no:#a04a5a;
-  --edge-hover:#5eead4;
-  --edge-ghost:#4b5a6b;
-  --edge-label:#cbd5e1;
-  --edge-label-no:#fb7185;
+  --edge-yes:#7d9a6e;
+  --edge-no:#b8574c;
+  --edge-hover:#e8a598;
+  --edge-ghost:#5c5548;
+  --edge-label:#c9c0ae;
+  --edge-label-no:#b8626a;
   --conflict:#fb923c;        /* 引擎判否但按 OR 语义仍有路径 ⚠ */
 
   /* --- 尺寸 --- */
@@ -1142,7 +1142,7 @@ rect.minimap-view,svg .minimap-view{
   color:var(--text-2);
 }
 .pol-yes{background:rgba(56,189,248,.16);color:#7dd3fc}
-.pol-no{background:rgba(248,113,113,.16);color:#fb7185}
+.pol-no{background:rgba(209,104,92,.16);color:#b8626a}
 
 .path-status{font-size:11px;flex:none}
 .path-ok{color:var(--ok)}
@@ -1649,7 +1649,7 @@ rect.minimap-view,svg .minimap-view{
   border-radius:8px;padding:8px 10px;margin:6px 0 2px;
   display:flex;flex-direction:column;gap:3px;
 }
-.prov-box .prov-label{color:#5eead4;font-weight:600;font-size:12px}
+.prov-box .prov-label{color:#e8a598;font-weight:600;font-size:12px}
 .prov-box .prov-ref{color:var(--text);font-size:12px}
 .prov-box .prov-note{color:var(--text-2);font-size:11px}
 .prov-box .prov-label{display:flex;align-items:center;gap:6px}
@@ -1704,3 +1704,17 @@ kbd{
   font-size:11px;color:var(--text-2);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;
 }
 .keyhint .sep{color:rgba(148,163,184,.45)}
+
+/* ============================================================
+   水墨：墨底上加一点宣纸纤维质感（很淡，不抢内容）
+   ============================================================ */
+body, .canvas-wrap {
+  background-image:
+    radial-gradient(circle at 22% 14%, rgba(236,229,214,.028), transparent 46%),
+    radial-gradient(circle at 78% 84%, rgba(236,229,214,.022), transparent 50%),
+    repeating-linear-gradient(92deg, rgba(236,229,214,.012) 0 2px, transparent 2px 5px);
+}
+.panel-head, .modal-head h3, .insp-title, .brand-name {
+  font-family: "Songti SC", "STSong", "Source Han Serif SC", "SimSun", Georgia, serif;
+  letter-spacing: .02em;
+}

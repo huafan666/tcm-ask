@@ -11,9 +11,9 @@ const esc = s => String(s === undefined || s === null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 const SRC_TAG = {
-  shanghanlun: { text: '伤寒', color: '#0074cc', bg: '#eaf5fe' },
-  jinkui: { text: '金匮', color: '#b7791f', bg: '#fff8e8' },
-  manual: { text: '人工', color: '#d62976', bg: '#fdeef5' }
+  shanghanlun: { text: '伤寒', color: '#26364a', bg: '#eaf5fe' },
+  jinkui: { text: '金匮', color: '#8a6a2f', bg: '#fff8e8' },
+  manual: { text: '人工', color: '#a8322a', bg: '#fdeef5' }
 }
 
 let lastSid = null
@@ -26,7 +26,7 @@ function tag(srcId, label) {
 
 function condLine(c, node) {
   const mark = c.satisfied ? '✓' : (c.state === 'no' ? '✗' : '?')
-  const color = c.satisfied ? '#0074cc' : (c.state === 'no' ? '#e0245e' : '#8b98a5')
+  const color = c.satisfied ? '#26364a' : (c.state === 'no' ? '#a8322a' : '#857e73')
   const p = node && node.provenance
   const src = p ? tag(p.sourceIdFromLabel || sourceIdOf(p), p.label) : ''
   const ref = p && p.refs && p.refs.length ? esc(String(p.refs[0]).slice(0, 26)) : ''
@@ -69,9 +69,9 @@ function render(chain) {
     const rows = t.path.map(c => condLine(c, chain.nodes[c.name])).join('')
     const label = t.pathTotal > 1 ? `三元组 ${t.pathIndex + 1} / 共 ${t.pathTotal} 条` : '三元组'
     return `<div style="margin-top:7px">
-      <div style="font-weight:600;font-size:11.5px;color:#536471">
+      <div style="font-weight:600;font-size:11.5px;color:#55504a">
         ${esc(t.title)}
-        <span style="font-weight:400;color:#8b98a5;font-size:10.5px"> · ${esc(label)} · 全部满足</span>
+        <span style="font-weight:400;color:#857e73;font-size:10.5px"> · ${esc(label)} · 全部满足</span>
       </div>
       ${rows}
     </div>`
@@ -80,12 +80,12 @@ function render(chain) {
   const box = document.createElement('div')
   box.className = 'tcm-chain-inline'
   box.style.cssText = 'margin-top:12px;padding-top:10px;border-top:1px dashed #dbdbdb;' +
-    'font-family:inherit;color:#536471'
+    'font-family:inherit;color:#55504a'
   box.innerHTML = `
-    <div style="font-size:11.5px;font-weight:700;color:#536471;letter-spacing:.02em">
+    <div style="font-size:11.5px;font-weight:700;color:#55504a;letter-spacing:.02em">
       辨证依据 · 这条结论是怎么推出来的（谁录入的）
     </div>
-    <div style="font-size:10.5px;color:#8b98a5;line-height:1.5;margin-top:2px">
+    <div style="font-size:10.5px;color:#857e73;line-height:1.5;margin-top:2px">
       每条三元组内部全部满足才成立；后面的标签是「出自哪本书」，再往后是录入人。
     </div>
     ${blocks}`
@@ -129,7 +129,7 @@ function attachInlineHint(text) {
   if (!bubble) return
   const hint = document.createElement('div')
   hint.className = 'tcm-inline-hint'
-  hint.style.cssText = 'margin-top:6px;padding-top:5px;border-top:1px dashed #e2e8f0;' +
+  hint.style.cssText = 'margin-top:6px;padding-top:5px;border-top:1px dashed #e8e2d4;' +
     'font-size:11px;line-height:1.5;color:#9aa7b4;font-family:inherit'
   hint.textContent = text
   bubble.appendChild(hint)

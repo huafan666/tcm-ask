@@ -189,8 +189,8 @@ function noteFieldHtml(node, ro) {
 
 // 录入人头像徽标：圆形首字 + 名字，配色由名字哈希决定（同一个人永远同色）
 const PERSON_COLORS = [
-  ['#14b8a6', '#06231f'], ['#38bdf8', '#082f49'], ['#a78bfa', '#2e1065'],
-  ['#fbbf24', '#422006'], ['#f472b6', '#500724'], ['#34d399', '#022c22']
+  ['#b8412f', '#06231f'], ['#6fa8c4', '#082f49'], ['#8b7bb0', '#2e1065'],
+  ['#c99a4b', '#422006'], ['#f472b6', '#500724'], ['#7d9a6e', '#022c22']
 ]
 function personColor(name) {
   let h = 0
@@ -216,7 +216,7 @@ function personChipHtml(name, verified) {
 function provBottomHtml(node) {
   const p = node.provenance
   const srcTag = (id) => {
-    const map = { shanghanlun: ['伤寒', '#5eead4', 'rgba(20,184,166,.16)'], jinkui: ['金匮', '#fbbf24', 'rgba(251,191,36,.16)'], manual: ['人工', '#c4b5fd', 'rgba(167,139,250,.16)'] }
+    const map = { shanghanlun: ['伤寒', '#e8a598', 'rgba(20,184,166,.16)'], jinkui: ['金匮', '#c99a4b', 'rgba(251,191,36,.16)'], manual: ['人工', '#c4b5fd', 'rgba(167,139,250,.16)'] }
     const m = map[id] || ['其它', 'var(--text-2)', 'rgba(255,255,255,.08)']
     return '<span style="padding:0 5px;border-radius:5px;font-size:10px;font-weight:700;line-height:16px;color:' + m[1] + ';background:' + m[2] + '">' + m[0] + '</span>'
   }

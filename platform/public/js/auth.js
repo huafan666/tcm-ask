@@ -43,12 +43,12 @@ $('#form').onsubmit = async e => {
     }
     const r = await api.register(body)
     if (r.needsApproval) {
-      msg.innerHTML = '<span style="color:#b7791f">注册成功，医生账号需要管理员开通后才能录入条文。现在可以先登录问诊与逛社区。</span>'
+      msg.innerHTML = '<span style="color:#8a6a2f">注册成功，医生账号需要管理员开通后才能录入条文。现在可以先登录问诊与逛社区。</span>'
     }
     await api.login({ username, password })
     location.href = r.needsApproval ? '/me' : next
   } catch (err) {
-    msg.innerHTML = '<span style="color:#e0245e">' + esc(err.message) + '</span>'
+    msg.innerHTML = '<span style="color:#a8322a">' + esc(err.message) + '</span>'
   }
 }
 

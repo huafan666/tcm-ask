@@ -630,7 +630,7 @@ const server = http.createServer(async (req, res) => {
     // ---- API ----
     if (pathname.startsWith('/api/')) {
       const hit = match(method, pathname)
-      if (!hit) return sendJson(res, { ok: false, error: `未知接口 ${method} ${pathname}` }, 404)
+      if (!hit) return sendJson(res, { ok: false, error: `未知接口 ${method} ${pathname}（如果你刚更新过代码，先重启一次平台：关掉黑窗口再双击 启动平台.bat）` }, 404)
 
       const ctx = {
         req, res, params: hit.params, query: url.searchParams,

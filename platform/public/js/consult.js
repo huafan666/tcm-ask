@@ -62,7 +62,7 @@ if (user) {
             title: '辨证记录 · ' + timeAgo(item.createdAt),
             body: `
               <div class="small muted" style="margin-bottom:10px">原始描述：${esc(item.inputText || '（未记录）')}</div>
-              <div class="card" style="box-shadow:none;background:#fafafa">
+              <div class="card" style="box-shadow:none;background:#f4f1e8">
                 <div style="font-weight:700;margin-bottom:6px">辨证倾向</div>
                 <div class="small">${item.formulas.length ? item.formulas.map(f => esc(f.title)).join(' / ') : '未收敛到具体方剂'}</div>
               </div>

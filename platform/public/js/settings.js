@@ -48,7 +48,7 @@ function render() {
           <input class="input" id="f-key" type="password" autocomplete="off" spellcheck="false"
                  placeholder="${c.configured ? '已保存 ' + esc(c.keyMask) + '，留空表示不修改' : 'sk-...（去 platform.deepseek.com 申请）'}">
           <div class="hint">
-            ${c.broken ? '<span style="color:#e0245e">之前的密文解不开了（可能换过主密钥），请重新填一次。</span>' : ''}
+            ${c.broken ? '<span style="color:#a8322a">之前的密文解不开了（可能换过主密钥），请重新填一次。</span>' : ''}
             加密后存在本机数据库，接口只返回掩码 <span class="mono">${esc(c.keyMask || '—')}</span>，任何人都读不到明文。
           </div>
         </div>
@@ -150,10 +150,10 @@ function bind() {
           ${models ? `<div class="tiny dim" style="margin-top:6px">可用模型：${esc(models)}</div>` : ''}`
       } else {
         box.innerHTML = `<div class="badge badge-no">连接失败</div>
-          <div class="small" style="margin-top:6px;color:#e0245e">${esc(r.error || ('HTTP ' + r.status))}</div>`
+          <div class="small" style="margin-top:6px;color:#a8322a">${esc(r.error || ('HTTP ' + r.status))}</div>`
       }
     } catch (e) {
-      box.innerHTML = `<div class="badge badge-no">测试失败</div><div class="small" style="margin-top:6px;color:#e0245e">${esc(e.message)}</div>`
+      box.innerHTML = `<div class="badge badge-no">测试失败</div><div class="small" style="margin-top:6px;color:#a8322a">${esc(e.message)}</div>`
     }
   }
 

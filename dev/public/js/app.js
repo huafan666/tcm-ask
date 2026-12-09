@@ -66,7 +66,7 @@ function updateDirtyBadge(n) {
   const b = document.getElementById('dirty-count')
   if (b) {
     b.textContent = String(count)
-    b.style.color = count ? '#fbbf24' : ''
+    b.style.color = count ? '#c99a4b' : ''
     b.style.opacity = count ? '1' : '.6'
   }
   const btn = document.getElementById('btn-save')
@@ -261,9 +261,9 @@ function renderTotals() {
     <span class="mono">方剂 ${(st.byKind && st.byKind.formula) || 0}</span>
     <span class="mono">引用 ${st.refs || 0}</span>
     <span class="mono">OR ${st.orNodes || 0}</span>
-    ${(st.dangling && st.dangling.length) ? `<span class="mono" style="color:#f87171">悬空 ${st.dangling.length}</span>` : ''}
-    ${(st.orphans && st.orphans.length) ? `<span class="mono" style="color:#fbbf24">未被引用 ${st.orphans.length}</span>` : ''}
-    ${p.count ? `<span class="mono" style="color:#fbbf24">待保存 ${p.label}</span>` : ''}`
+    ${(st.dangling && st.dangling.length) ? `<span class="mono" style="color:#d1685c">悬空 ${st.dangling.length}</span>` : ''}
+    ${(st.orphans && st.orphans.length) ? `<span class="mono" style="color:#c99a4b">未被引用 ${st.orphans.length}</span>` : ''}
+    ${p.count ? `<span class="mono" style="color:#c99a4b">待保存 ${p.label}</span>` : ''}`
 }
 
 async function pollStatus() {
@@ -467,7 +467,7 @@ function showContextMenu(name, x, y) {
     <div class="ctxitem" data-act="source">查看源码</div>
     <div class="ctxitem" data-act="copy">复制 name</div>
     <div class="ctxsep"></div>
-    <div class="ctxitem" data-act="delete" style="color:#f87171">删除该节点…</div>`
+    <div class="ctxitem" data-act="delete" style="color:#d1685c">删除该节点…</div>`
   host.style.left = Math.min(x, window.innerWidth - 200) + 'px'
   host.style.top = Math.min(y, window.innerHeight - 260) + 'px'
   host.classList.remove('hidden')
@@ -745,7 +745,7 @@ function showNewNodeDialog(opts) {
   const o = opts || {}
   const fromNode = o.from ? node(o.from) : null
   const linkNote = fromNode
-    ? `<div class="modal-note" style="border-left-color:#14b8a6">
+    ? `<div class="modal-note" style="border-left-color:#b8412f">
         创建后会立刻连上：<b>${esc(fromNode.title || o.from)}</b> ${o.pol === 'no' ? '（非）' : ''} → 新节点
        </div>`
     : ''
@@ -920,11 +920,11 @@ async function doSave() {
 
   const fileHtml = (plan.files || []).map(f => {
     const head = f.kind === 'delete'
-      ? `<span style="color:#f87171">删除</span> ${esc(f.relPath)}`
+      ? `<span style="color:#d1685c">删除</span> ${esc(f.relPath)}`
       : f.kind === 'create'
-        ? `<span style="color:#34d399">新建</span> ${esc(f.relPath)}`
+        ? `<span style="color:#7d9a6e">新建</span> ${esc(f.relPath)}`
         : f.kind === 'rename'
-          ? `<span style="color:#fbbf24">改名</span> ${esc(f.relPath)} → ${esc(f.toPath)}`
+          ? `<span style="color:#c99a4b">改名</span> ${esc(f.relPath)} → ${esc(f.toPath)}`
           : `<span class="muted">修改</span> ${esc(f.relPath)}`
     const adds = f.diff.filter(d => d.t === '+').length
     const dels = f.diff.filter(d => d.t === '-').length

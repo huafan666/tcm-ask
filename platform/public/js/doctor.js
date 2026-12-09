@@ -56,7 +56,7 @@ $('#drafts-slot').innerHTML = `
           <div class="list-title">${esc(d.title)} ${STATUS_BADGE[d.status] || ''}</div>
           <div class="list-sub">${timeAgo(d.createdAt)} · ${esc(d.summary)}
             ${d.reviewer ? ' · 审核人 ' + esc(d.reviewer.displayName) : ''}</div>
-          ${d.reviewNote ? `<div class="tiny" style="margin-top:4px;color:#b7791f">审核意见：${esc(d.reviewNote)}</div>` : ''}
+          ${d.reviewNote ? `<div class="tiny" style="margin-top:4px;color:#8a6a2f">审核意见：${esc(d.reviewNote)}</div>` : ''}
         </div>
         <button class="btn btn-sm" data-draft="${d.id}">看详情</button>
       </div>`).join('')}</div>` : '<div class="empty">还没有提交过条文</div>'}

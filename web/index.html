@@ -17,24 +17,24 @@ html, body { height: 100%; margin: 0; }
 
 :root {
   /* 中性色（白底为基调，靠层次而不是阴影区分） */
-  --bg: #ffffff;
-  --bg-soft: #f7f8fa;      /* 对话区底色 */
-  --surface: #ffffff;      /* 卡片 */
+  --bg: #fffdf7;
+  --bg-soft: #f4f1e8;      /* 对话区底色 */
+  --surface: #fffdf7;      /* 卡片 */
   --surface-2: #f2f4f6;    /* 次级块 */
-  --ink: #16181c;          /* 主文字 */
+  --ink: #1f1d1a;          /* 主文字 */
   --ink-2: #4b5563;        /* 次要文字 */
   --ink-3: #6b7480;        /* 辅助文字（12.5px 也满足 4.5:1 对比度） */
-  --line: #e5e7eb;         /* 分隔线 */
+  --line: #ddd6c6;         /* 分隔线 */
   --line-2: #eef0f2;
 
   /* 点缀色：单一日系青绿，只用在主按钮 / 用户气泡 / 选中态 */
-  --brand: #0095f6;
-  --brand-ink: #0074cc;
-  --brand-soft: #eaf5fe;
-  --brand-line: #bfdffd;
+  --brand: #33465e;
+  --brand-ink: #26364a;
+  --brand-soft: #e7eaf0;
+  --brand-line: #c9cfd9;
 
-  --yes: #0095f6;
-  --yes-soft: #eaf5fe;
+  --yes: #33465e;
+  --yes-soft: #e7eaf0;
   --no: #b4453f;
   --no-soft: #fdf0ef;
   --warn: #8a5a00;
@@ -93,7 +93,7 @@ button { font-family: inherit; cursor: pointer; }
 .mark {
   width: 28px; height: 28px; flex: none;
   border-radius: 9px;
-  background: linear-gradient(150deg, #4f5bd5, #d62976);
+  background: linear-gradient(140deg, #6b665c, #a8322a);
   color: #fff;
   font-size: 15px; font-weight: 600;
   display: grid; place-items: center;
@@ -524,6 +524,15 @@ body.embed .thread { max-width: none; padding-left: 2px; padding-right: 2px; }
 body.embed .composer { padding: 10px 2px 4px; background: transparent; border-top: 1px solid var(--line); }
 body.embed .composer-inner { max-width: none; }
 body.embed .composer-tip { max-width: none; }
+
+/* 水墨风：宣纸纹 + 宋体标题 */
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(120, 104, 80, .045), transparent 45%),
+    repeating-linear-gradient(91deg, rgba(122, 108, 84, .02) 0 2px, transparent 2px 5px);
+}
+h1, .mark, .rhead span { font-family: "Songti SC", "STSong", "Source Han Serif SC", "SimSun", serif; letter-spacing: .02em; }
 </style>
 </head>
 <body>
