@@ -13,6 +13,14 @@ const LS_SKIN = 'tcm.skin'
 const LS_WP = 'tcm.wallpaper'
 const LS_WP_OP = 'tcm.wallpaperOpacity'
 const LS_CARD = 'tcm.cardAlpha'
+const LS_BTN = 'tcm.btnStyle'
+
+// 按钮皮肤三选一：改的是「按钮长什么样」，不动布局、不动尺寸
+export const BUTTON_STYLES = [
+  { id: 'seal', label: '印面', desc: '纸底 + 双墨框，像盖的一方朱文印（默认）' },
+  { id: 'line', label: '单线', desc: '只有一圈细墨线，最轻最干净' },
+  { id: 'wash', label: '淡墨', desc: '一层淡墨打底，不空也不黑' }
+]
 
 // 一套皮肤 = 一组变量，键名和 app.css 的 :root 对应，覆盖是无缝的
 export const SKINS = [
@@ -24,8 +32,9 @@ export const SKINS = [
       '--paper': '#fcfbf7', '--paper-2': '#f4f3ee', '--paper-3': '#eceae4',
       '--card-rgb': '255,254,251', '--card-solid': '#fffefb', '--card-alpha': '.68',
       '--ink': '#141414', '--ink-2': '#3a3a3c', '--ink-3': '#6b6c6e', '--ink-4': '#9a9b9d', '--ink-5': '#c9c9c7',
-      '--line': 'rgba(20,20,20,.16)', '--line-soft': 'rgba(20,20,20,.09)',
-      '--wash': 'rgba(20,20,20,.05)', '--wash-2': 'rgba(20,20,20,.09)'
+      '--line': 'rgba(20,20,20,.16)', '--line-soft': 'rgba(20,20,20,.09)', '--line-strong': 'rgba(20,20,20,.46)',
+      '--wash': 'rgba(20,20,20,.05)', '--wash-2': 'rgba(20,20,20,.09)',
+      '--paper-rgb': '252,251,247', '--ink-rgb': '20,20,20'
     },
     wallpaperOpacity: 0.62,
     invert: 0
@@ -38,8 +47,9 @@ export const SKINS = [
       '--paper': '#f4f5f5', '--paper-2': '#ecedee', '--paper-3': '#e2e4e5',
       '--card-rgb': '251,251,252', '--card-solid': '#fbfbfc', '--card-alpha': '.62',
       '--ink': '#101316', '--ink-2': '#33383c', '--ink-3': '#63696d', '--ink-4': '#949a9e', '--ink-5': '#c3c7ca',
-      '--line': 'rgba(16,19,22,.18)', '--line-soft': 'rgba(16,19,22,.10)',
-      '--wash': 'rgba(16,19,22,.06)', '--wash-2': 'rgba(16,19,22,.10)'
+      '--line': 'rgba(16,19,22,.18)', '--line-soft': 'rgba(16,19,22,.10)', '--line-strong': 'rgba(16,19,22,.48)',
+      '--wash': 'rgba(16,19,22,.06)', '--wash-2': 'rgba(16,19,22,.10)',
+      '--paper-rgb': '244,245,245', '--ink-rgb': '16,19,22'
     },
     wallpaperOpacity: 0.66,
     invert: 0
@@ -52,8 +62,9 @@ export const SKINS = [
       '--paper': '#0e0f10', '--paper-2': '#151718', '--paper-3': '#1e2124',
       '--card-rgb': '20,22,23', '--card-solid': '#141617', '--card-alpha': '.66',
       '--ink': '#ededed', '--ink-2': '#c2c4c6', '--ink-3': '#8e9295', '--ink-4': '#686c6f', '--ink-5': '#3a3d40',
-      '--line': 'rgba(255,255,255,.20)', '--line-soft': 'rgba(255,255,255,.11)',
-      '--wash': 'rgba(255,255,255,.06)', '--wash-2': 'rgba(255,255,255,.11)'
+      '--line': 'rgba(255,255,255,.20)', '--line-soft': 'rgba(255,255,255,.11)', '--line-strong': 'rgba(255,255,255,.52)',
+      '--wash': 'rgba(255,255,255,.06)', '--wash-2': 'rgba(255,255,255,.11)',
+      '--paper-rgb': '14,15,16', '--ink-rgb': '237,237,237'
     },
     wallpaperOpacity: 0.72,
     invert: 1
@@ -142,14 +153,28 @@ export function applyCardAlpha(a) {
   document.documentElement.style.setProperty('--card-alpha', String(n))
 }
 
-/** 恢复默认：水墨 · 白 + 内置「晕染」 */
+/** 按钮皮肤：seal（双框印面）/ line（单线）/ wash（淡墨） */
+export function currentBtnStyle() {
+  const id = read(LS_BTN, 'seal')
+  return BUTTON_STYLES.some(s => s.id === id) ? id : 'seal'
+}
+export function applyBtnStyle(id) {
+  const style = BUTTON_STYLES.find(s => s.id === id) || BUTTON_STYLES[0]
+  write(LS_BTN, style.id)
+  document.documentElement.dataset.btnStyle = style.id
+  return style
+}
+
+/** 恢复默认：水墨 · 白 + 内置「晕染」+ 印面按钮 */
 export function resetAppearance() {
   write(LS_WP_OP, '')
   write(LS_CARD, '')
+  write(LS_BTN, '')
   applySkin('ink')
   applyWallpaper(DEFAULT_BACKGROUNDS[0].url)
   applyWallpaperOpacity(SKINS[0].wallpaperOpacity)
   applyCardAlpha(SKINS[0].tokens['--card-alpha'])
+  applyBtnStyle('seal')
 }
 
 /** 列可选的背景图：内置 + 用户文件夹（这两个文件夹都不需要上传，放进去就出现） */
@@ -200,4 +225,5 @@ export function bootSkin() {
   applyWallpaper(currentWallpaper())
   applyWallpaperOpacity(currentWallpaperOpacity())
   applyCardAlpha(currentCardAlpha())
+  applyBtnStyle(currentBtnStyle())
 }

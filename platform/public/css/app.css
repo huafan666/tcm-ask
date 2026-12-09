@@ -28,8 +28,16 @@
   /* ===== 线 ===== */
   --line: rgba(20, 20, 20, .16);
   --line-soft: rgba(20, 20, 20, .09);
+  --line-strong: rgba(20, 20, 20, .46);   /* hover / 选中的墨线 */
   --wash: rgba(20, 20, 20, .05);      /* 淡墨一层：hover 用 */
   --wash-2: rgba(20, 20, 20, .09);    /* 淡墨两层：active 用 */
+
+  /* ===== 纸与墨的「分量」：按钮要半透明纸底，就得知道纸是什么色 ===== */
+  --paper-rgb: 252, 251, 247;         /* 皮肤模块会改这三个 */
+  --ink-rgb: 20, 20, 20;
+
+  /* ===== 墨迹颗粒：给实心墨一点手工刷过的粗糙感，不然像塑料 ===== */
+  --ink-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E");
 
   /* ===== 兼容旧变量名（页面里还有引用，别删）===== */
   --bg: var(--paper);
@@ -155,18 +163,29 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: .02em; font-family
 }
 
 /* 「开始问诊」= 一方印章式主按钮 */
+/* 「开始问诊」= 一方朱文印：纸底、双墨框、墨字，按下才翻白文 */
 .nav-cta {
   margin-top: 14px;
   width: 100%;
   padding: 12px 16px;
-  border: 1px solid var(--ink); border-radius: var(--radius-sm);
-  background: var(--ink); color: var(--paper);
-  font-weight: 600; font-size: 15px; letter-spacing: .18em;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: rgba(var(--paper-rgb), .55);
+  color: var(--ink);
+  font-weight: 700; font-size: 15px; letter-spacing: .22em; text-indent: .22em;
   cursor: pointer;
-  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4px rgba(255, 255, 255, .35);
+  box-shadow: inset 0 0 0 2px rgba(var(--paper-rgb), .96), inset 0 0 0 3px rgba(var(--ink-rgb), .45);
+  transition: background-color .16s ease, color .16s ease, box-shadow .16s ease;
 }
-.nav-cta:hover { background: #000; border-color: #000; }
-.nav-cta:active { background: #000; transform: translateY(1px); }
+.nav-cta:hover {
+  background-color: var(--ink);
+  background-image: var(--ink-grain);
+  background-size: 90px 90px;
+  background-blend-mode: overlay;
+  color: var(--paper);
+  box-shadow: inset 0 0 0 2px rgba(var(--ink-rgb), .92), inset 0 0 0 3px rgba(var(--paper-rgb), .5);
+}
+.nav-cta:active { transform: translateY(1px); }
 
 .nav-user {
   margin-top: 18px; padding: 10px 12px; border-radius: var(--radius-sm);
@@ -208,39 +227,139 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: .02em; font-family
 .hr { height: 1px; background: var(--line-soft); margin: 14px 0; border: 0; }
 .hidden { display: none !important; }
 
-/* ---------------- 按钮（水墨：透明底 + 墨线框 + 方角；主按钮 = 焦墨实心）---------------- */
+/* ---------------- 按钮（印章系统）----------------
+   朱文印（默认）：纸底 + 墨线 + 双框 + 墨字  —— 绝大部分按钮都是这个，不再整块纯黑
+   白文印（hover/active）：翻成墨底 + 纸字，反馈最强，但不常驻
+   危险按钮：虚线墨框，hover 才反白
+   ------------------------------------------------ */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   padding: 8px 16px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  background: rgba(var(--paper-rgb), .38);
+  color: var(--ink-2);
   font-weight: 600; font-size: 14px;
-  letter-spacing: .06em;
+  letter-spacing: .08em;
   cursor: pointer;
-  transition: background .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+  transition: background .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .1s ease;
   white-space: nowrap;
 }
-.btn:hover { background: var(--wash); border-color: var(--ink-4); }
-.btn:active { background: var(--wash-2); }
-.btn:focus-visible { outline: 1px solid var(--ink-3); outline-offset: 2px; }
+.btn:hover {
+  background: rgba(var(--paper-rgb), .72);
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 1px solid var(--ink-4); outline-offset: 2px; }
+
+/* 主按钮：朱文印（双框空心），hover 翻白文印 */
 .btn-primary {
-  background: var(--ink); border-color: var(--ink); color: var(--paper);
+  border-color: var(--ink);
+  background: rgba(var(--paper-rgb), .55);
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: .12em;
+  box-shadow: inset 0 0 0 2px rgba(var(--paper-rgb), .96), inset 0 0 0 3px rgba(var(--ink-rgb), .4);
 }
-.btn-primary:hover { background: #000; border-color: #000; }
+.btn-primary:hover {
+  background-color: var(--ink);
+  background-image: var(--ink-grain);
+  background-size: 90px 90px;
+  background-blend-mode: overlay;
+  border-color: var(--ink);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 2px rgba(var(--ink-rgb), .92), inset 0 0 0 3px rgba(var(--paper-rgb), .5);
+}
+.btn-primary:active { transform: translateY(1px); }
+
 .btn-grad {
-  background: var(--ink); border: 1px solid var(--ink); color: var(--paper);
-  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4px rgba(255, 255, 255, .3);
+  border-color: var(--ink);
+  background: rgba(var(--paper-rgb), .55);
+  color: var(--ink);
+  font-weight: 700; letter-spacing: .12em;
+  box-shadow: inset 0 0 0 2px rgba(var(--paper-rgb), .96), inset 0 0 0 3px rgba(var(--ink-rgb), .4);
 }
-.btn-ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
+.btn-grad:hover { background: var(--ink); color: var(--paper); }
+
+.btn-ghost { background: transparent; border-color: transparent; color: var(--ink-3); }
 .btn-ghost:hover { background: var(--wash); border-color: transparent; color: var(--ink); }
-/* 危险按钮：没有颜色可用，就用「虚线框 + 反白」表示不可回头 */
-.btn-danger { background: transparent; border: 1px dashed var(--ink-3); color: var(--ink); }
-.btn-danger:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); border-style: solid; }
-.btn-sm { padding: 5px 11px; font-size: 13px; letter-spacing: .04em; }
-.btn-lg { padding: 11px 22px; font-size: 15px; letter-spacing: .1em; }
-.btn[disabled] { opacity: .45; cursor: not-allowed; background: transparent; }
+
+/* 危险按钮：没有红色可用，就用「虚线墨框 + 反白」表示不可回头 */
+.btn-danger {
+  background: transparent;
+  border: 1px dashed var(--ink-3);
+  color: var(--ink-2);
+}
+.btn-danger:hover {
+  background: var(--ink); color: var(--paper);
+  border-style: solid; border-color: var(--ink);
+}
+
+.btn-sm { padding: 5px 11px; font-size: 13px; letter-spacing: .05em; }
+.btn-lg { padding: 11px 22px; font-size: 15px; letter-spacing: .12em; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; background: transparent; box-shadow: none; }
+.btn[disabled]:hover { background: transparent; color: var(--ink-2); border-color: var(--line-strong); }
+
+/* ---------------- 按钮皮肤的另外两种（设置里可切，默认「印面」）----------------
+   line = 单线描边：最轻，什么装饰都不要
+   wash = 淡墨填充：用一层淡墨代替边框，不空也不黑
+   -------------------------------------------------------------------------- */
+html[data-btn-style="line"] .btn,
+html[data-btn-style="line"] .btn-primary,
+html[data-btn-style="line"] .btn-grad,
+html[data-btn-style="line"] .nav-cta {
+  background: transparent;
+  box-shadow: none;
+  border-style: solid;
+  border-width: 1px;
+}
+html[data-btn-style="line"] .btn { border-color: var(--line-strong); color: var(--ink-2); }
+html[data-btn-style="line"] .btn-primary,
+html[data-btn-style="line"] .btn-grad { border-color: var(--ink); color: var(--ink); }
+html[data-btn-style="line"] .nav-cta { border-color: var(--ink); color: var(--ink); }
+html[data-btn-style="line"] .tag.active { background: transparent; box-shadow: none; }
+html[data-btn-style="line"] .btn-primary:hover,
+html[data-btn-style="line"] .btn-grad:hover,
+html[data-btn-style="line"] .nav-cta:hover { background: var(--ink); color: var(--paper); }
+
+html[data-btn-style="wash"] .btn,
+html[data-btn-style="wash"] .tag {
+  background: rgba(var(--ink-rgb), .07);
+  border-color: transparent;
+  color: var(--ink);
+}
+html[data-btn-style="wash"] .btn:hover,
+html[data-btn-style="wash"] .tag:hover { background: rgba(var(--ink-rgb), .13); border-color: transparent; }
+html[data-btn-style="wash"] .btn-primary,
+html[data-btn-style="wash"] .btn-grad,
+html[data-btn-style="wash"] .nav-cta {
+  background: rgba(var(--ink-rgb), .18);
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink);
+}
+html[data-btn-style="wash"] .btn-primary:hover,
+html[data-btn-style="wash"] .btn-grad:hover,
+html[data-btn-style="wash"] .nav-cta:hover { background: var(--ink); color: var(--paper); }
+html[data-btn-style="wash"] .tag.active { background: rgba(var(--ink-rgb), .16); border-color: transparent; box-shadow: none; }
+
+/* 两种皮肤下，「无框次按钮 / 危险按钮 / 禁用按钮」要保住自己的样子 */
+html[data-btn-style="line"] .btn-ghost,
+html[data-btn-style="wash"] .btn-ghost { background: transparent; border-color: transparent; color: var(--ink-3); }
+html[data-btn-style="line"] .btn-danger,
+html[data-btn-style="wash"] .btn-danger {
+  background: transparent;
+  border: 1px dashed var(--ink-3);
+  color: var(--ink-2);
+}
+html[data-btn-style="line"] .btn-danger:hover,
+html[data-btn-style="wash"] .btn-danger:hover {
+  background: var(--ink); color: var(--paper);
+  border-style: solid; border-color: var(--ink);
+}
+html[data-btn-style="line"] .btn[disabled],
+html[data-btn-style="wash"] .btn[disabled] { background: transparent; box-shadow: none; }
 
 /* ---------------- 表单 ---------------- */
 .input, .textarea, .select {
@@ -261,43 +380,55 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: .02em; font-family
 .hint { font-size: 12px; color: var(--ink-3); }
 
 /* ---------------- 头像 / 徽标 ---------------- */
+/* 头像改成「印章框」：纸底 + 墨线 + 墨字，不再是一块黑 */
 .avatar {
   width: 40px; height: 40px; border-radius: 2px;
   display: grid; place-items: center;
-  background: var(--ink);
-  color: var(--paper); font-weight: 600; font-size: 15px;
+  border: 1px solid var(--ink-3);
+  background: rgba(var(--paper-rgb), .5);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 600; font-size: 15px;
   flex: 0 0 auto; user-select: none;
 }
 .avatar-sm { width: 30px; height: 30px; font-size: 12px; }
 .avatar-lg { width: 72px; height: 72px; font-size: 26px; }
-.avatar-ring { padding: 2px; background: var(--ink-4); border-radius: 3px; }
+.avatar-ring { padding: 2px; background: var(--ink-3); border-radius: 3px; }
 .avatar-ring .avatar { border: 1px solid var(--paper); }
 
 .badge {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 1px 7px; border-radius: 2px;
-  border: 1px solid var(--line);
-  background: rgba(20, 20, 20, .04);
+  border: 1px solid var(--line-strong);
+  background: rgba(var(--paper-rgb), .4);
+  color: var(--ink-2);
   font-size: 11px; font-weight: 700; line-height: 17px;
   letter-spacing: .06em;
 }
+/* 认证/管理员才用反白，其余一律墨线（黑块太多会显得闷） */
 .badge-verified { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.badge-doctor { background: var(--wash); color: var(--ink); }
-.badge-admin { background: var(--ink-2); color: var(--paper); border-color: var(--ink-2); }
+.badge-doctor { background: rgba(var(--paper-rgb), .5); color: var(--ink); border-color: var(--ink-4); }
+.badge-admin { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .badge-pending { background: transparent; color: var(--ink-3); border-style: dashed; }
-.badge-ok { background: var(--wash); color: var(--ink); }
+.badge-ok { background: var(--wash); color: var(--ink-2); border-color: var(--line); }
 .badge-no { background: transparent; color: var(--ink-3); border-style: dashed; }
-.badge-soft { background: rgba(20, 20, 20, .03); color: var(--ink-2); }
+.badge-soft { background: transparent; color: var(--ink-3); border-color: var(--line); }
 
 .tag {
   padding: 3px 10px; border-radius: 2px;
-  background: rgba(20, 20, 20, .04); color: var(--ink-2);
+  background: rgba(var(--paper-rgb), .34); color: var(--ink-2);
   font-size: 13px; font-weight: 600; letter-spacing: .05em;
-  cursor: pointer; border: 1px solid transparent;
-  transition: background .15s ease, color .15s ease, border-color .15s ease;
+  cursor: pointer; border: 1px solid var(--line);
+  transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
 }
-.tag:hover { background: var(--wash); }
-.tag.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.tag:hover { background: rgba(var(--paper-rgb), .7); color: var(--ink); border-color: var(--ink-4); }
+/* 选中的标签也走「双框印面」，不再整块反白 */
+.tag.active {
+  background: rgba(var(--paper-rgb), .72);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px rgba(var(--paper-rgb), .96), inset 0 0 0 3px rgba(var(--ink-rgb), .45);
+}
 /* 背景图小缩略：放在 tag 里当一枚小印面 */
 .tag .bg-thumb {
   width: 22px; height: 15px; display: inline-block; vertical-align: -3px;

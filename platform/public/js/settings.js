@@ -3,8 +3,9 @@
 import { api } from './api.js'
 import { bootShell, esc, timeAgo, toast, $ } from './shell.js'
 import {
-  SKINS, DEFAULT_BACKGROUNDS, currentSkinId, currentWallpaper, currentWallpaperOpacity, currentCardAlpha,
-  applySkin, applyWallpaper, applyWallpaperOpacity, applyCardAlpha, resetAppearance,
+  SKINS, BUTTON_STYLES, DEFAULT_BACKGROUNDS,
+  currentSkinId, currentWallpaper, currentWallpaperOpacity, currentCardAlpha, currentBtnStyle,
+  applySkin, applyWallpaper, applyWallpaperOpacity, applyCardAlpha, applyBtnStyle, resetAppearance,
   fileToWallpaper, listBackgrounds
 } from './skin.js'
 
@@ -202,6 +203,7 @@ function renderAppearance() {
   const doc = document.getElementById('appearance-slot')
   if (!doc) return
   const curId = currentSkinId()
+  const curBtn = currentBtnStyle()
   const wp = currentWallpaper()
   const op = Math.round(currentWallpaperOpacity() * 100)
   const ca = Math.round(currentCardAlpha() * 100)
@@ -225,6 +227,17 @@ function renderAppearance() {
               ${esc(s.label)}
             </button>`).join('')}
         </div>
+      </div>
+
+      <div class="field" style="margin-top:14px">
+        <label class="label">按钮</label>
+        <div class="row" style="gap:8px;flex-wrap:wrap" id="btn-style-picker">
+          ${BUTTON_STYLES.map(s => `
+            <button class="btn btn-sm ${s.id === curBtn ? 'btn-primary' : ''}" data-btn-style="${s.id}" title="${esc(s.desc)}">
+              ${esc(s.label)}
+            </button>`).join('')}
+        </div>
+        <div class="hint" style="margin-top:4px">${esc((BUTTON_STYLES.find(s => s.id === curBtn) || BUTTON_STYLES[0]).desc)}</div>
       </div>
 
       <div class="field" style="margin-top:14px">
@@ -285,6 +298,14 @@ appSlot.addEventListener('click', e => {
     applyWallpaper(bgBtn.dataset.bg || '')
     renderAppearance()
     toast(bgBtn.dataset.bg ? '背景图已换上' : '背景图已去掉', 'ok')
+    return
+  }
+  // 按钮皮肤：同样限定作用域，别被 <html> 抢走
+  const btnStyleBtn = e.target.closest('#btn-style-picker [data-btn-style]')
+  if (btnStyleBtn) {
+    applyBtnStyle(btnStyleBtn.dataset.btnStyle)
+    renderAppearance()
+    toast('按钮换成：' + btnStyleBtn.textContent.trim(), 'ok')
     return
   }
   if (e.target.id === 'btn-appearance-reset') {

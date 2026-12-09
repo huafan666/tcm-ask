@@ -86,8 +86,7 @@ function readPng(buf) {
   return { width: ihdr.width, height: ihdr.height, ch, data: out }
 }
 
-function diffPng(bufA, bufB) {
-  const A = readPng(bufA), B = readPng(bufB)
+function diffPng(bufA, bufB) {  const A = readPng(bufA), B = readPng(bufB)
   if (A.width !== B.width || A.height !== B.height) return { note: `尺寸不同 ${A.width}x${A.height} vs ${B.width}x${B.height}` }
   let sum = 0, changed = 0, n = 0
   for (let y = 0; y < A.height; y += 2) {
@@ -177,6 +176,21 @@ async function main() {
     return buf
   }
 
+  // 画面「墨量」统计：平均亮度 + 接近纯黑的像素占比（判断整块黑有没有变多）
+  const inkStats = buf => {
+    const img = readPng(buf)
+    let sum = 0, dark = 0, n = 0
+    for (let y = 0; y < img.height; y += 2) {
+      for (let x = 0; x < img.width; x += 2) {
+        const i = (y * img.width + x) * img.ch
+        const lum = 0.299 * img.data[i] + 0.587 * img.data[i + 1] + 0.114 * img.data[i + 2]
+        sum += lum; n++
+        if (lum < 64) dark++
+      }
+    }
+    return { mean: +(sum / n).toFixed(1), veryDarkPct: +(dark / n * 100).toFixed(2) }
+  }
+
   console.log('\n===== 页面 ' + url + ' =====')
   console.log('URL:', await evalJs('location.href'))
   console.log('标题:', await evalJs('document.title'))
@@ -243,10 +257,61 @@ async function main() {
   const night = await shot('04-night.png')
 
   console.log('\n===== 像素对比 =====')
+  console.log('墨量（默认外观）:', JSON.stringify(inkStats(before)))
+  console.log('墨量（换远山后）:', JSON.stringify(inkStats(after)))
   console.log('换背景前 → 换背景后:', JSON.stringify(diffPng(before, after)))
   console.log('换背景后 → 强度 100%:', JSON.stringify(diffPng(after, after100)))
   console.log('强度 100% → 夜皮肤:', JSON.stringify(diffPng(after100, night)))
   console.log('\n截图目录:', OUT)
+
+  // ---- 顺手看一眼首页（按钮最多的一页）----
+  try {
+    await send('Page.navigate', { url: BASE + '/settings' })
+    await sleep(600)
+    await evalJs("(() => { const b=[...document.querySelectorAll('#appearance-slot [data-skin]')].find(x=>x.textContent.includes('白')); if(b) b.click(); return 'reset 白' })()")
+    await sleep(400)
+    await send('Page.navigate', { url: BASE + '/' })
+    await sleep(1800)
+    const home = await shot('05-home.png')
+    console.log('墨量（首页）:', JSON.stringify(inkStats(home)))
+    const btns = await evalJs(`
+      (() => {
+        const all = [...document.querySelectorAll('.btn, .nav-cta, .tag')]
+        const solid = all.filter(b => {
+          const bg = getComputedStyle(b).backgroundColor
+          const m = bg.match(/rgba?\\((\\d+), ?(\\d+), ?(\\d+)/)
+          if (!m) return false
+          const lum = 0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3]
+          return lum < 80 && !/rgba\\([^)]*,\\s*0(\\.\\d+)?\\)$/.test(bg)
+        })
+        return '页面上 ' + all.length + ' 个按钮/标签，其中实心深色 ' + solid.length + ' 个'
+      })()
+    `)
+    console.log('按钮普查（渲染后）:', btns)
+  } catch (e) { console.log('首页截图失败:', e.message) }
+
+  // ---- 三种按钮皮肤各截一张，看实心/描边的差别 ----
+  try {
+    await send('Page.navigate', { url: BASE + '/settings' })
+    await sleep(1600)
+    for (const id of ['seal', 'line', 'wash']) {
+      const r = await evalJs(`
+        (() => {
+          const b = document.querySelector('#btn-style-picker [data-btn-style="${id}"]')
+          if (!b) return '没有按钮样式 ${id}'
+          b.click()
+          const p = document.querySelector('#appearance-slot .btn-primary')
+          const cs = p ? getComputedStyle(p) : null
+          return '点了 ' + b.textContent.trim() + ' | html[data-btn-style]=' + document.documentElement.dataset.btnStyle +
+            (cs ? ' | 选中按钮 bg=' + cs.backgroundColor + ' border=' + cs.borderColor + ' color=' + cs.color + ' shadow=' + (cs.boxShadow === 'none' ? '无' : '有') : '')
+        })()
+      `)
+      console.log('按钮皮肤:', r)
+      await sleep(500)
+      const buf = await shot('10-btn-' + id + '.png')
+      console.log('  墨量:', JSON.stringify(inkStats(buf)))
+    }
+  } catch (e) { console.log('按钮皮肤检查失败:', e.message) }
 
   if (logs.length) {
     console.log('\n===== 页面里的报错 / 日志 =====')
