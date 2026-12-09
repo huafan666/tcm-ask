@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    中医辨证助手 · 开发端「插件节点画布」
    单文件 / 零依赖 / 无外部样式导入 / 无外部字体与图标 / 完全离线可用
    深色蓝灰主题，信息密度优先，面向桌面 Chrome / Edge 长时间编辑
@@ -1739,4 +1739,25 @@ html::before {
   filter: blur(var(--wallpaper-blur, 0px)) invert(var(--wallpaper-invert, 1));
   pointer-events: none;
   z-index: 0;
+}
+
+/* ============================================================
+   毛玻璃：只给「顶栏 / 标签条 / 状态栏 / 画布浮层提示」这几条工具带做，
+   左中右三栏面板、检查器、弹层保持实心（代码字要清楚）
+   ============================================================ */
+.topbar,
+.tabs,
+.statusbar,
+.canvas-hint {
+  background: rgba(11, 15, 20, .62);
+  backdrop-filter: blur(14px) saturate(118%);
+  -webkit-backdrop-filter: blur(14px) saturate(118%);
+}
+.topbar { border-bottom-color: rgba(255, 255, 255, .09); }
+.statusbar { border-top: 1px solid rgba(255, 255, 255, .06); }
+.canvas-hint { background: rgba(11, 15, 20, .55); }
+
+/* 浏览器不支持毛玻璃就退回实心，别变成看不清楚的半透明 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar, .tabs, .statusbar, .canvas-hint { background: var(--panel); }
 }

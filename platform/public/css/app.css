@@ -732,7 +732,8 @@ html[data-btn-style="wash"] .btn[disabled] { background: transparent; box-shadow
 .chat-scroll {
   flex: 1; min-height: 0; overflow-y: auto; padding: 16px 16px 4px;
   display: flex; flex-direction: column; gap: 14px;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;          /* 自动跟到底，别用平滑滚动，否则连续消息会追不上 */
+  overflow-anchor: none;
 }
 .chat-quick {
   display: flex; gap: 8px; flex-wrap: wrap;

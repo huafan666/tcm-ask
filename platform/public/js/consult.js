@@ -50,7 +50,15 @@ $subnav.addEventListener('click', e => {
 // ============================================================
 // 聊天渲染
 // ============================================================
-function scrollBottom() { $scroll.scrollTop = $scroll.scrollHeight }
+/** 永远跟到最新一条：连发几条消息时只靠一次赋值会漏，补两帧 + 一个兜底定时 */
+function scrollBottom() {
+  const go = () => { try { $scroll.scrollTop = $scroll.scrollHeight } catch (_) {} }
+  go()
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => { go(); requestAnimationFrame(go) })
+  }
+  setTimeout(go, 120)
+}
 function hhmm() {
   try { return new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) } catch (_) { return '' }
 }
