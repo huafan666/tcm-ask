@@ -37,6 +37,7 @@ async function boot() {
   wireAppearance()
   window.__devSelect = name => selectNode(name, { center: true })
   window.__devSpot = opts => showSpotDialog(opts || {})   // 给自动化测试用：直接把落点弹窗打开
+  window.__devLinkDrop = (from, to, pol) => hooks.onLinkDrop(from, to, pol || 'yes')   // 同上：连到已有节点
 
   // store 事件 → 界面刷新
   on('model-changed', () => {
@@ -192,9 +193,18 @@ function wireHooks() {
 function addCond(target, ref, pol, pathIndex) {
   const t = node(target)
   if (!t) return
-  if (t.needs.some(p => p.some(c => c.ref === ref))) { toast('该节点已经引用了这个条件', 'warn'); return }
+  // 去重只看「要加进去的那一条路径」：
+  // 同一个节点可以出现在多条路径里（重复引用是允许的），只有「同一条路径里放两条一模一样的」才不行
+  const pi = (pathIndex === null || pathIndex === undefined)
+    ? Math.max(0, t.needs.length - 1)
+    : Number(pathIndex)
+  const samePath = t.needs[pi] || []
+  if (samePath.some(c => c.ref === ref)) {
+    toast(`路径 ${pi + 1} 里已经有这个条件了 —— 换一条路径（或新建路径）就能重复引用`, 'warn', 5500)
+    return
+  }
   addCondition(target, ref, pol, pathIndex)
-  toast(`已添加条件：${node(ref) ? node(ref).title : ref} ${pol === 'no' ? '（非）' : '（是）'}`, 'ok')
+  toast(`已添加条件：${node(ref) ? node(ref).title : ref} ${pol === 'no' ? '（非）' : '（是）'} → 路径 ${pi + 1}`, 'ok')
 }
 
 // ------------------------------------------------------------
