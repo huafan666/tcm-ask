@@ -9,34 +9,55 @@
 </head>
 <body>
 <div class="app consult-app">
-  <aside class="sidebar" id="sidebar"></aside>
+  <!-- 左边一列：只有导航，一直都在 -->
+  <nav class="consult-subnav" id="consult-subnav">
+    <button class="subitem active" data-view="chat">问诊<span class="kbd-hint">1</span></button>
+    <button class="subitem" data-view="records">记录<span class="kbd-hint">2</span></button>
+    <button class="subitem" data-view="stats">统计<span class="kbd-hint">3</span></button>
+    <div class="consult-subnav-foot">
+      <div>回车发送 · <b>1 是 / 2 否 / 3 不清楚</b></div>
+      <div style="margin-top:4px">结论只作参考，不能代替医师</div>
+    </div>
+  </nav>
 
+  <!-- 右边全部是聊天的（除了这块导航） -->
   <main class="col-main">
-    <!-- 页头：标题 / 阶段 / 状态 -->
-    <header class="page-head">
-      <div class="page-head-main">
-        <h2>辨证问诊</h2>
-        <div class="tiny dim" id="page-sub">口语描述症状 → 引擎逐条追问 → 方剂 · 禁忌 · 解释</div>
-      </div>
-      <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-end">
-        <span class="badge badge-soft" id="stage-badge">准备中</span>
-        <span class="badge badge-soft" id="llm-badge">AI 解释</span>
-        <button class="btn btn-sm" id="btn-restart">重开一次</button>
-      </div>
-    </header>
+    <div class="view active" id="view-chat">
+      <section class="chat-shell">
+        <div class="chat-scroll" id="chat-scroll" aria-live="polite"></div>
+        <div class="chat-quick" id="chat-quick"></div>
+        <div class="chat-input">
+          <textarea id="chat-text" rows="1" placeholder="用口语说症状；反问时按 1 是 / 2 否 / 3 不清楚，或直接打字（Enter 发送）"></textarea>
+          <button class="btn btn-primary" id="btn-send">发送</button>
+        </div>
+        <div class="chat-keys">
+          <span><b>Enter</b> 发送</span>
+          <span><b>Shift+Enter</b> 换行</span>
+          <span><b>1 / 2 / 3</b> 是 / 否 / 不清楚</span>
+          <span><b>Ctrl+R</b> 重开一次</span>
+        </div>
+      </section>
+    </div>
 
-    <!-- 聊天 -->
-    <section class="chat-shell">
-      <div class="chat-scroll" id="chat-scroll" aria-live="polite"></div>
-      <div class="chat-quick" id="chat-quick"></div>
-      <div class="chat-input">
-        <textarea id="chat-text" rows="1" placeholder="用口语说症状；反问时直接答「是 / 否 / 不清楚」（Enter 发送，Shift+Enter 换行）"></textarea>
-        <button class="btn btn-primary" id="btn-send">发送</button>
-      </div>
-    </section>
+    <div class="view" id="view-records">
+      <section class="big-view">
+        <div class="spread" style="margin-bottom:12px">
+          <h3 style="margin:0">我的问诊记录</h3>
+          <button class="btn btn-sm" id="btn-records-refresh">刷新</button>
+        </div>
+        <div class="record-grid" id="record-grid"></div>
+      </section>
+    </div>
+
+    <div class="view" id="view-stats">
+      <section class="big-view">
+        <h3>我的统计</h3>
+        <div class="stat-grid" id="stat-grid"></div>
+        <h3 style="margin-top:6px">最常被辨证到的方剂</h3>
+        <ol class="rank-list" id="rank-list"></ol>
+      </section>
+    </div>
   </main>
-
-  <aside class="col-aside" id="aside"></aside>
 </div>
 <script type="module" src="/p/js/consult.js"></script>
 </body>

@@ -185,42 +185,52 @@ export async function bootShell(activeKey, opts = {}) {
     return new Promise(() => {})
   }
 
-  if (host) {
-    host.innerHTML = `
-      <a class="brand" href="/">
-        <span class="brand-mark"></span>
-        <span>
-          <span class="brand-name">辨证社区</span>
-          <span class="brand-sub">TCM ASK</span>
-        </span>
-      </a>
-      <nav class="nav">
-        ${navItems(user).map(it => `
-          <a class="nav-item ${it.key === activeKey ? 'active' : ''}" href="${it.href}">
-            ${icon(it.ico)}<span class="nav-label">${it.label}</span>
-            ${it.key === 'review' && me.stats && me.stats.pendingDrafts ? `<span class="nav-badge">${me.stats.pendingDrafts}</span>` : ''}
-          </a>`).join('')}
-      </nav>
+  // 顶部导航：半透明浮在纸面上，下滑后变纯色（不然字看不清）
+  // 每个页面 HTML 里那个 <aside id="sidebar"> 直接移掉，导航统一走顶部
+  const legacy = document.getElementById('sidebar')
+  if (legacy) legacy.remove()
+  const old = document.getElementById('topnav')
+  if (old) old.remove()
+
+  const nav = document.createElement('header')
+  nav.className = 'topnav'
+  nav.id = 'topnav'
+  nav.innerHTML = `
+    <a class="topnav-brand" href="/">
+      <span class="brand-mark"></span>
+      <span class="topnav-brand-text">
+        <span class="brand-name">辨证社区</span>
+        <span class="brand-sub">TCM ASK</span>
+      </span>
+    </a>
+    <nav class="topnav-nav">
+      ${navItems(user).map(it => `
+        <a class="nav-item ${it.key === activeKey ? 'active' : ''}" href="${it.href}">
+          ${icon(it.ico, 18)}<span class="nav-label">${it.label}</span>
+          ${it.key === 'review' && me.stats && me.stats.pendingDrafts ? `<span class="nav-badge">${me.stats.pendingDrafts}</span>` : ''}
+        </a>`).join('')}
+    </nav>
+    <div class="topnav-right">
       <button class="nav-cta" id="nav-cta">开始问诊</button>
       ${user ? `
-        <a class="nav-user" href="/me">
+        <a class="topnav-user" href="/me" title="${esc(user.displayName)}">
           ${avatar(user, 'avatar-sm')}
-          <span class="nav-user-meta">
-            <span class="nav-user-name">${esc(user.displayName)}</span>
-            <span class="nav-user-role">${ROLE_LABEL[user.role] || ''}${user.status === 'pending' ? ' · 待开通' : ''}</span>
-          </span>
+          <span class="topnav-user-name">${esc(user.displayName)}</span>
         </a>` : `
-        <a class="nav-user" href="/login">
+        <a class="topnav-user" href="/login">
           <div class="avatar avatar-sm">?</div>
-          <span class="nav-user-meta">
-            <span class="nav-user-name">未登录</span>
-            <span class="nav-user-role">点这里登录 / 注册</span>
-          </span>
+          <span class="topnav-user-name">登录</span>
         </a>`}
-    `
-    const cta = document.getElementById('nav-cta')
-    if (cta) cta.onclick = () => { location.href = '/consult' }
-  }
+    </div>
+  `
+  document.body.insertBefore(nav, document.body.firstChild)
+  const cta = document.getElementById('nav-cta')
+  if (cta) cta.onclick = () => { location.href = '/consult' }
+
+  // 下滑 → 变纯色
+  const syncNav = () => nav.classList.toggle('is-solid', (window.scrollY || document.documentElement.scrollTop || 0) > 8)
+  syncNav()
+  window.addEventListener('scroll', syncNav, { passive: true })
 
   return { user, stats: me.stats || {}, llm: me.llm || null }
 }

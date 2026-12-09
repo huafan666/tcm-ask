@@ -214,7 +214,7 @@ async function main() {
     for (let i = 0; i < 130; i++) {
       const clicked = await evalJs(`
         (() => {
-          const b = [...document.querySelectorAll('#chat-quick .chip')].find(x => x.textContent.trim() === '否')
+          const b = document.querySelectorAll('#chat-quick .chip')[1]
           if (!b) return '没有「是」按钮'
           b.click()
           return '答否'
@@ -336,6 +336,34 @@ async function main() {
   console.log('\n===== 页面 ' + url + ' =====')
   console.log('URL:', await evalJs('location.href'))
   console.log('标题:', await evalJs('document.title'))
+
+  // ---- 顶部导航 / 头像 / 圆角 / 下滑变纯色（每页通用）----
+  console.log('顶部导航:', await evalJs(`(() => {
+    const n = document.getElementById('topnav')
+    if (!n) return '没有 topnav'
+    const cs = getComputedStyle(n)
+    return '有 · 导航项 ' + n.querySelectorAll('.nav-item').length + ' 个 · 背景 ' + cs.backgroundColor + ' · 模糊 ' + (cs.backdropFilter || cs.webkitBackdropFilter) + ' · solid=' + n.classList.contains('is-solid')
+  })()`))
+  console.log('左侧 sidebar 元素:', await evalJs("document.getElementById('sidebar') ? '还在（没移除）' : '已移除 ✓'"))
+  console.log('头像:', await evalJs(`(() => {
+    const a = document.querySelector('.avatar')
+    if (!a) return '没有头像'
+    const cs = getComputedStyle(a)
+    return 'radius=' + cs.borderRadius + ' · border=' + cs.borderTopWidth + ' ' + cs.borderTopStyle
+  })()`))
+  console.log('卡片圆角:', await evalJs(`(() => {
+    const c = document.querySelector('.card')
+    return c ? getComputedStyle(c).borderRadius : '没有卡片'
+  })()`))
+  await evalJs("window.scrollTo(0, 420)")
+  await sleep(400)
+  console.log('下滑后导航变纯色:', await evalJs(`(() => {
+    const n = document.getElementById('topnav')
+    if (!n) return '没有 topnav'
+    return n.classList.contains('is-solid') + ' · 背景 ' + getComputedStyle(n).backgroundColor
+  })()`))
+  await evalJs("window.scrollTo(0, 0)")
+  await sleep(300)
   console.log('外观面板 tag 数:', await evalJs("document.querySelectorAll('#appearance-slot .tag').length"))
   console.log('外观面板片段:', String(await evalJs("(document.getElementById('appearance-slot')||{innerHTML:'(没有 #appearance-slot)'}).innerHTML")).replace(/\s+/g, ' ').slice(0, 260))
   console.log('页面文字:', String(await evalJs('document.body.innerText')).replace(/\s+/g, ' ').slice(0, 200))

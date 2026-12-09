@@ -1,11 +1,9 @@
-// platform/public/js/consult.js
+﻿// platform/public/js/consult.js
 // ============================================================
-// 平台自己的问诊页：聊天 + 右侧 AI 解释 / 依据 / 历史 / 排行，全在同一页
-//   · 不再 iframe 套旧的 /consult-app，主题、字号、按钮全和平台一套
-//   · 聊天照着微信的聊法做：自己说的话在右、对方在左、有头像和时间，
-//     反问以「气泡 + 快捷答」出现，直接打字也行（是 / 否 / 不清楚 / 描述症状）
-//   · 右侧栏照着大页面排版：页头（标题 + 阶段 + 状态）、结论、AI 解释、
-//     依据、历史、方剂榜，一列卡片从上往下读
+// 问诊页：左边一列只有导航（问诊 / 记录 / 统计），右边整片都是聊天
+//   · 聊天照微信：自己说的话在右、引擎在左、带头像和时��、等待时三个跳点
+//   · 反问可以直接按 1 是 / 2 否 / 3 不清楚（不用鼠标）
+//   · 结论、依据、AI 解释全部留在聊天流里（不占右栏），右边空间全给对话
 // ============================================================
 import { api } from './api.js'
 import { bootShell, esc, timeAgo, toast, modal, $ } from './shell.js'
@@ -17,25 +15,42 @@ const $scroll = $('#chat-scroll')
 const $quick = $('#chat-quick')
 const $text = $('#chat-text')
 const $send = $('#btn-send')
-const $aside = $('#aside')
-const $stage = $('#stage-badge')
-const $llm = $('#llm-badge')
+const $subnav = $('#consult-subnav')
 
-// ---------- 会话状态 ----------
 let sid = null
 let finished = false
 let busy = false
 let pendingQ = null
-let stateLines = []        // [{yes:boolean, title}]
+let stateLines = []
 let resultData = null
 let chainData = null
 let myHistory = []
+let currentView = 'chat'
 
 // ============================================================
-// 聊天区渲染
+// 视图切换
+// ============================================================
+function setView(name) {
+  currentView = name
+  for (const v of ['chat', 'records', 'stats']) {
+    const el = document.getElementById('view-' + v)
+    if (el) el.classList.toggle('active', v === name)
+  }
+  $subnav.querySelectorAll('.subitem').forEach(b => b.classList.toggle('active', b.dataset.view === name))
+  if (name === 'chat') { $text.focus(); scrollBottom() }
+  if (name === 'records') renderRecords()
+  if (name === 'stats') renderStats()
+}
+
+$subnav.addEventListener('click', e => {
+  const b = e.target.closest('.subitem')
+  if (b) setView(b.dataset.view)
+})
+
+// ============================================================
+// 聊天渲染
 // ============================================================
 function scrollBottom() { $scroll.scrollTop = $scroll.scrollHeight }
-
 function hhmm() {
   try { return new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) } catch (_) { return '' }
 }
@@ -49,7 +64,6 @@ function avatarHtml(role) {
   return `<div class="msg-av msg-av-bot">辨</div>`
 }
 
-/** role: me（自己说的话，右侧）/ bot（引擎与 AI，左侧）/ sys（中间的系统提示） */
 function addMsg(role, html, opts = {}) {
   const wrap = document.createElement('div')
   wrap.className = 'msg msg-' + role
@@ -57,8 +71,7 @@ function addMsg(role, html, opts = {}) {
     wrap.innerHTML = `<div class="msg-sys">${html}</div>`
   } else {
     wrap.innerHTML = avatarHtml(role) +
-      `<div class="msg-body">` +
-      `<div class="msg-bubble">${html}</div>` +
+      `<div class="msg-body"><div class="msg-bubble">${html}</div>` +
       (opts.time === false ? '' : `<div class="msg-time">${hhmm()}</div>`) +
       `</div>`
   }
@@ -79,7 +92,7 @@ function setQuick(items) {
     const b = document.createElement('button')
     b.type = 'button'
     b.className = 'chip' + (it.kind === 'primary' ? ' chip-primary' : it.kind === 'ghost' ? ' chip-ghost' : '')
-    b.textContent = it.label
+    b.innerHTML = it.key ? `<b class="chip-key">${it.key}</b>${esc(it.label)}` : esc(it.label)
     b.addEventListener('click', () => send(it.value))
     $quick.appendChild(b)
   }
@@ -88,52 +101,79 @@ function setQuick(items) {
 // ============================================================
 // 反问 / 结论
 // ============================================================
-function updateStage() {
-  if (!sid) { $stage.textContent = '准备中'; return }
-  if (finished) { $stage.textContent = '已出结论'; return }
-  const n = pendingQ && pendingQ.candidates
-  $stage.textContent = n ? '追问中 · 还剩 ' + n + ' 条' : '追问中'
-}
-
 function askQuestion(q) {
   pendingQ = q
-  if (!q) { setQuick([]); updateStage(); return }
+  if (!q) { setQuick([]); return }
   const kindTag = q.isGroup ? '部位 / 大类粗筛' : q.isSystem ? (q.systemTitle || '整体方向') : '具体症状'
   const cand = q.candidates ? ' · 还剩 ' + q.candidates + ' 条候选' : ''
   addMsg('bot',
     '<div class="q-card">' +
     '<div class="q-tag">' + esc(kindTag) + esc(cand) + '</div>' +
     '<div class="q-phrase">' + esc(q.phrase || q.title || '') + '</div>' +
-    '</div>',
-    { time: false })
+    '</div>', { time: false })
   setQuick([
-    { label: '是', value: '是', kind: 'primary' },
-    { label: '否', value: '否' },
-    { label: '不清楚', value: '不清楚' },
+    { label: '是', value: '是', kind: 'primary', key: '1' },
+    { label: '否', value: '否', key: '2' },
+    { label: '不清楚', value: '不清楚', key: '3' },
     { label: '撤回', value: '撤回', kind: 'ghost' }
   ])
-  updateStage()
 }
 
-function showResult(result, state) {
+function condHtml(c) {
+  return '<span class="cond-chip' + (c.satisfied ? ' ok' : '') + '">' +
+    (c.negated ? '非·' : '') + esc(c.title || c.name) + '</span>'
+}
+
+/** 结论做成聊天里的一张卡：方剂 + 依据 + 解释 都能在卡里展开，不占右边 */
+function resultCardHtml() {
+  const fs = (resultData && resultData.formulas) || []
+  const cs = (resultData && resultData.contraindications) || []
+  const targets = (chainData && chainData.targets) || []
+  const yes = stateLines.filter(s => s.yes).length
+  const no = stateLines.length - yes
+  return '<div class="result-inline">' +
+    '<div class="ri-head">' +
+    '<span class="ri-title">辨证结论</span>' +
+    '<span class="tiny dim">是 ' + yes + ' · 否 ' + no + '</span>' +
+    '</div>' +
+    (fs.length
+      ? '<div class="row-wrap">' + fs.map(f => '<span class="seal-chip" title="' + esc(f.name) + '">' + esc(f.title) +
+        (f.soleCandidate ? '<span class="tiny dim"> · 唯一候选</span>' : '') + '</span>').join('') + '</div>'
+      : '<div class="small muted">没有收敛到具体方剂</div>') +
+    (cs.length
+      ? '<div><div class="tiny dim" style="margin-bottom:4px">需要留意</div><div class="row-wrap">' +
+        cs.map(c => '<span class="cond-chip">' + esc(typeof c === 'string' ? c : (c.title || c.name || '')) + '</span>').join('') +
+        '</div></div>'
+      : '') +
+    (targets.length
+      ? '<details open><summary>依据 · 命中的推理路径（' + targets.length + ' 条）</summary><div class="ri-body">' +
+        targets.map(t => esc(t.title) + '（' + (t.kind === 'formula' ? '方剂' : '证候') + ' · 第 ' + (t.pathIndex + 1) + '/' + t.pathTotal + ' 条路径）\n' +
+          '　' + (t.path || []).map(c => (c.negated ? '非' : '') + (c.title || c.name) + (c.satisfied ? ' ✓' : '')).join(' · ')).join('\n\n') +
+        '</div></details>'
+      : '') +
+    (resultData && resultData.explanation
+      ? '<details><summary>AI 解释</summary><div class="ri-body">' + esc(resultData.explanation) + '</div></details>'
+      : '') +
+    '</div>'
+}
+
+async function showResult(result) {
   finished = true
   pendingQ = null
+  resultData = result || {}
   setQuick([
     { label: '这个结论什么意思？', value: '这个结论是什么意思？', kind: 'primary' },
     { label: '重开一次', value: '__restart', kind: 'ghost' }
   ])
-  const names = ((result && result.formulas) || []).map(f => f.title)
-  addMsg('bot',
-    '<div class="q-card">' +
-    '<div class="q-tag">辨证完成</div>' +
-    '<div class="q-phrase">' + (names.length ? '最贴近的方剂：' + esc(names.join('、')) : '没有收敛到具体方剂') + '</div>' +
-    '<div class="q-hint">右侧是完整解释、逐条依据和历史记录；还可以继续在这里追问。</div>' +
-    '</div>')
-  resultData = result || {}
-  if (state) stateLines = state
-  updateStage()
-  renderAside()
-  loadChain()
+  const node = addMsg('bot', resultCardHtml(), { time: true })
+  // 依据（触发链条）是异步取的，拿到后把这张卡重画一遍，不然「依据」那段会缺
+  try {
+    const r = await api.chain(sid)
+    chainData = r.chain || null
+  } catch (_) { chainData = null }
+  const bubble = node.querySelector('.msg-bubble')
+  if (bubble) bubble.innerHTML = resultCardHtml()
+  scrollBottom()
 }
 
 // ============================================================
@@ -164,11 +204,11 @@ async function send(text) {
       if (r.error) addMsg('bot', esc(r.error))
       if (r.undone) addMsg('sys', '已撤回上一步')
       if (r.note) addMsg('sys', esc(r.note))
-      if (r.state) { stateLines = r.state; renderAside() }
+      if (r.state) stateLines = r.state
       const v = r.view || {}
-      if (v.finished) showResult(r.result || {}, r.state)
+      if (v.finished) await showResult(r.result || {})
       else if (v.question) askQuestion(v.question)
-      else { setQuick([]); updateStage() }
+      else setQuick([])
     }
   } catch (e) {
     typing.remove()
@@ -181,84 +221,30 @@ async function send(text) {
 }
 
 // ============================================================
-// 右侧栏（结论 / AI 解释 / 依据 / 历史 / 方剂榜）
+// 记录 / 统计
 // ============================================================
-function formulasHtml(result) {
-  const fs = (result && result.formulas) || []
-  if (!fs.length) return '<div class="small muted">这次没有收敛到具体方剂，可以把症状说得更具体一点再试。</div>'
-  return '<div class="row-wrap">' + fs.map(f =>
-    '<span class="seal-chip" title="' + esc(f.name) + '">' + esc(f.title) +
-    (f.soleCandidate ? '<span class="tiny dim"> · 唯一候选</span>' : '') + '</span>'
-  ).join('') + '</div>'
-}
-
-function contraHtml(result) {
-  const cs = (result && result.contraindications) || []
-  if (!cs.length) return ''
-  return '<div class="aside-block">' +
-    '<div class="aside-label">需要留意</div>' +
-    '<ul class="mini-list">' + cs.map(c => '<li>' + esc(typeof c === 'string' ? c : (c.title || c.name || '')) + '</li>').join('') + '</ul>' +
-    '</div>'
-}
-
-function chainHtml() {
-  if (!chainData) return ''
-  const targets = chainData.targets || []
-  if (!targets.length) return '<div class="aside-block"><div class="aside-label">依据</div><div class="small muted">这次是直接命中的症状，没有展开路径。</div></div>'
-  return '<div class="aside-block">' +
-    '<div class="aside-label">依据 · 命中的推理路径</div>' +
-    targets.map(t => '<div class="chain-item">' +
-      '<div class="chain-head">' +
-      '<span class="chain-title">' + esc(t.title) + '</span>' +
-      '<span class="tiny dim">' + (t.kind === 'formula' ? '方剂' : '证候') + ' · 第 ' + (t.pathIndex + 1) + '/' + t.pathTotal + ' 条路径</span>' +
-      '</div>' +
-      '<div class="row-wrap chain-conds">' +
-      (t.path || []).map(c => '<span class="cond-chip' + (c.satisfied ? ' ok' : '') + '">' +
-        (c.negated ? '非·' : '') + esc(c.title || c.name) + '</span>').join('') +
-      '</div>' +
-      '</div>').join('') +
-    '</div>'
-}
-
-function stateHtml() {
-  if (!stateLines || !stateLines.length) return ''
-  const yes = stateLines.filter(s => s.yes)
-  const no = stateLines.filter(s => !s.yes)
-  const li = arr => arr.slice(0, 40).map(s => '<li>' + esc(s.title) + '</li>').join('')
-  return '<div class="aside-block">' +
-    '<div class="aside-label">本次判定 · 是 ' + yes.length + ' 条 / 否 ' + no.length + ' 条</div>' +
-    '<details class="aside-details"><summary>展开看明细</summary>' +
-    (yes.length ? '<div class="tiny dim" style="margin-top:6px">确认成立</div><ul class="mini-list ok">' + li(yes) + '</ul>' : '') +
-    (no.length ? '<div class="tiny dim" style="margin-top:6px">确认排除</div><ul class="mini-list no">' + li(no) + '</ul>' : '') +
-    '</details></div>'
-}
-
-function historyHtml() {
+function renderRecords() {
+  const host = $('#record-grid')
   if (!user) {
-    return '<div class="card">' +
-      '<div class="spread" style="margin-bottom:8px"><h3>历史记录</h3></div>' +
-      '<div class="small muted">登录后，每次问诊的结论都会存进你的档案。</div>' +
-      '<a class="btn btn-sm btn-primary" href="/login?next=/consult" style="margin-top:10px">去登录</a>' +
-      '</div>'
+    host.innerHTML = '<div class="small muted">登录后，每次问诊的结论都会存进你的档案。</div>' +
+      '<a class="btn btn-sm btn-primary" href="/login?next=/consult" style="margin-top:10px">去登录</a>'
+    return
   }
-  return '<div class="card">' +
-    '<div class="spread" style="margin-bottom:8px">' +
-    '<h3>历史记录</h3>' +
-    '<button class="btn btn-sm btn-ghost" id="btn-history-refresh">刷新</button>' +
-    '</div>' +
-    (myHistory.length
-      ? '<div class="history-list">' + myHistory.map(h =>
-        '<button class="history-item" data-id="' + esc(h.id) + '">' +
-        '<div class="history-main">' +
-        '<div class="history-title">' + esc(h.summary || '（没有结论）') + '</div>' +
-        '<div class="tiny dim">' + esc(timeAgo(h.createdAt)) +
-        (h.inputText ? ' · ' + esc(String(h.inputText).slice(0, 18)) : '') + '</div>' +
-        '</div></button>').join('') + '</div>'
-      : '<div class="small muted">还没有记录。做完一次问诊就会出现在这里。</div>') +
-    '</div>'
+  if (!myHistory.length) {
+    host.innerHTML = '<div class="small muted">还没有记录。做完一次问诊就会出现在这里。</div>'
+    return
+  }
+  host.innerHTML = myHistory.map(h =>
+    '<button class="record-card" data-id="' + esc(h.id) + '">' +
+    '<div class="rc-title">' + esc(h.summary || '（没有结论）') + '</div>' +
+    '<div class="rc-sub">' + esc(timeAgo(h.createdAt)) +
+    (h.inputText ? ' · 起手描述：' + esc(String(h.inputText).slice(0, 24)) : '') +
+    ((h.contraindications || []).length ? ' · 留意 ' + h.contraindications.length + ' 条' : '') +
+    '</div></button>').join('')
+  host.querySelectorAll('.record-card').forEach(b => b.addEventListener('click', () => openHistory(b.dataset.id)))
 }
 
-function rankHtml() {
+function renderStats() {
   const count = new Map()
   for (const h of myHistory) {
     for (const f of h.formulas || []) {
@@ -266,85 +252,33 @@ function rankHtml() {
       if (k) count.set(k, (count.get(k) || 0) + 1)
     }
   }
-  const top = [...count.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8)
+  const top = [...count.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12)
   const max = top.length ? top[0][1] : 1
-  return '<div class="card">' +
-    '<div class="spread" style="margin-bottom:10px">' +
-    '<h3>我的方剂榜</h3><span class="tiny dim">按历史结论统计</span>' +
-    '</div>' +
-    (top.length
-      ? '<ol class="rank-list">' + top.map(([name, n], i) =>
-        '<li class="rank-item">' +
-        '<span class="rank-no' + (i < 3 ? ' top' : '') + '">' + (i + 1) + '</span>' +
-        '<span class="rank-name">' + esc(name) + '</span>' +
-        '<span class="rank-bar"><i style="width:' + Math.round(n / max * 100) + '%"></i></span>' +
-        '<span class="rank-n">' + n + '</span>' +
-        '</li>').join('') + '</ol>'
-      : '<div class="small muted">攒够几次问诊，这里就会排出你最常被辨证到的方剂。</div>') +
-    '</div>'
-}
-
-function tipHtml() {
-  return '<div class="card card-tip">' +
-    '<h3 style="margin-bottom:8px">怎么答更快收敛</h3>' +
-    '<div class="small muted" style="line-height:1.9">' +
-    '· 一次把知道的都说了：怕冷 / 发热、出汗、大小便、口渴、睡眠<br>' +
-    '· 反问时只答<b>是 / 否 / 不清楚</b>，不确定就选不清楚，别猜<br>' +
-    '· 说错了直接说「撤回」，回到上一步<br>' +
-    '· 结论只是条文规则推出来的参考，<b>不能代替执业医师</b>' +
-    '</div></div>'
-}
-
-function renderAside() {
-  const hasResult = !!resultData
-  $aside.innerHTML =
-    '<div class="card">' +
-    '<div class="spread" style="margin-bottom:10px">' +
-    '<h3>辨证结论</h3><span class="tiny dim">' + (hasResult ? '本次' : '待出结果') + '</span>' +
-    '</div>' +
-    (hasResult ? formulasHtml(resultData) + contraHtml(resultData) : '<div class="small muted">还在追问中。左边回答完就是结论。</div>') +
-    (hasResult ? stateHtml() : '') +
-    (hasResult ? chainHtml() : '') +
-    '</div>' +
-
-    '<div class="card">' +
-    '<div class="spread" style="margin-bottom:10px"><h3>AI 解释</h3><a class="tiny dim" href="/settings">改 Key</a></div>' +
-    '<div class="tiny dim" style="margin-bottom:8px">' + (shell.llm && shell.llm.source === 'user'
-      ? '正在用你自己的 Key <span class="mono">' + esc(shell.llm.keyMask || '') + '</span>'
-      : shell.llm && shell.llm.source === 'server'
-        ? '正在用服务器默认 Key'
-        : '还没配 Key：结论照出，但没有 AI 解释') + '</div>' +
-    (hasResult && resultData.explanation
-      ? '<div class="explain-box">' + esc(resultData.explanation) + '</div>'
-      : '<div class="small muted">出结论后，这里会有一段给病人看的解释。</div>') +
-    '</div>' +
-
-    historyHtml() + rankHtml() + tipHtml()
-
-  const rf = document.getElementById('btn-history-refresh')
-  if (rf) rf.addEventListener('click', () => loadHistory(true))
-  $aside.querySelectorAll('.history-item').forEach(btn => {
-    btn.addEventListener('click', () => openHistory(btn.dataset.id))
-  })
-}
-
-async function loadChain() {
-  if (!sid) return
-  try {
-    const r = await api.chain(sid)
-    chainData = r.chain || null
-  } catch (_) { chainData = null }
-  renderAside()
+  const totalConsults = myHistory.length
+  const withFormula = myHistory.filter(h => (h.formulas || []).length).length
+  $('#stat-grid').innerHTML =
+    '<div class="stat-cell"><div class="sc-n">' + totalConsults + '</div><div class="sc-l">累计问诊</div></div>' +
+    '<div class="stat-cell"><div class="sc-n">' + withFormula + '</div><div class="sc-l">出过方剂结论</div></div>' +
+    '<div class="stat-cell"><div class="sc-n">' + count.size + '</div><div class="sc-l">涉及方剂种数</div></div>'
+  $('#rank-list').innerHTML = top.length
+    ? top.map(([name, n], i) =>
+      '<li class="rank-item">' +
+      '<span class="rank-no' + (i < 3 ? ' top' : '') + '">' + (i + 1) + '</span>' +
+      '<span class="rank-name">' + esc(name) + '</span>' +
+      '<span class="rank-bar"><i style="width:' + Math.round(n / max * 100) + '%"></i></span>' +
+      '<span class="rank-n">' + n + '</span></li>').join('')
+    : '<li class="small muted" style="list-style:none">还没有数据。做完几次问诊再来。</li>'
 }
 
 async function loadHistory(showToast) {
-  if (!user) { renderAside(); return }
+  if (!user) return
   try {
     const r = await api.history()
     myHistory = r.items || []
   } catch (_) { myHistory = [] }
-  renderAside()
-  if (showToast) toast('历史已刷新', 'ok')
+  if (currentView === 'records') renderRecords()
+  if (currentView === 'stats') renderStats()
+  if (showToast) toast('已刷新', 'ok')
 }
 
 async function openHistory(id) {
@@ -360,13 +294,20 @@ async function openHistory(id) {
         (((item.contraindications || []).length)
           ? '<div><div class="tiny dim" style="margin-bottom:4px">需要留意</div><div class="row-wrap">' +
             item.contraindications.map(c => '<span class="cond-chip">' + esc(typeof c === 'string' ? c : (c.title || c.name || '')) + '</span>').join('') +
-            '</div></div>'
-          : '') +
+            '</div></div>' : '') +
         (item.explanation ? '<div class="explain-box">' + esc(item.explanation) + '</div>' : '') +
         '</div>',
       buttons: [{ label: '关闭', kind: 'primary', onClick: close => close() }]
     })
   } catch (e) { toast(e.message, 'err') }
+}
+
+async function loadChain() {
+  if (!sid) return
+  try {
+    const r = await api.chain(sid)
+    chainData = r.chain || null
+  } catch (_) { chainData = null }
 }
 
 // ============================================================
@@ -395,17 +336,13 @@ async function boot() {
   try {
     const d = await api.consultNew()
     sid = d.id
-    $llm.textContent = d.hasLLM ? 'AI 解释已开' : '纯规则辨证'
-    $llm.className = 'badge ' + (d.hasLLM ? 'badge-ok' : 'badge-soft')
-    addMsg('sys', '开始新的问诊')
+    addMsg('sys', '开始新的问诊' + (d.hasLLM ? ' · AI 解释已开' : ' · 纯规则辨证'))
     addMsg('bot', esc(d.intro || '你好，我在。用口语说说不舒服的地方就行，一次多说几条更容易收敛。'))
     addExamples()
     if (d.question) askQuestion(d.question)
-    updateStage()
   } catch (e) {
     addMsg('bot', '启动失败：' + esc(e.message))
   }
-  renderAside()
   loadHistory()
 }
 
@@ -424,13 +361,11 @@ async function restart() {
     addExamples()
     if (r.question) askQuestion(r.question)
     else setQuick([])
-    updateStage()
-    renderAside()
   } catch (e) { toast(e.message, 'err') }
 }
 
 // ============================================================
-// 输入框：Enter 发送 / Shift+Enter 换行 / 自动长高
+// 键盘：Enter 发送 / Shift+Enter 换行 / 1-3 直接答 / Ctrl+R 重开
 // ============================================================
 function autoGrow() {
   $text.style.height = 'auto'
@@ -445,6 +380,19 @@ $text.addEventListener('keydown', e => {
   }
 })
 $send.addEventListener('click', () => send($text.value))
-$('#btn-restart').addEventListener('click', () => restart())
+document.getElementById('btn-records-refresh').addEventListener('click', () => loadHistory(true))
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'r') { e.preventDefault(); restart(); toast('已重开一次', 'ok') }
+    return
+  }
+  const tag = ((e.target && e.target.tagName) || '').toLowerCase()
+  const typing = tag === 'input' || tag === 'textarea'
+  if (typing) return
+  if (e.key === '1') { e.preventDefault(); pendingQ ? send('是') : setView('chat') }
+  else if (e.key === '2') { e.preventDefault(); pendingQ ? send('否') : setView('records') }
+  else if (e.key === '3') { e.preventDefault(); pendingQ ? send('不清楚') : setView('stats') }
+})
 
 boot()

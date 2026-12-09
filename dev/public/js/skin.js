@@ -1,4 +1,4 @@
-// dev/public/js/skin.js
+﻿// dev/public/js/skin.js
 // ============================================================
 // 画布外观模块：一套皮肤 = 一组 CSS 变量 + 一张背景图
 //   · 默认「水墨 · 浓墨」（黑底白墨）；也可以换成纯黑、灰墨
@@ -16,7 +16,7 @@ const LS_WP = 'tcm.devWallpaper'
 const LS_WP_OP = 'tcm.devWallpaperOpacity'
 
 export const SKINS = [
-  { id: 'ink', label: '水墨 · 浓墨', desc: '黑底白墨（默认）', tokens: {}, wallpaperOpacity: 0.2, invert: 1 },
+  { id: 'ink', label: '水墨 · 浓墨', desc: '黑底白墨（默认）', tokens: {}, wallpaperOpacity: 0.42, invert: 1 },
   {
     id: 'ink-black',
     label: '水墨 · 纯黑',
@@ -25,7 +25,7 @@ export const SKINS = [
       '--bg': '#000000', '--bg-canvas': '#000000', '--panel': '#0a0a0a', '--card': '#111111',
       '--input': '#080808', '--text': '#f5f5f5', '--text-2': '#a0a0a0', '--text-3': '#808080'
     },
-    wallpaperOpacity: 0.24,
+    wallpaperOpacity: 0.46,
     invert: 1
   },
   {
@@ -37,7 +37,7 @@ export const SKINS = [
       '--input': '#1a1a1a', '--text': '#f0f0f0', '--text-2': '#b0b0b0', '--text-3': '#8e8e8e',
       '--border': 'rgba(255,255,255,.12)', '--border-strong': 'rgba(255,255,255,.2)'
     },
-    wallpaperOpacity: 0.22,
+    wallpaperOpacity: 0.44,
     invert: 1
   }
 ]
@@ -146,8 +146,27 @@ export function fileToWallpaper(file, maxSide = 1280) {
   })
 }
 
+/** 图片真的能解开吗？解不开就兜回内置那张（老版本存过坏链接 / 删掉的图） */
+function verifyWallpaper(url) {
+  if (!url || typeof Image !== 'function') return
+  const probe = new Image()
+  probe.onerror = () => {
+    const fallback = DEFAULT_BACKGROUNDS[0].url
+    if (url !== fallback) {
+      write(LS_WP, fallback)
+      applyWallpaper(fallback)
+      applyWallpaperOpacity(currentWallpaperOpacity())
+    }
+  }
+  probe.src = url
+}
+
 export function bootSkin() {
   applySkin(currentSkinId())
-  applyWallpaper(currentWallpaper())
+  const wp = currentWallpaper()
+  applyWallpaper(wp)
   applyWallpaperOpacity(currentWallpaperOpacity())
+  verifyWallpaper(wp)
+  // 有些浏览器首屏会在样式表落地前就跑到这里，隔一帧再套一次，保证一定画上去
+  try { setTimeout(() => { applyWallpaper(currentWallpaper()); applyWallpaperOpacity(currentWallpaperOpacity()) }, 260) } catch (_) {}
 }
