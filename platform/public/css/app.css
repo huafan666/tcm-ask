@@ -906,7 +906,13 @@ html[data-btn-style="wash"] .btn[disabled] { background: transparent; box-shadow
    结果就是点了「记录」聊天还赖在那里不动） */
 .view { display: none; }
 .view.active { display: block; }
+/* col-main 是 flex 容器：视图必须自己撑满，不然记录/统计会缩在左边一条 */
+.consult-app .col-main > .view { flex: 1 1 auto; min-width: 0; width: 100%; }
+.consult-app .col-main > .view.active { display: block; }
 #view-chat.view.active { display: flex; flex-direction: column; }
+/* 记录/统计里的内容也铺满，别留出半截空白 */
+.big-view { width: 100%; }
+.big-view .record-grid, .big-view .stat-grid, .big-view .rank-list { width: 100%; }
 
 /* 聊天里的结论：不套框，字号和聊天正文一致，只靠小标题分层 */
 .result-inline {
