@@ -14,6 +14,7 @@
   --bg-rgb:8,8,8;            /* 页面底色分量：给「背景图叠半透明底」用 */
   --panel-rgb:10,10,10;      /* 面板底色分量：面板/工具条统一走它 + 透明度 */
   --panel-alpha:.72;         /* 面板透多少：外观里可调 */
+  --card-rgb:17,17,17;       /* 节点/卡片底色分量 */
   --panel:#131313;           /* 面板 / 顶栏 / 状态栏 */
   --card:#1b1b1b;            /* 卡片 / 按钮 / 输入外壳 */
   --input:#101010;           /* 输入框内底 */
@@ -644,9 +645,10 @@ kbd{
 /* --- 节点 --- */
 .gnode{position:relative;cursor:move}
 
+/* 节点本身也半透明：白墨山水能从节点底下透出来 */
 .node-box{
-  fill:var(--card);
-  stroke:var(--border-strong);
+  fill:rgba(var(--card-rgb), calc(var(--panel-alpha, .62) * .92));
+  stroke:rgba(255, 255, 255, .20);
   stroke-width:1.2px;
   rx:10;
 }
@@ -1815,3 +1817,49 @@ kbd{
   .btn-primary { background: color-mix(in srgb, var(--accent) 74%, transparent); }
 }
 .btn-primary:hover { background: rgba(255, 255, 255, .88); }
+
+/* ============================================================
+   按钮改成「白玻璃」：不再是一块黑砖，而是半透的亮色玻璃
+   ============================================================ */
+.btn,
+.btn-mini,
+.btn-danger,
+.btn-mini-danger {
+  background: rgba(255, 255, 255, .075);
+  border-color: rgba(255, 255, 255, .16);
+}
+.btn:hover,
+.btn-mini:hover { background: rgba(255, 255, 255, .13); border-color: rgba(255, 255, 255, .24); }
+.btn:active,
+.btn-mini:active { background: rgba(255, 255, 255, .05); }
+/* 主按钮要比次按钮亮一档，但同样是半透明玻璃（深色字在玻璃上会更糊，所以用亮字） */
+.btn-primary {
+  background: rgba(255, 255, 255, .19);
+  border-color: rgba(255, 255, 255, .44);
+  color: #f4f4f4;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.btn-primary:hover { background: rgba(255, 255, 255, .3); border-color: rgba(255, 255, 255, .55); color: #fff; }
+.btn-primary:active { background: rgba(255, 255, 255, .15); }
+.btn-primary:disabled, .btn-primary[disabled] { background: rgba(255, 255, 255, .1); color: rgba(255,255,255,.5); }
+
+/* 容器也加一层很淡的白，才有「玻璃」的亮感，不然黑底上还是黑的 */
+.topbar,
+.tabs,
+.statusbar,
+.canvas-hint,
+.sidebar,
+.panel,
+.modal,
+#tcm-attr-panel,
+.field-group,
+.path-group,
+.node-item,
+.list-item,
+.prov-note-box,
+.diff-file,
+.diff,
+.tab,
+.tag {
+  background-image: linear-gradient(rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
+}

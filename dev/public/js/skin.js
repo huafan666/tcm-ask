@@ -23,7 +23,7 @@ export const SKINS = [
     label: '水墨 · 纯黑',
     desc: '纯黑底，最沉',
     tokens: {
-      '--bg': '#000000', '--bg-canvas': '#000000', '--bg-rgb': '0,0,0', '--panel-rgb': '10,10,10', '--panel': '#0a0a0a', '--card': '#111111',
+      '--bg': '#000000', '--bg-canvas': '#000000', '--bg-rgb': '0,0,0', '--panel-rgb': '10,10,10', '--card-rgb': '17,17,17', '--panel': '#0a0a0a', '--card': '#111111',
       '--input': '#080808', '--text': '#f5f5f5', '--text-2': '#a0a0a0', '--text-3': '#808080'
     },
     wallpaperOpacity: 0.62,
@@ -35,7 +35,7 @@ export const SKINS = [
     label: '水墨 · 灰墨',
     desc: '稍亮一点的灰底，白天不闷',
     tokens: {
-      '--bg': '#171717', '--bg-canvas': '#131313', '--bg-rgb': '23,23,23', '--panel-rgb': '30,30,30', '--panel': '#1e1e1e', '--card': '#252525',
+      '--bg': '#171717', '--bg-canvas': '#131313', '--bg-rgb': '23,23,23', '--panel-rgb': '30,30,30', '--card-rgb': '37,37,37', '--panel': '#1e1e1e', '--card': '#252525',
       '--input': '#1a1a1a', '--text': '#f0f0f0', '--text-2': '#b0b0b0', '--text-3': '#8e8e8e',
       '--border': 'rgba(255,255,255,.12)', '--border-strong': 'rgba(255,255,255,.2)'
     },
