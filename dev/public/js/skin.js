@@ -1,4 +1,4 @@
-// dev/public/js/skin.js
+﻿// dev/public/js/skin.js
 // ============================================================
 // 画布外观模块：一套皮肤 = 一组 CSS 变量 + 一张壁纸
 //   · 默认「水墨 · 浓墨」（黑底白墨）；也可以换成更深的纯黑、或灰墨
@@ -62,7 +62,7 @@ export function applySkin(id) {
   if (!el) { el = document.createElement('style'); el.id = 'tcm-dev-skin'; document.head.appendChild(el) }
   el.textContent = ':root{' + Object.entries(skin.tokens).map(([k, v]) => k + ':' + v).join(';') + '}'
   if (!read(LS_WP_OP, '')) applyWallpaperOpacity(skin.wallpaperOpacity)
-  document.documentElement.dataset.skin = skin.id
+  document.documentElement.dataset.inkSkin = skin.id
   return skin
 }
 

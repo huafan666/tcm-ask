@@ -1,0 +1,261 @@
+'use strict'
+// 真实浏览器里的模拟点击探针（零依赖，走 CDP）
+// ============================================================
+// 做什么：在 headless Edge 里打开平台某个页面，模拟点击「外观」里的背景图 / 皮肤，
+//        然后读 localStorage、读计算样式、截图对比，判断到底有没有真的换掉。
+// 用法（Edge 要先带 --remote-debugging-port 起来）：
+//   $env:PROBE_BASE='http://127.0.0.1:3097'; $env:PROBE_CDP='http://127.0.0.1:9223'
+//   $env:PROBE_COOKIE='tcm_token=xxxx'; node dev/tools/ui-probe.js /settings
+// 参数：第 1 个是页面路径（默认 /settings）
+// ============================================================
+const fs = require('node:fs')
+const path = require('node:path')
+const zlib = require('node:zlib')
+
+const BASE = process.env.PROBE_BASE || 'http://127.0.0.1:3097'
+const CDP = process.env.PROBE_CDP || 'http://127.0.0.1:9223'
+const COOKIE = process.env.PROBE_COOKIE || ''
+const OUT = process.env.PROBE_OUT || path.join(process.cwd(), '.probe')
+const PAGE = process.argv[2] || '/settings'
+const USER = process.env.PROBE_USER || ''
+const PASS = process.env.PROBE_PASS || ''
+
+fs.mkdirSync(OUT, { recursive: true })
+
+// ---------- 登录：拿一个真的 tcm_token（PowerShell 读不到 HttpOnly 的 Set-Cookie，用 node 自己来） ----------
+async function loginCookie() {
+  if (COOKIE) return COOKIE
+  if (!USER) return ''
+  try {
+    await fetch(BASE + '/api/auth/register', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ username: USER, password: PASS, displayName: USER, role: 'patient' })
+    })
+  } catch (_) {}
+  const r = await fetch(BASE + '/api/auth/login', {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ username: USER, password: PASS })
+  })
+  const raw = r.headers.getSetCookie ? r.headers.getSetCookie() : []
+  const first = raw[0] || ''
+  const cookie = first.split(';')[0]
+  console.log('登录:', r.status, cookie ? ('拿到 cookie（' + cookie.length + ' 字符）') : '没拿到 cookie')
+  return cookie
+}
+
+// ---------- 极简 PNG 解码（只为了算像素差） ----------
+function readPng(buf) {
+  if (buf.readUInt32BE(0) !== 0x89504e47) throw new Error('不是 PNG')
+  let off = 8, ihdr = null
+  const idat = []
+  while (off < buf.length) {
+    const len = buf.readUInt32BE(off)
+    const type = buf.toString('ascii', off + 4, off + 8)
+    const data = buf.subarray(off + 8, off + 8 + len)
+    if (type === 'IHDR') ihdr = { width: data.readUInt32BE(0), height: data.readUInt32BE(4), bitDepth: data[8], colorType: data[9] }
+    else if (type === 'IDAT') idat.push(data)
+    else if (type === 'IEND') break
+    off += 12 + len
+  }
+  const ch = ihdr.colorType === 2 ? 3 : ihdr.colorType === 6 ? 4 : 1
+  const raw = zlib.inflateSync(Buffer.concat(idat))
+  const stride = ihdr.width * ch
+  const out = Buffer.alloc(ihdr.height * stride)
+  let p = 0
+  for (let y = 0; y < ihdr.height; y++) {
+    const ft = raw[p++]
+    const row = raw.subarray(p, p + stride); p += stride
+    const cur = out.subarray(y * stride, (y + 1) * stride)
+    const prev = y > 0 ? out.subarray((y - 1) * stride, y * stride) : null
+    for (let x = 0; x < stride; x++) {
+      const a = x >= ch ? cur[x - ch] : 0
+      const b = prev ? prev[x] : 0
+      const c = prev && x >= ch ? prev[x - ch] : 0
+      let v = row[x]
+      if (ft === 1) v += a
+      else if (ft === 2) v += b
+      else if (ft === 3) v += (a + b) >> 1
+      else if (ft === 4) {
+        const pp = a + b - c
+        const pa = Math.abs(pp - a), pb = Math.abs(pp - b), pc = Math.abs(pp - c)
+        v += (pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c)
+      }
+      cur[x] = v & 0xff
+    }
+  }
+  return { width: ihdr.width, height: ihdr.height, ch, data: out }
+}
+
+function diffPng(bufA, bufB) {
+  const A = readPng(bufA), B = readPng(bufB)
+  if (A.width !== B.width || A.height !== B.height) return { note: `尺寸不同 ${A.width}x${A.height} vs ${B.width}x${B.height}` }
+  let sum = 0, changed = 0, n = 0
+  for (let y = 0; y < A.height; y += 2) {
+    for (let x = 0; x < A.width; x += 2) {
+      const i = (y * A.width + x) * A.ch
+      const la = 0.299 * A.data[i] + 0.587 * A.data[i + 1] + 0.114 * A.data[i + 2]
+      const lb = 0.299 * B.data[i] + 0.587 * B.data[i + 1] + 0.114 * B.data[i + 2]
+      const d = Math.abs(la - lb)
+      sum += d
+      if (d > 6) changed++
+      n++
+    }
+  }
+  return { meanDiff: sum / n, changedPct: changed / n * 100, pixels: n }
+}
+
+// ---------- CDP 客户端 ----------
+async function openWs(url) {
+  const ws = new WebSocket(url)
+  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = e => rej(new Error('ws 连不上')) })
+  let id = 0
+  const pending = new Map()
+  const logs = []
+  ws.onmessage = ev => {
+    const msg = JSON.parse(typeof ev.data === 'string' ? ev.data : String(ev.data))
+    if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); return }
+    if (msg.method === 'Runtime.consoleAPICalled') {
+      logs.push('[console.' + msg.params.type + '] ' + (msg.params.args || []).map(a => a.value !== undefined ? String(a.value) : (a.description || a.type)).join(' '))
+    } else if (msg.method === 'Runtime.exceptionThrown') {
+      const d = msg.params.exceptionDetails
+      logs.push('[异常] ' + ((d.exception && (d.exception.description || d.exception.value)) || d.text))
+    } else if (msg.method === 'Log.entryAdded') {
+      logs.push('[log.' + msg.params.entry.level + '] ' + msg.params.entry.text)
+    } else if (msg.method === 'Network.responseReceived') {
+      const r = msg.params.response
+      if (r.status >= 400) logs.push('[HTTP ' + r.status + '] ' + r.url)
+    } else if (msg.method === 'Network.loadingFailed') {
+      logs.push('[加载失败] ' + msg.params.errorText + ' ' + (msg.params.type || ''))
+    }
+  }
+  const send = (method, params = {}) => {
+    const i = ++id
+    ws.send(JSON.stringify({ id: i, method, params }))
+    return new Promise(res => pending.set(i, res)).then(m => {
+      if (m.error) throw new Error(method + ' 失败: ' + m.error.message)
+      return m.result
+    })
+  }
+  return { ws, send, logs }
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+
+async function main() {
+  const t = await (await fetch(CDP + '/json/new?about:blank', { method: 'PUT' })).json()
+  const { ws, send, logs } = await openWs(t.webSocketDebuggerUrl)
+  await send('Page.enable')
+  await send('Runtime.enable')
+  await send('Log.enable')
+  await send('Network.enable')
+  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false })
+
+  const cookieStr = await loginCookie()
+  if (cookieStr) {
+    const i = cookieStr.indexOf('=')
+    const r = await send('Network.setCookie', {
+      name: cookieStr.slice(0, i), value: cookieStr.slice(i + 1),
+      domain: '127.0.0.1', path: '/', httpOnly: true, sameSite: 'Lax'
+    })
+    console.log('cookie 设置:', JSON.stringify(r))
+  }
+
+  const url = BASE + PAGE
+  await send('Page.navigate', { url })
+  await sleep(2200)
+
+  const evalJs = async (expr) => {
+    const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true })
+    if (r.exceptionDetails) return '【JSError】' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text)
+    return r.result.value
+  }
+
+  const shot = async name => {
+    const r = await send('Page.captureScreenshot', { format: 'png' })
+    const buf = Buffer.from(r.data, 'base64')
+    fs.writeFileSync(path.join(OUT, name), buf)
+    return buf
+  }
+
+  console.log('\n===== 页面 ' + url + ' =====')
+  console.log('URL:', await evalJs('location.href'))
+  console.log('标题:', await evalJs('document.title'))
+  console.log('外观面板 tag 数:', await evalJs("document.querySelectorAll('#appearance-slot .tag').length"))
+  console.log('外观面板片段:', String(await evalJs("(document.getElementById('appearance-slot')||{innerHTML:'(没有 #appearance-slot)'}).innerHTML")).replace(/\s+/g, ' ').slice(0, 260))
+  console.log('页面文字:', String(await evalJs('document.body.innerText')).replace(/\s+/g, ' ').slice(0, 200))
+  console.log('背景图按钮:', await evalJs("[...document.querySelectorAll('#appearance-slot [data-bg]')].map(b=>b.textContent.trim()).join(' | ')"))
+  console.log('当前 --wallpaper:', await evalJs("getComputedStyle(document.documentElement).getPropertyValue('--wallpaper')"))
+  console.log('当前 --wallpaper-opacity:', await evalJs("getComputedStyle(document.documentElement).getPropertyValue('--wallpaper-opacity')"))
+  console.log('当前 --card-alpha:', await evalJs("getComputedStyle(document.documentElement).getPropertyValue('--card-alpha')"))
+  console.log('localStorage.tcm.wallpaper:', String(await evalJs("localStorage.getItem('tcm.wallpaper')")).slice(0, 120))
+  console.log('body 背景色:', await evalJs('getComputedStyle(document.body).backgroundColor'))
+  console.log('html::before 背景图:', await evalJs("getComputedStyle(document.documentElement,'::before').backgroundImage"))
+  console.log('html::before 不透明度:', await evalJs("getComputedStyle(document.documentElement,'::before').opacity"))
+
+  const before = await shot('01-before.png')
+
+  // ---- 模拟点击「远山」----
+  const clicked = await evalJs(`
+    (() => {
+      const btn = [...document.querySelectorAll('#appearance-slot [data-bg]')].find(b => b.textContent.includes('远山'))
+      if (!btn) return '没找到远山按钮'
+      btn.click()
+      return '点了：' + btn.textContent.trim() + ' → data-bg=' + btn.dataset.bg
+    })()
+  `)
+  console.log('\n模拟点击:', clicked)
+  await sleep(900)
+
+  console.log('点后 --wallpaper:', await evalJs("getComputedStyle(document.documentElement).getPropertyValue('--wallpaper')"))
+  console.log('点后 localStorage.tcm.wallpaper:', String(await evalJs("localStorage.getItem('tcm.wallpaper')")).slice(0, 120))
+  console.log('点后 ::before 背景图:', await evalJs("getComputedStyle(document.documentElement,'::before').backgroundImage"))
+  console.log('选中态 tag:', await evalJs("document.querySelector('#appearance-slot .tag.active')?.textContent.trim()"))
+  const after = await shot('02-after-far-mountain.png')
+
+  // ---- 拖强度到 100% ----
+  await evalJs(`
+    (() => {
+      const r = document.querySelector('#appearance-slot #wp-op')
+      if (!r) return '没有强度滑块'
+      r.value = '100'
+      r.dispatchEvent(new Event('input', { bubbles: true }))
+      return '强度拖到 100%'
+    })()
+  `)
+  await sleep(600)
+  console.log('\n强度 100% 后 --wallpaper-opacity:', await evalJs("getComputedStyle(document.documentElement).getPropertyValue('--wallpaper-opacity')"))
+  const after100 = await shot('03-opacity-100.png')
+
+  // ---- 点一下皮肤：夜 ----
+  const skinClicked = await evalJs(`
+    (() => {
+      const b = [...document.querySelectorAll('#appearance-slot [data-skin]')].find(x => x.textContent.includes('夜'))
+      if (!b) return '没有夜皮肤'
+      b.click()
+      return '点了皮肤：' + b.textContent.trim()
+    })()
+  `)
+  console.log('模拟点击:', skinClicked)
+  await sleep(700)
+  console.log('夜皮 --ink:', await evalJs("getComputedStyle(document.documentElement).getPropertyValue('--ink')"))
+  console.log('夜皮 --paper:', await evalJs("getComputedStyle(document.documentElement).getPropertyValue('--paper')"))
+  console.log('夜皮 --wallpaper-invert:', await evalJs("getComputedStyle(document.documentElement).getPropertyValue('--wallpaper-invert')"))
+  const night = await shot('04-night.png')
+
+  console.log('\n===== 像素对比 =====')
+  console.log('换背景前 → 换背景后:', JSON.stringify(diffPng(before, after)))
+  console.log('换背景后 → 强度 100%:', JSON.stringify(diffPng(after, after100)))
+  console.log('强度 100% → 夜皮肤:', JSON.stringify(diffPng(after100, night)))
+  console.log('\n截图目录:', OUT)
+
+  if (logs.length) {
+    console.log('\n===== 页面里的报错 / 日志 =====')
+    for (const l of logs.slice(0, 30)) console.log('  ' + l)
+  } else {
+    console.log('\n页面无 console 报错')
+  }
+
+  ws.close()
+}
+
+main().catch(e => { console.error('探针失败:', e.message); process.exit(1) })

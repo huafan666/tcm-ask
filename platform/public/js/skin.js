@@ -109,7 +109,7 @@ export function applySkin(id) {
   document.documentElement.style.setProperty('--wallpaper-invert', skin.invert ? '1' : '0')
   if (!read(LS_WP_OP, '')) applyWallpaperOpacity(skin.wallpaperOpacity)
   if (!read(LS_CARD, '')) applyCardAlpha(skin.tokens['--card-alpha'])
-  document.documentElement.dataset.skin = skin.id
+  document.documentElement.dataset.inkSkin = skin.id
   return skin
 }
 

@@ -710,6 +710,9 @@ const server = http.createServer(async (req, res) => {
     const page = PAGE_MAP[pathname]
     if (page) return sendFile(res, path.join(PUBLIC_DIR, page))
 
+    // ---- 浏览器天天来要 favicon：给个空响应，别在控制台一直报 404 ----
+    if (pathname === '/favicon.ico') { res.writeHead(204); return res.end() }
+
     // ---- 用户自己的背景图（platform/data/ink，不进仓库）----
     if (pathname.startsWith('/p/ink-user/')) {
       const f = safeJoin(INK_USER_DIR, pathname.slice('/p/ink-user/'.length))

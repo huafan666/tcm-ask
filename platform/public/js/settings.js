@@ -235,7 +235,7 @@ function renderAppearance() {
           ${thumbRow(bgAssets.defaults)}
         </div>
         <div class="tiny dim" style="margin:10px 0 6px">
-          我自己的图（把图片放进 <span class="mono">platform\data\ink\</span>，刷新即可选；这个文件夹不进 git）
+          我自己的图（把图片放进 <span class="mono">platform/data/ink/</span>，刷新即可选；这个文件夹不进 git）
         </div>
         <div class="row-wrap" id="bg-user">
           ${bgAssets.user.length ? thumbRow(bgAssets.user) : '<span class="tiny dim">还没有。放进去任意 png / jpg / webp / svg 都行，大小不限</span>'}
@@ -269,7 +269,11 @@ try { renderAppearance() } catch (e) { console.error('[外观] 面板渲染失�
 
 const appSlot = document.getElementById('appearance-slot')
 appSlot.addEventListener('click', e => {
-  const skinBtn = e.target.closest('[data-skin]')
+  // 注意：必须限定在 #skin-picker 里面找。
+  // applySkin() 会在 <html> 上写 data-skin="ink" 做皮肤标记，
+  // 一旦这里写成 closest('[data-skin]')，面板里任何一次点击都会先被 <html> 接走，
+  // 结果就是「点背景图 → 变成切换皮肤」，背景图永远换不掉。
+  const skinBtn = e.target.closest('#skin-picker [data-skin]')
   if (skinBtn) {
     applySkin(skinBtn.dataset.skin)
     renderAppearance()
