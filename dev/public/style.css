@@ -1743,18 +1743,28 @@ kbd{
    毛玻璃：只给「顶栏 / 标签条 / 状态栏 / 画布浮层提示」这几条工具带做，
    左中右三栏面板、检查器、弹层保持实心（代码字要清楚）
    ============================================================ */
-/* 开发端一切容器都半透明 + 毛玻璃（透明度走 --panel-alpha，外观里可调） */
+/* 开发端一切容器都半透明；毛玻璃只给「窄工具带」用（大块面板做 blur 太贵，实测帧时间 109ms→16.7ms） */
 .topbar,
 .tabs,
 .statusbar,
 .canvas-hint,
+.canvas-toolbar,
+.minimap,
 .sidebar,
 .panel,
 .modal,
 #tcm-attr-panel {
   background: rgba(var(--panel-rgb), var(--panel-alpha));
-  backdrop-filter: blur(20px) brightness(1.18) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) brightness(1.18) saturate(140%);
+}
+/* 只在这几条窄带子上做模糊 */
+.topbar,
+.tabs,
+.statusbar,
+.canvas-hint,
+.canvas-toolbar,
+.minimap {
+  backdrop-filter: blur(16px) brightness(1.18) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) brightness(1.18) saturate(140%);
 }
 .topbar,
 .tabs,
@@ -1767,8 +1777,6 @@ kbd{
 .panel .card,
 .card {
   background: rgba(var(--panel-rgb), calc(var(--panel-alpha) * .82));
-  backdrop-filter: blur(14px) brightness(1.12);
-  -webkit-backdrop-filter: blur(14px) brightness(1.12);
 }
 
 /* 浏览器不支持毛玻璃就退回实心，别变成看不清楚的半透明 */
@@ -1791,8 +1799,6 @@ kbd{
 .tab,
 .tag {
   background: rgba(var(--panel-rgb), calc(var(--panel-alpha) * .78));
-  backdrop-filter: blur(14px) brightness(1.12) saturate(130%);
-  -webkit-backdrop-filter: blur(14px) brightness(1.12) saturate(130%);
 }
 
 .btn,
@@ -1800,8 +1806,6 @@ kbd{
 .btn-danger,
 .btn-mini-danger {
   background: rgba(var(--panel-rgb), calc(var(--panel-alpha) * .7));
-  backdrop-filter: blur(12px) brightness(1.16) saturate(130%);
-  -webkit-backdrop-filter: blur(12px) brightness(1.16) saturate(130%);
 }
 .btn:hover,
 .btn-mini:hover { background: rgba(var(--panel-rgb), calc(var(--panel-alpha) * .95)); }
@@ -1810,8 +1814,6 @@ kbd{
 /* 主按钮：留出「亮一档」的观感，但同样半透明 */
 .btn-primary {
   background: rgba(232, 232, 232, .7);                /* 老浏览器兜底 */
-  backdrop-filter: blur(12px) brightness(1.22) saturate(130%);
-  -webkit-backdrop-filter: blur(12px) brightness(1.22) saturate(130%);
 }
 @supports (color: color-mix(in srgb, #fff 50%, transparent)) {
   .btn-primary { background: color-mix(in srgb, var(--accent) 74%, transparent); }
