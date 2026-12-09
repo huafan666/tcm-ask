@@ -1773,3 +1773,45 @@ kbd{
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .topbar, .tabs, .statusbar, .canvas-hint { background: var(--panel); }
 }
+
+/* ============================================================
+   卡片与按钮也统一成玻璃（透明度同样跟 --panel-alpha 走）
+   卡片：检查器里的分组、路径块、列表项、出处说明、diff 块
+   按钮：重新载入 / 新建节点 / 保存 …全部
+   ============================================================ */
+.field-group,
+.path-group,
+.node-item,
+.list-item,
+.prov-note-box,
+.diff-file,
+.diff,
+.tab,
+.tag {
+  background: rgba(var(--panel-rgb), calc(var(--panel-alpha) * .78));
+  backdrop-filter: blur(14px) brightness(1.12) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) brightness(1.12) saturate(130%);
+}
+
+.btn,
+.btn-mini,
+.btn-danger,
+.btn-mini-danger {
+  background: rgba(var(--panel-rgb), calc(var(--panel-alpha) * .7));
+  backdrop-filter: blur(12px) brightness(1.16) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) brightness(1.16) saturate(130%);
+}
+.btn:hover,
+.btn-mini:hover { background: rgba(var(--panel-rgb), calc(var(--panel-alpha) * .95)); }
+.btn-ghost { background: transparent; }               /* 无框按钮保持无底 */
+
+/* 主按钮：留出「亮一档」的观感，但同样半透明 */
+.btn-primary {
+  background: rgba(232, 232, 232, .7);                /* 老浏览器兜底 */
+  backdrop-filter: blur(12px) brightness(1.22) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) brightness(1.22) saturate(130%);
+}
+@supports (color: color-mix(in srgb, #fff 50%, transparent)) {
+  .btn-primary { background: color-mix(in srgb, var(--accent) 74%, transparent); }
+}
+.btn-primary:hover { background: rgba(255, 255, 255, .88); }
