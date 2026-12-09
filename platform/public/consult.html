@@ -3,30 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>问诊 · 辨证社区</title>
+<title>辨证问诊 · 辨证社区</title>
 <link rel="stylesheet" href="/p/css/app.css">
+<link rel="icon" href="/p/assets/ink/logo.svg" type="image/svg+xml">
 </head>
 <body>
-<div class="app">
+<div class="app consult-app">
   <aside class="sidebar" id="sidebar"></aside>
 
   <main class="col-main">
-    <div class="spread" style="margin-bottom:10px">
-      <div>
-        <h2 style="font-size:19px">辨证问诊</h2>
-        <div class="tiny dim">口语描述症状 → 引擎边问边辨证 → 方剂 / 禁忌 / 通俗解释</div>
+    <!-- 页头：标题 / 阶段 / 状态 -->
+    <header class="page-head">
+      <div class="page-head-main">
+        <h2>辨证问诊</h2>
+        <div class="tiny dim" id="page-sub">口语描述症状 → 引擎逐条追问 → 方剂 · 禁忌 · 解释</div>
       </div>
-      <button class="btn btn-sm" id="btn-restart-app">重开一次</button>
-    </div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-end">
+        <span class="badge badge-soft" id="stage-badge">准备中</span>
+        <span class="badge badge-soft" id="llm-badge">AI 解释</span>
+        <button class="btn btn-sm" id="btn-restart">重开一次</button>
+      </div>
+    </header>
 
-    <div class="chat-host" id="frame-slot">
-      <iframe id="consult-iframe" src="/consult-app?embed=1" title="辨证问诊"></iframe>
-    </div>
-
-    <div class="tiny dim" style="margin-top:10px;line-height:1.8">
-      · 问诊与命令行版共用同一套三态推理引擎（732 条结构化条文），本页只是外面套了账号与存档。<br>
-      · 结论会保存到「我的辨证记录」（需登录）。仅供学习参考，<b>不能替代执业医师</b>。
-    </div>
+    <!-- 聊天 -->
+    <section class="chat-shell">
+      <div class="chat-scroll" id="chat-scroll" aria-live="polite"></div>
+      <div class="chat-quick" id="chat-quick"></div>
+      <div class="chat-input">
+        <textarea id="chat-text" rows="1" placeholder="用口语说症状；反问时直接答「是 / 否 / 不清楚」（Enter 发送，Shift+Enter 换行）"></textarea>
+        <button class="btn btn-primary" id="btn-send">发送</button>
+      </div>
+    </section>
   </main>
 
   <aside class="col-aside" id="aside"></aside>

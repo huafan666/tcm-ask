@@ -93,10 +93,11 @@ export function currentSkinId() {
 export function currentSkin() {
   return SKINS.find(s => s.id === currentSkinId()) || SKINS[0]
 }
-/** 当前背景图；第一次用（从没设置过）默认给「晕染」，用户清空过就是真的不用 */
+/** 当前背景图；从没设过（或老版本留下的空串）默认给「晕染」，明确点过「不用背景」才是真不用 */
 export function currentWallpaper() {
   const raw = read(LS_WP, null)
-  if (raw === null) return DEFAULT_BACKGROUNDS[0].url
+  if (raw === null || raw === '') return DEFAULT_BACKGROUNDS[0].url
+  if (raw === 'none') return ''
   return raw
 }
 export function currentWallpaperOpacity() {
@@ -126,7 +127,8 @@ export function applySkin(id) {
 
 /** 换背景图：可以是 /p/... 路径，也可以是上传得到的 data URL；传空 = 不用背景图 */
 export function applyWallpaper(url) {
-  write(LS_WP, url || '')
+  // 空串用 'none' 当哨兵存起来：区分「从没设过（走默认）」和「就是不要背景」
+  write(LS_WP, url || 'none')
   const v = url ? `url("${url}")` : 'none'
   document.documentElement.style.setProperty('--wallpaper', v)
   document.documentElement.classList.toggle('has-wallpaper', !!url)

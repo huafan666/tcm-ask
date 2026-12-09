@@ -54,6 +54,13 @@ export const api = {
   history: () => req('/api/consult/history'),
   historyDetail: id => req('/api/consult/history/' + encodeURIComponent(id)),
 
+  // 辨证引擎（平台自己的聊天页直接用，不再走 iframe）
+  consultNew: () => req('/api/new', { method: 'POST', body: {} }),
+  consultInput: (sid, text) => req('/api/input', { method: 'POST', body: { sid, text } }),
+  consultChat: (sid, text) => req('/api/chat', { method: 'POST', body: { sid, text } }),
+  consultRestart: sid => req('/api/restart/' + encodeURIComponent(sid)),
+  chain: sid => req('/api/consult/chain?sid=' + encodeURIComponent(sid)),
+
   // 社区
   posts: (query = '') => req('/api/posts' + query),
   post: id => req('/api/posts/' + id),

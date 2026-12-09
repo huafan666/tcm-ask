@@ -6,6 +6,15 @@ import { bootSkin } from './skin.js'
 // 每个页面都经过这里 → 外观（皮肤 + 壁纸）在这里统一套用
 bootSkin()
 
+// 站点图标：所有页面共用同一张（先是一枚墨印占位，换图只要替换这个 svg 文件）
+try {
+  const link = document.createElement('link')
+  link.rel = 'icon'
+  link.type = 'image/svg+xml'
+  link.href = '/p/assets/ink/logo.svg'
+  document.head.appendChild(link)
+} catch (_) {}
+
 export const $ = (sel, root) => (root || document).querySelector(sel)
 export const $$ = (sel, root) => [...(root || document).querySelectorAll(sel)]
 

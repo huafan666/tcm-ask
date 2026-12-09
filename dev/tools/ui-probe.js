@@ -1,4 +1,4 @@
-'use strict'
+﻿'use strict'
 // 真实浏览器里的模拟点击探针（零依赖，走 CDP）
 // ============================================================
 // 做什么：在 headless Edge 里打开平台某个页面，模拟点击「外观」里的背景图 / 皮肤，
@@ -176,12 +176,86 @@ async function main() {
     return buf
   }
 
+  // ---------------- 问诊聊天页（/consult）专项 ----------------
+  if (PAGE.indexOf('/consult') === 0) {
+    console.log('\n===== 问诊页专项 =====')
+    console.log('URL:', await evalJs('location.href'))
+    console.log('页标题:', await evalJs('document.title'))
+    console.log('聊天区消息数:', await evalJs("document.querySelectorAll('#chat-scroll .msg').length"))
+    console.log('页头阶段:', await evalJs("(document.getElementById('stage-badge')||{}).textContent"))
+    console.log('快捷答:', await evalJs("[...document.querySelectorAll('#chat-quick .chip')].map(b=>b.textContent).join(' | ')"))
+    console.log('右栏卡片数:', await evalJs("document.querySelectorAll('#aside .card').length"))
+    console.log('右栏标题:', await evalJs("[...document.querySelectorAll('#aside h3')].map(h=>h.textContent).join(' | ')"))
+    const before = await shot('v1-consult.png')
+    console.log('墨量:', JSON.stringify(inkStats(before)))
+
+    // 模拟「打字 + 回车」
+    console.log('\n模拟输入:', await evalJs(`
+      (() => {
+        const t = document.getElementById('chat-text')
+        if (!t) return '没有输入框'
+        t.value = '我怕冷，没有汗，后脖子发僵'
+        t.dispatchEvent(new Event('input', { bubbles: true }))
+        const b = document.getElementById('btn-send')
+        if (!b) return '没有发送按钮'
+        b.click()
+        return '已发送：' + t.value
+      })()
+    `))
+    await sleep(3500)
+    console.log('发送后消息数:', await evalJs("document.querySelectorAll('#chat-scroll .msg').length"))
+    console.log('最近一条机器人消息:', String(await evalJs("(() => { const m=[...document.querySelectorAll('#chat-scroll .msg-bot .q-phrase')]; return m.length ? m[m.length-1].textContent : '(没有反问气泡)' })()")).slice(0, 120))
+    console.log('发送后快捷答:', await evalJs("[...document.querySelectorAll('#chat-quick .chip')].map(b=>b.textContent).join(' | ')"))
+    console.log('发送后阶段:', await evalJs("(document.getElementById('stage-badge')||{}).textContent"))
+    const after = await shot('v2-consult-after.png')
+    console.log('发送前后像素差:', JSON.stringify(diffPng(before, after)))
+
+    // 连续答「否」，一直答到出结论
+    for (let i = 0; i < 130; i++) {
+      const clicked = await evalJs(`
+        (() => {
+          const b = [...document.querySelectorAll('#chat-quick .chip')].find(x => x.textContent.trim() === '否')
+          if (!b) return '没有「是」按钮'
+          b.click()
+          return '答否'
+        })()
+      `)
+      if (clicked !== '答否') { console.log('第', i + 1, '次:', clicked); break }
+      await sleep(320)
+      if (i % 10 === 9) console.log('  已答', i + 1, '次，阶段:', await evalJs("(document.getElementById('stage-badge')||{}).textContent"))
+      const stage = await evalJs("(document.getElementById('stage-badge')||{}).textContent")
+      if (String(stage).indexOf('已出结论') >= 0) { console.log('第', i + 1, '次答「否」后出结论了'); break }
+    }
+    console.log('结论卡里的方剂:', await evalJs("(() => { const s=document.querySelector('#aside .seal-chip'); return s ? s.textContent.trim() : '(还没有结论)' })()"))
+    console.log('依据条目数:', await evalJs("document.querySelectorAll('#aside .chain-item').length"))
+    console.log('AI 解释长度:', await evalJs("(() => { const e=document.querySelector('#aside .explain-box'); return e ? e.textContent.length : 0 })()"))
+    const done = await shot('v3-consult-result.png')
+    console.log('结论后墨量:', JSON.stringify(inkStats(done)))
+    console.log('\n截图目录:', OUT)
+    if (logs.length) {
+      console.log('\n===== 页面报错 / 日志 =====')
+      for (const l of logs.slice(0, 20)) console.log('  ' + l)
+    } else console.log('\n页面无 console 报错')
+    ws.close()
+    return
+  }
+
   // ---------------- 画布（/canvas）专项：背景图 + 节点颜色 ----------------
   const isCanvas = PAGE.indexOf('/canvas') === 0
   if (isCanvas) {
     const readVar = n => evalJs(`getComputedStyle(document.documentElement).getPropertyValue('${n}')`)
     console.log('\n===== 画布专项 =====')
     console.log('URL:', await evalJs('location.href'))
+    // 回归：老版本把「不用背景」存成了空串 ''，这种也得兜回默认背景图
+    await evalJs("localStorage.setItem('tcm.devWallpaper','')")
+    await send('Page.reload'); await sleep(3500)
+    console.log('「存了空串」时 --wallpaper:', await evalJs("getComputedStyle(document.documentElement).getPropertyValue('--wallpaper')"))
+    await evalJs("localStorage.setItem('tcm.devWallpaper','none')")
+    await send('Page.reload'); await sleep(3500)
+    console.log('「明确不用背景」时 --wallpaper:', await evalJs("getComputedStyle(document.documentElement).getPropertyValue('--wallpaper')"))
+    await evalJs("localStorage.removeItem('tcm.devWallpaper'); localStorage.removeItem('tcm.devWallpaperOpacity')")
+    await send('Page.reload'); await sleep(3500)
+    console.log('「从没设过」时 --wallpaper:', await evalJs("getComputedStyle(document.documentElement).getPropertyValue('--wallpaper')"))
     console.log('节点数（SVG gnode）:', await evalJs("document.querySelectorAll('#canvas .gnode').length"))
     console.log('--wallpaper:', await readVar('--wallpaper'))
     console.log('--wallpaper-opacity:', await readVar('--wallpaper-opacity'))
@@ -304,7 +378,7 @@ async function main() {
       return '强度拖到 100%'
     })()
   `)
-  await sleep(600)
+  await sleep(320)
   console.log('\n强度 100% 后 --wallpaper-opacity:', await evalJs("getComputedStyle(document.documentElement).getPropertyValue('--wallpaper-opacity')"))
   const after100 = await shot('03-opacity-100.png')
 
@@ -335,7 +409,7 @@ async function main() {
   // ---- 顺手看一眼首页（按钮最多的一页）----
   try {
     await send('Page.navigate', { url: BASE + '/settings' })
-    await sleep(600)
+    await sleep(320)
     await evalJs("(() => { const b=[...document.querySelectorAll('#appearance-slot [data-skin]')].find(x=>x.textContent.includes('白')); if(b) b.click(); return 'reset 白' })()")
     await sleep(400)
     await send('Page.navigate', { url: BASE + '/' })
