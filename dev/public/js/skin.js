@@ -1,9 +1,14 @@
-﻿// dev/public/js/skin.js
+// dev/public/js/skin.js
 // ============================================================
-// 画布外观模块：一套皮肤 = 一组 CSS 变量 + 一张壁纸
-//   · 默认「水墨 · 浓墨」（黑底白墨）；也可以换成更深的纯黑、或灰墨
-//   · 换壁纸只替换 --wallpaper，节点框/面板框的尺寸圆角完全不变
-//   · 设置只存本机 localStorage
+// 画布外观模块：一套皮肤 = 一组 CSS 变量 + 一张背景图
+//   · 默认「水墨 · 浓墨」（黑底白墨）；也可以换成纯黑、灰墨
+//   · 换的只是「纸色」和「背景图」；节点框/面板框的尺寸圆角完全不变
+//   · 背景图三处来源（和平台完全一样的规矩）：
+//       1. 内置水墨   /p/assets/ink/default/        （进仓库）
+//       2. 自己的图   platform/data/ink/            （不进仓库，多大都行）
+//       3. 本机上传                                  （存浏览器，不落盘）
+//   · 画布是深色界面，墨画要反相成白画，所以每套皮肤带一个 invert 开关
+//   · 层次：html 铺底色 → html::before 叠背景图 → body（透明）在上面
 // ============================================================
 
 const LS_SKIN = 'tcm.devSkin'
@@ -11,13 +16,7 @@ const LS_WP = 'tcm.devWallpaper'
 const LS_WP_OP = 'tcm.devWallpaperOpacity'
 
 export const SKINS = [
-  {
-    id: 'ink',
-    label: '水墨 · 浓墨',
-    desc: '黑底白墨（默认）',
-    tokens: {},
-    wallpaperOpacity: 0.12
-  },
+  { id: 'ink', label: '水墨 · 浓墨', desc: '黑底白墨（默认）', tokens: {}, wallpaperOpacity: 0.2, invert: 1 },
   {
     id: 'ink-black',
     label: '水墨 · 纯黑',
@@ -26,7 +25,8 @@ export const SKINS = [
       '--bg': '#000000', '--bg-canvas': '#000000', '--panel': '#0a0a0a', '--card': '#111111',
       '--input': '#080808', '--text': '#f5f5f5', '--text-2': '#a0a0a0', '--text-3': '#808080'
     },
-    wallpaperOpacity: 0.10
+    wallpaperOpacity: 0.24,
+    invert: 1
   },
   {
     id: 'ink-gray',
@@ -37,8 +37,17 @@ export const SKINS = [
       '--input': '#1a1a1a', '--text': '#f0f0f0', '--text-2': '#b0b0b0', '--text-3': '#8e8e8e',
       '--border': 'rgba(255,255,255,.12)', '--border-strong': 'rgba(255,255,255,.2)'
     },
-    wallpaperOpacity: 0.14
+    wallpaperOpacity: 0.22,
+    invert: 1
   }
+]
+
+// 内置水墨（和平台共用同一批文件，不再复制一份）
+export const DEFAULT_BACKGROUNDS = [
+  { label: '晕染', url: '/p/assets/ink/default/' + encodeURIComponent('晕染.svg') },
+  { label: '远山', url: '/p/assets/ink/default/' + encodeURIComponent('远山.svg') },
+  { label: '泼点', url: '/p/assets/ink/default/' + encodeURIComponent('泼点.svg') },
+  { label: '兰竹', url: '/p/assets/ink/default/' + encodeURIComponent('兰竹.svg') }
 ]
 
 function read(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v } catch (_) { return d } }
@@ -49,9 +58,17 @@ export function currentSkinId() {
   return SKINS.some(s => s.id === id) ? id : 'ink'
 }
 export function currentSkin() { return SKINS.find(s => s.id === currentSkinId()) || SKINS[0] }
-export function currentWallpaper() { return read(LS_WP, '') || '' }
+
+/** 第一次用（从没设置过）默认给「晕染」；用户清空过就是真的不用背景 */
+export function currentWallpaper() {
+  const raw = read(LS_WP, null)
+  if (raw === null) return DEFAULT_BACKGROUNDS[0].url
+  return raw
+}
 export function currentWallpaperOpacity() {
-  const n = Number(read(LS_WP_OP, ''))
+  const raw = read(LS_WP_OP, '')
+  if (raw === '') return currentSkin().wallpaperOpacity
+  const n = Number(raw)
   return Number.isFinite(n) ? n : currentSkin().wallpaperOpacity
 }
 
@@ -61,6 +78,7 @@ export function applySkin(id) {
   let el = document.querySelector('#tcm-dev-skin')  // 动态创建的 <style>，不是页面里的静态元素
   if (!el) { el = document.createElement('style'); el.id = 'tcm-dev-skin'; document.head.appendChild(el) }
   el.textContent = ':root{' + Object.entries(skin.tokens).map(([k, v]) => k + ':' + v).join(';') + '}'
+  document.documentElement.style.setProperty('--wallpaper-invert', skin.invert ? '1' : '0')
   if (!read(LS_WP_OP, '')) applyWallpaperOpacity(skin.wallpaperOpacity)
   document.documentElement.dataset.inkSkin = skin.id
   return skin
@@ -77,15 +95,29 @@ export function applyWallpaperOpacity(op) {
   document.documentElement.style.setProperty('--wallpaper-opacity', String(n))
 }
 
+/** 恢复默认：浓墨 + 内置「晕染」 */
 export function resetAppearance() {
   [LS_SKIN, LS_WP, LS_WP_OP].forEach(k => write(k, null))
   applySkin('ink')
-  applyWallpaper('')
+  applyWallpaper(DEFAULT_BACKGROUNDS[0].url)
   applyWallpaperOpacity(SKINS[0].wallpaperOpacity)
 }
 
-/** 读图 + 压缩（壁纸放 localStorage，别撑爆配额） */
-export function fileToWallpaper(file, maxSide = 1920) {
+/** 列可选的背景图：内置 + 用户文件夹（和平台共用同一个接口） */
+export async function listBackgrounds() {
+  const fallback = { defaults: DEFAULT_BACKGROUNDS, user: [] }
+  if (typeof fetch !== 'function') return fallback
+  try {
+    const r = await fetch('/api/appearance/assets', { credentials: 'same-origin' })
+    const j = await r.json()
+    if (!j || !j.ok) return fallback
+    const defaults = (j.defaults && j.defaults.length) ? j.defaults : DEFAULT_BACKGROUNDS
+    return { defaults, user: j.user || [] }
+  } catch (_) { return fallback }
+}
+
+/** 读图 + 压缩（这种存 localStorage，别撑爆配额：长边 1280、jpeg 0.74） */
+export function fileToWallpaper(file, maxSide = 1280) {
   return new Promise((resolve, reject) => {
     if (!file) return reject(new Error('没有选文件'))
     if (!/^image\//.test(file.type)) return reject(new Error('请选择图片文件'))
@@ -100,8 +132,10 @@ export function fileToWallpaper(file, maxSide = 1920) {
         c.width = Math.max(1, Math.round(img.width * scale))
         c.height = Math.max(1, Math.round(img.height * scale))
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
-        const out = c.toDataURL('image/jpeg', 0.82)
-        if (out.length > 4.5 * 1024 * 1024) return reject(new Error('图片太大，换一张小一点的'))
+        const out = c.toDataURL('image/jpeg', 0.74)
+        if (out.length > 2.5 * 1024 * 1024) {
+          return reject(new Error('图片太大（>' + Math.round(out.length / 1024) + 'KB）。大图请直接放进 platform/data/ink/ 文件夹，那里不限体积'))
+        }
         resolve(out)
       }
       img.src = String(r.result || '')

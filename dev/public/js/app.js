@@ -13,8 +13,9 @@ import { toast, openModal, confirmDialog, promptDialog, showSourceDialog, esc, e
 import { autoLayout, nodeSize } from './layout.js'
 import { isValidNodeName, NAME_MAX } from './parse-rules.js'
 import {
-  SKINS, currentSkinId, currentWallpaper, currentWallpaperOpacity,
-  applySkin, applyWallpaper, applyWallpaperOpacity, resetAppearance, fileToWallpaper, bootSkin
+  SKINS, DEFAULT_BACKGROUNDS, currentSkinId, currentWallpaper, currentWallpaperOpacity,
+  applySkin, applyWallpaper, applyWallpaperOpacity, resetAppearance, fileToWallpaper, bootSkin,
+  listBackgrounds
 } from './skin.js'
 
 const KIND_LABEL = { symptom: '症状', symptom_group: '症状筛选', pulse: '脉象', summary: '证候', formula: '方剂' }
@@ -33,7 +34,7 @@ async function boot() {
   wireTabs()
   wireKeys()
   wireList()
-  wireKeyHelp()
+  wireAppearance()
   window.__devSelect = name => selectNode(name, { center: true })
 
   // store 事件 → 界面刷新
@@ -834,87 +835,36 @@ function showNewNodeDialog(opts) {
 }
 
 // ------------------------------------------------------------
-// 操作提示层：常驻左下角，像游戏里的按键提示。? 键 / 右上角按钮开关，默认开。
-// 提示跟着「当前在干什么」变：平时给画布快捷键；有节点选中时补上编辑相关；对话框里给对话框的键。
+// 外观按钮接线（画布的左下角常驻按键提示已经去掉，提示就在画布下方的 hint 里）
 // ------------------------------------------------------------
-const KEYHELP_ROWS = {
-  canvas: [
-    [['双击空白'], '搜索 / 新建节点'],
-    [['拖', '空白'], '平移画布'],
-    [['Shift', '拖'], '框选多个'],
-    [['拖', '圆点'], '连线到别的节点'],
-    [['滚轮'], '缩放'],
-    [['F'], '适应全图'],
-    [['Esc'], '取消选择']
-  ],
-  node: [
-    [['Delete'], '删除选中节点'],
-    [['Ctrl', 'S'], '保存（先看 diff）'],
-    [['Ctrl', 'Z'], '撤销'],
-    [['Ctrl', 'Shift', 'Z'], '重做'],
-    [['双击', '节点'], '居中并编辑']
-  ],
-  dialog: [
-    [['↑', '↓'], '在列表里挑'],
-    [['Enter'], '确认 / 主按钮'],
-    [['1', '-', '4'], '新建时选类型'],
-    [['Esc'], '关闭']
-  ]
-}
-
-function keyhelpRowsHtml(rows) {
-  return rows.map(([keys, desc]) =>
-    `<div class="keyhelp-row"><span class="k">${keys.map(k => `<kbd>${esc(k)}</kbd>`).join('')}</span>`
-    + `<span class="d">${esc(desc)}</span></div>`).join('')
-}
-
-let keyhelpOn = (() => {
-  try { return localStorage.getItem('tcm.keyhelp') !== '0' } catch (_) { return true }
-})()
-
-function renderKeyHelp() {
-  const body = document.getElementById('keyhelp-body')
-  if (!body) return
-  const hasSel = S.sel && S.sel.size > 0
-  const inDialog = !document.getElementById('modal-host').classList.contains('hidden')
-  const rows = inDialog
-    ? KEYHELP_ROWS.dialog
-    : KEYHELP_ROWS.canvas.concat(hasSel ? KEYHELP_ROWS.node : [])
-  body.innerHTML = keyhelpRowsHtml(rows)
-  const box = document.getElementById('keyhelp')
-  if (box) box.classList.toggle('hidden', !keyhelpOn)
-}
-
-function wireKeyHelp() {
-  const btn = document.getElementById('keyhelp-toggle')
-  if (btn) btn.addEventListener('click', () => toggleKeyHelp())
+function wireAppearance() {
   const ap = document.getElementById('btn-appearance')
   if (ap) ap.addEventListener('click', openAppearanceDialog)
-  renderKeyHelp()
-  // 选中态变化 / 打开对话框时，提示内容跟着换
-  on('model-changed', () => renderKeyHelp())
-  document.addEventListener('tcm-modal', () => renderKeyHelp())
-  document.addEventListener('keydown', e => {
-    if (e.key === '?' || (e.key === '/' && e.shiftKey)) {
-      const tag = ((e.target && e.target.tagName) || '').toLowerCase()
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') return
-      e.preventDefault()
-      toggleKeyHelp()
-    }
-  })
-}
-
-function toggleKeyHelp() {
-  keyhelpOn = !keyhelpOn
-  try { localStorage.setItem('tcm.keyhelp', keyhelpOn ? '1' : '0') } catch (_) {}
-  renderKeyHelp()
-  toast(keyhelpOn ? '操作提示已打开（? 键切换）' : '操作提示已隐藏（? 键切换）', 'ok', 3000)
 }
 
 // ------------------------------------------------------------
-// 外观：换皮肤 / 换壁纸（只改颜色和壁纸；节点框、面板框一律不变形）
+// 外观：换皮肤 / 换背景图（只改颜色和背景图；节点框、面板框一律不变形）
+//   背景图三处来源，和平台完全一样：
+//     1. 内置水墨 /p/assets/ink/default/（进仓库）
+//     2. platform/data/ink/（自己的图，不进仓库，多大都行）
+//     3. 本机上传（存浏览器，不落盘）
 // ------------------------------------------------------------
+let bgAssets = { defaults: DEFAULT_BACKGROUNDS, user: [] }
+
+function bgChipsHtml() {
+  const cur = currentWallpaper()
+  const chip = it => `<button class="tag ink-chip ${cur === it.url ? 'active' : ''}" data-bg="${esc(it.url)}" title="${esc(it.url)}">` +
+    `<span class="ink-thumb" style="background-image:url('${esc(it.url)}')"></span>${esc(it.label)}</button>`
+  const mine = bgAssets.user.length
+    ? `<span class="ink-chip-sep">我自己的：</span>` + bgAssets.user.map(chip).join('')
+    : `<span class="ink-chip-sep">我自己的：把图片放进 <span class="mono">platform/data/ink/</span> 就能在这里选到（不进 git）</span>`
+  return `<button class="tag ink-chip ${cur ? '' : 'active'}" data-bg="">不用背景</button>` +
+    bgAssets.defaults.map(chip).join('') + mine
+}
+
 function openAppearanceDialog() {
+  let body = null
+
   const render = () => {
     const cur = currentSkinId()
     const wp = currentWallpaper()
@@ -924,37 +874,34 @@ function openAppearanceDialog() {
         <div class="radio-row">
           ${SKINS.map(s => `<button class="btn btn-sm ${s.id === cur ? 'btn-primary' : ''}" data-skin="${s.id}" title="${esc(s.desc)}">${esc(s.label)}</button>`).join('')}
         </div></div>
-      <div class="form-row"><div class="form-label">壁纸</div>
-        <div class="radio-row">
+      <div class="form-row"><div class="form-label">背景图</div>
+        <div class="radio-row ink-chips">${bgChipsHtml()}</div>
+        <div class="radio-row" style="margin-top:8px">
           <input type="file" id="ap-file" accept="image/*" style="display:none">
-          <button class="btn btn-sm" id="ap-pick">${wp ? '换一张…' : '选择图片…'}</button>
-          ${wp ? '<button class="btn btn-sm btn-ghost" id="ap-clear">去掉壁纸</button>' : ''}
+          <button class="btn btn-sm" id="ap-pick">临时上传一张（存本机浏览器）</button>
+          ${wp ? '<button class="btn btn-sm btn-ghost" id="ap-clear">去掉背景图</button>' : ''}
         </div></div>
-      <div class="form-row"><div class="form-label">壁纸强度 <span class="mono" id="ap-op-val">${op}%</span></div>
-        <input type="range" id="ap-op" min="0" max="60" value="${op}" style="width:100%">
+      <div class="form-row"><div class="form-label">背景强度 <span class="mono" id="ap-op-val">${op}%</span></div>
+        <input type="range" id="ap-op" min="0" max="100" value="${op}" style="width:100%">
       </div>
-      <div class="hint">只影响观感：节点/面板的尺寸与圆角不变。设置存本机浏览器。</div>
+      <div class="hint">只影响观感：节点/面板的尺寸与圆角不变。设置只存本机浏览器。</div>
     </div>`
   }
-  const m = openModal({
-    title: '外观',
-    width: 'min(620px,94vw)',
-    body: render(),
-    buttons: [
-      { label: '恢复默认', onClick: (c, body) => { resetAppearance(); body.innerHTML = render(); bind(body); toast('已恢复默认外观', 'ok') } },
-      { label: '关闭', kind: 'primary', onClick: c => c() }
-    ],
-    hint: '点按钮即时生效，不用保存'
-  })
 
-  const bind = body => {
-    body.querySelectorAll('[data-skin]').forEach(b => b.addEventListener('click', () => {
-      applySkin(b.dataset.skin)
-      body.innerHTML = render()
-      bind(body)
+  const draw = () => { if (!body) return; body.innerHTML = render(); bind(body) }
+
+  const bind = b => {
+    b.querySelectorAll('[data-skin]').forEach(btn => btn.addEventListener('click', () => {
+      applySkin(btn.dataset.skin)
+      draw()
     }))
-    const pick = body.querySelector('#ap-pick')
-    const file = body.querySelector('#ap-file')
+    b.querySelectorAll('[data-bg]').forEach(btn => btn.addEventListener('click', () => {
+      applyWallpaper(btn.dataset.bg || '')
+      draw()
+      toast(btn.dataset.bg ? '背景图已换上' : '背景图已去掉', 'ok')
+    }))
+    const pick = b.querySelector('#ap-pick')
+    const file = b.querySelector('#ap-file')
     if (pick && file) {
       pick.addEventListener('click', () => file.click())
       file.addEventListener('change', async () => {
@@ -962,27 +909,44 @@ function openAppearanceDialog() {
         if (!f) return
         try {
           applyWallpaper(await fileToWallpaper(f))
-          body.innerHTML = render()
-          bind(body)
-          toast('壁纸已换（只在本机生效）', 'ok')
-        } catch (e) { toast(e.message || '换壁纸失败', 'err') }
+          draw()
+          toast('背景图已换上（只在本机生效）', 'ok')
+        } catch (e) { toast(e.message || '换背景图失败', 'err') }
       })
     }
-    const clr = body.querySelector('#ap-clear')
+    const clr = b.querySelector('#ap-clear')
     if (clr) clr.addEventListener('click', () => {
       applyWallpaper('')
-      body.innerHTML = render()
-      bind(body)
-      toast('壁纸已去掉', 'ok')
+      draw()
+      toast('背景图已去掉', 'ok')
     })
-    const op = body.querySelector('#ap-op')
+    const op = b.querySelector('#ap-op')
     if (op) op.addEventListener('input', () => {
       applyWallpaperOpacity(Number(op.value) / 100)
-      const lab = body.querySelector('#ap-op-val')
+      const lab = b.querySelector('#ap-op-val')
       if (lab) lab.textContent = op.value + '%'
     })
   }
-  bind(m.body)
+
+  const m = openModal({
+    title: '外观',
+    width: 'min(660px,94vw)',
+    body: render(),
+    buttons: [
+      { label: '恢复默认', onClick: (c, b) => { resetAppearance(); bgAssets = { defaults: DEFAULT_BACKGROUNDS, user: bgAssets.user }; draw(); toast('已恢复默认外观', 'ok') } },
+      { label: '关闭', kind: 'primary', onClick: c => c() }
+    ],
+    hint: '点按钮即时生效，不用保存'
+  })
+  body = m.body
+  bind(body)
+
+  // 内置列表上面已经画了；等接口把「我自己的图」拿回来再补一次
+  listBackgrounds().then(a => {
+    if (!a) return
+    bgAssets = { defaults: a.defaults && a.defaults.length ? a.defaults : DEFAULT_BACKGROUNDS, user: a.user || [] }
+    draw()
+  }).catch(() => {})
 }
 
 // ------------------------------------------------------------

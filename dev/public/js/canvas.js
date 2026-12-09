@@ -376,15 +376,20 @@ function renderNodes(nodes, vp, lod) {
 
     if (st && lod >= 1) {
       const label = st === 'yes' ? '是' : (st === 'no' ? '否' : '未知')
+      // 颜色交给 CSS（.state-yes/.state-no/.state-unknown .node-state），别在这里写死
       g.appendChild(el('text', {
-        class: 'node-state', x: w - 12, y: badgeY + 11.5, 'text-anchor': 'end',
-        fill: st === 'yes' ? '#7d9a6e' : (st === 'no' ? '#d1685c' : '#6a6256')
+        class: 'node-state', x: w - 12, y: badgeY + 11.5, 'text-anchor': 'end'
       }, label))
     }
 
     // 未保存标记：SVG 里 ::after 不生效，用真实 circle 画（CSS 已有 circle.dirty-dot）
     if (cls.includes('dirty')) {
       g.appendChild(el('circle', { class: 'dirty-dot', cx: w - 7, cy: 7, r: 4.5 }))
+    }
+
+    // 三态圆点：节点左上角一枚小点（是=石绿 / 否=朱砂 / 未知=灰），一眼扫全图
+    if (st && lod >= 2) {
+      g.appendChild(el('circle', { class: 'state-dot', cx: 9, cy: 9, r: 3 }))
     }
 
     // 端口（只有放大到能点得着时才画）

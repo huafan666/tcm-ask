@@ -39,34 +39,34 @@
   --accent-text:#ffffff;
   --accent-ink:#0b0b0b;      /* 主色底上的深色文字 */
 
-  /* --- 语义色 --- */
-  --ok:#d8d8d8;
-  --warn:#bdbdbd;
-  --danger:#9a9a9a;
+  /* --- 语义色（水墨里允许一点传统颜料，不然三态根本分不出来） --- */
+  --ok:#5c9c72;              /* 石绿：判是 / 成功 */
+  --warn:#c8a02c;            /* 藤黄：待定 / 未保存 */
+  --danger:#b1473c;          /* 朱砂：判否 / 危险 */
 
-  /* --- 节点种类（核心语义，四色区分度优先） --- */
-  --k-symptom:#cfcfcf;       /* 症状 · 青蓝 */
-  --k-symptom-group:#8a8a8a; /* 症状筛选组 · 玫红（上位粗筛层，不参与推理） */
-  --k-pulse:#b4b4b4;         /* 脉象 · 紫 */
-  --k-summary:#e6e6e6;       /* 证候 · 琥珀 */
-  --k-formula:#ffffff;       /* 方剂 · 绿 */
+  /* --- 节点种类（五色区分，色相都压过，跟墨底不打架） --- */
+  --k-symptom:#5d8ba8;       /* 症状 · 花青 */
+  --k-symptom-group:#a8576b; /* 症状筛选组 · 胭脂（上位粗筛层，不参与推理） */
+  --k-pulse:#7f6aa8;         /* 脉象 · 紫草 */
+  --k-summary:#c08f2f;       /* 证候 · 藤黄 */
+  --k-formula:#5b8f6a;       /* 方剂 · 竹青 */
 
-  /* --- 模拟状态 --- */
-  --s-yes:#e8e8e8;           /* 已知为是 */
-  --s-no:#7a7a7a;            /* 已知为否 */
-  --s-unknown:#5c5c5c;       /* 未知 / 未问 */
-  --glow-yes:rgba(255,255,255,.45);
+  /* --- 模拟状态：是=石绿 / 否=朱砂 / 未知=淡墨灰 --- */
+  --s-yes:#5c9c72;
+  --s-no:#b1473c;
+  --s-unknown:#6f767c;
+  --glow-yes:rgba(92,156,114,.45);
   --no-opacity:.55;          /* 判否节点整体压暗 */
   --dim-opacity:.18;         /* 聚焦模式被过滤节点 */
 
   /* --- 连线 --- */
-  --edge-yes:#d0d0d0;
-  --edge-no:#7d7d7d;
+  --edge-yes:rgba(122,196,146,.78);
+  --edge-no:rgba(176,71,60,.66);
   --edge-hover:#ffffff;
-  --edge-ghost:#565656;
+  --edge-ghost:rgba(160,160,160,.5);
   --edge-label:#d0d0d0;
-  --edge-label-no:#9a9a9a;
-  --conflict:#a2a2a2;        /* 引擎判否但按 OR 语义仍有路径 ⚠ */
+  --edge-label-no:rgba(200,140,130,.9);
+  --conflict:#cf8a3a;        /* 引擎判否但按 OR 语义仍有路径 ⚠ · 赭石 */
 
   /* --- 尺寸 --- */
   --h-topbar:48px;
@@ -96,12 +96,17 @@
 
 html,body{height:100%;margin:0}
 
+/* 底色铺在 html 上；body 必须透明，否则会把背景图整个盖住（平台那边踩过这个坑） */
+html{background-color:var(--bg)}
+
 body{
   display:flex;
   flex-direction:column;
   min-height:0;
   overflow:hidden;
-  background:var(--bg);
+  background:transparent;
+  position:relative;
+  z-index:1;
   color:var(--text);
   font-family:var(--font-sans);
   font-size:13px;
@@ -608,7 +613,7 @@ kbd{
 .canvas-wrap{
   flex:1;min-width:0;position:relative;
   min-height:0;
-  background:var(--bg-canvas);
+  background:transparent;
   overflow:hidden;
 }
 
@@ -616,7 +621,7 @@ kbd{
   width:100%;
   height:100%;
   display:block;
-  background:var(--bg-canvas);
+  background:transparent;
   cursor:default;
   user-select:none;
   -webkit-user-select:none;
@@ -779,7 +784,18 @@ kbd{
 }
 .state-yes .node-state{fill:var(--s-yes)}
 .state-no .node-state{fill:var(--s-no)}
-.state-unknown .node-state{fill:var(--text-disabled)}
+.state-unknown .node-state{fill:var(--s-unknown)}
+
+/* 节点左上角的小圆点：三态一眼扫全图（是=石绿 / 否=朱砂 / 未知=灰） */
+.state-dot{
+  fill:var(--s-unknown);
+  stroke:var(--bg);
+  stroke-width:1.5px;
+  pointer-events:none;
+}
+.state-yes .state-dot{fill:var(--s-yes)}
+.state-no .state-dot{fill:var(--s-no)}
+.state-unknown .state-dot{fill:var(--s-unknown)}
 
 /* 引擎判否但按 OR 语义仍有别的路径可走 ⚠ */
 .gnode.conflict .node-box{
@@ -1664,34 +1680,8 @@ rect.minimap-view,svg .minimap-view{
 .prov-note-box .prov-note-by{color:var(--text-2);font-size:10.5px;margin-top:3px}
 
 /* ============================================================
-   操作提示层（像游戏里的按键提示）：常驻左下角，? 键开关，默认开
+   按键提示：只在对话框里出现（左下角那层常驻面板已去掉）
    ============================================================ */
-.keyhelp{
-  position:fixed;left:14px;bottom:44px;z-index:60;width:250px;
-  background:rgba(21,27,35,.92);border:1px solid rgba(148,163,184,.22);border-radius:12px;
-  box-shadow:0 10px 26px rgba(0,0,0,.35);padding:9px 11px 8px;
-  font-size:11.5px;line-height:1.65;color:var(--text);
-  backdrop-filter:blur(6px);user-select:none;
-}
-.keyhelp.hidden{display:none}
-.keyhelp-head{
-  display:flex;align-items:center;justify-content:space-between;
-  font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--text-2);
-  text-transform:uppercase;margin-bottom:5px;
-}
-.keyhelp-x{
-  border:0;background:transparent;color:var(--text-2);cursor:pointer;
-  font:inherit;font-size:11px;padding:0 2px;border-radius:4px;
-}
-.keyhelp-x:hover{color:var(--text)}
-.keyhelp-body{display:flex;flex-direction:column;gap:2px}
-.keyhelp-row{display:flex;gap:6px;align-items:baseline}
-.keyhelp-row .k{flex:0 0 auto;display:inline-flex;gap:3px}
-.keyhelp-row .d{flex:1;color:var(--text-2)}
-.keyhelp-foot{
-  margin-top:6px;padding-top:5px;border-top:1px solid rgba(148,163,184,.16);
-  font-size:10.5px;color:var(--text-3, #757575);
-}
 kbd{
   display:inline-block;min-width:15px;text-align:center;
   padding:0 4px;border-radius:4px;border:1px solid rgba(148,163,184,.35);
@@ -1711,16 +1701,42 @@ kbd{
 }
 
 /* ============================================================
-   壁纸层（皮肤模块控制：--wallpaper / --wallpaper-opacity）
+   外观对话框里的背景图选择片（和平台那边是同一套逻辑）
    ============================================================ */
-body::before {
+.ink-chips{flex-wrap:wrap;gap:6px}
+.ink-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 8px;border-radius:var(--r-sm);
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.04);
+  color:var(--text-2);
+  font:inherit;font-size:12px;line-height:1.6;cursor:pointer;
+  white-space:nowrap;
+}
+.ink-chip:hover{background:rgba(255,255,255,.09);color:var(--text);border-color:var(--border-strong)}
+.ink-chip.active{border-color:var(--accent);color:var(--text);background:rgba(255,255,255,.13)}
+.ink-thumb{
+  width:26px;height:16px;flex:none;border-radius:2px;
+  background-size:cover;background-position:center;background-color:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);
+}
+.ink-chip-sep{color:var(--text-3);font-size:11.5px;align-self:center}
+
+/* ============================================================
+   背景图三层（皮肤模块控制）：
+     html 铺底色 → html::before 叠水墨图 → body（透明，z-index:1）在最上层
+   画布是深色界面，所以默认 invert(1)，把墨画反相成白画
+   ============================================================ */
+html::before {
   content: '';
   position: fixed;
   inset: 0;
   background-image: var(--wallpaper, none);
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   opacity: var(--wallpaper-opacity, 0);
+  filter: blur(var(--wallpaper-blur, 0px)) invert(var(--wallpaper-invert, 1));
   pointer-events: none;
   z-index: 0;
 }

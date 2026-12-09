@@ -176,8 +176,76 @@ async function main() {
     return buf
   }
 
+  // ---------------- 画布（/canvas）专项：背景图 + 节点颜色 ----------------
+  const isCanvas = PAGE.indexOf('/canvas') === 0
+  if (isCanvas) {
+    const readVar = n => evalJs(`getComputedStyle(document.documentElement).getPropertyValue('${n}')`)
+    console.log('\n===== 画布专项 =====')
+    console.log('URL:', await evalJs('location.href'))
+    console.log('节点数（SVG gnode）:', await evalJs("document.querySelectorAll('#canvas .gnode').length"))
+    console.log('--wallpaper:', await readVar('--wallpaper'))
+    console.log('--wallpaper-opacity:', await readVar('--wallpaper-opacity'))
+    console.log('--wallpaper-invert:', await readVar('--wallpaper-invert'))
+    console.log('html::before 背景图:', await evalJs("getComputedStyle(document.documentElement,'::before').backgroundImage"))
+    console.log('html::before 不透明度:', await evalJs("getComputedStyle(document.documentElement,'::before').opacity"))
+    console.log('html::before filter:', await evalJs("getComputedStyle(document.documentElement,'::before').filter"))
+    console.log('body 背景:', await evalJs('getComputedStyle(document.body).backgroundColor'))
+    console.log('#canvas 背景:', await evalJs("getComputedStyle(document.getElementById('canvas')).backgroundColor"))
+    console.log('节点种类色 --k-symptom:', await readVar('--k-symptom'))
+    console.log('节点种类色 --k-formula:', await readVar('--k-formula'))
+    console.log('三态色 --s-yes/--s-no/--s-unknown:',
+      await readVar('--s-yes'), '/', await readVar('--s-no'), '/', await readVar('--s-unknown'))
+    console.log('左栏小圆点实际颜色:', await evalJs(`
+      (() => {
+        const items = [...document.querySelectorAll('.node-item')].slice(0, 5)
+        return items.map(it => {
+          const d = it.querySelector('.dot')
+          return (it.className.match(/kind-[\\w-]+/) || ['?'])[0] + '=' +
+            (d ? getComputedStyle(d).backgroundColor : '无dot')
+        }).join('  ')
+      })()
+    `))
+    console.log('节点左侧色条实际颜色:', await evalJs(`
+      (() => {
+        const acc = document.querySelector('#canvas .node-accent')
+        return acc ? getComputedStyle(acc).fill : '没画出来'
+      })()
+    `))
+    console.log('操作提示层还在吗:', await evalJs("document.getElementById('keyhelp') ? '还在（不该）' : '已去掉 ✓'"))
+
+    const before = await shot('c1-canvas.png')
+    console.log('墨量:', JSON.stringify(inkStats(before)))
+
+    // 点开外观 → 选「远山」
+    console.log('\n模拟点击 外观 按钮:', await evalJs("(() => { const b = document.getElementById('btn-appearance'); if (!b) return '没有外观按钮'; b.click(); return '点了' })()"))
+    await sleep(700)
+    console.log('对话框里的背景片:', await evalJs("[...document.querySelectorAll('#modal-host [data-bg]')].map(b => b.textContent.trim()).join(' | ')"))
+    console.log('对话框里的皮肤:', await evalJs("[...document.querySelectorAll('#modal-host [data-skin]')].map(b => b.textContent.trim()).join(' | ')"))
+    console.log('点远山:', await evalJs(`
+      (() => {
+        const b = [...document.querySelectorAll('#modal-host [data-bg]')].find(x => x.textContent.includes('远山'))
+        if (!b) return '没找到'
+        b.click()
+        return '点了 → ' + (b.dataset.bg || '')
+      })()
+    `))
+    await sleep(800)
+    console.log('点后 --wallpaper:', await readVar('--wallpaper'))
+    console.log('点后 ::before 背景图:', await evalJs("getComputedStyle(document.documentElement,'::before').backgroundImage"))
+    const after = await shot('c2-canvas-far.png')
+    console.log('换背景像素差:', JSON.stringify(diffPng(before, after)))
+    console.log('\n截图目录:', OUT)
+    if (logs.length) {
+      console.log('\n===== 页面报错 / 日志 =====')
+      for (const l of logs.slice(0, 20)) console.log('  ' + l)
+    } else console.log('\n页面无 console 报错')
+    ws.close()
+    return
+  }
+
   // 画面「墨量」统计：平均亮度 + 接近纯黑的像素占比（判断整块黑有没有变多）
-  const inkStats = buf => {
+  // 写成函数声明，好让它被上面的画布分支提前调用（const 会撞暂时性死区）
+  function inkStats(buf) {
     const img = readPng(buf)
     let sum = 0, dark = 0, n = 0
     for (let y = 0; y < img.height; y += 2) {
