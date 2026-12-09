@@ -1,0 +1,54 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <!-- 水墨 · 远山：三层山影，近浓远淡，云气用蒙版断开（全部透明，不依赖纸色） -->
+  <defs>
+    <filter id="m1" x="-15%" y="-30%" width="130%" height="170%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.02" numOctaves="5" seed="21" result="t1"/>
+      <feDisplacementMap in="SourceGraphic" in2="t1" scale="60" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <filter id="m2" x="-15%" y="-30%" width="130%" height="170%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.014" numOctaves="4" seed="7" result="t2"/>
+      <feDisplacementMap in="SourceGraphic" in2="t2" scale="90" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8e8e8" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#e8e8e8" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8e8e8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#e8e8e8" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8e8e8" stop-opacity="0.56"/>
+      <stop offset="100%" stop-color="#e8e8e8" stop-opacity="0.08"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-60%" width="140%" height="220%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.09" numOctaves="3" seed="33" result="t3"/>
+      <feDisplacementMap in="SourceGraphic" in2="t3" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <mask id="cloud">
+      <rect width="1600" height="900" fill="#fff"/>
+      <g filter="url(#soft)">
+        <rect x="-60" y="466" width="1720" height="24" fill="#000"/>
+        <rect x="-60" y="618" width="1720" height="14" fill="#000" opacity="0.75"/>
+      </g>
+    </mask>
+  </defs>
+
+  <g mask="url(#cloud)">
+    <g filter="url(#m2)">
+      <path d="M0 430 L200 300 L360 400 L520 270 L700 420 L900 250 L1110 410 L1290 300 L1470 420 L1600 350 L1600 900 L0 900 Z"
+            fill="url(#far)"/>
+    </g>
+    <g filter="url(#m1)">
+      <path d="M0 560 L240 430 L430 540 L620 400 L840 560 L1060 430 L1260 560 L1440 470 L1600 560 L1600 900 L0 900 Z"
+            fill="url(#mid)"/>
+    </g>
+    <g filter="url(#m1)">
+      <path d="M0 720 L180 640 L380 730 L600 630 L820 740 L1050 650 L1290 750 L1470 690 L1600 740 L1600 900 L0 900 Z"
+            fill="url(#near)"/>
+    </g>
+  </g>
+</svg>

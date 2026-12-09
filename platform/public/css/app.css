@@ -112,17 +112,45 @@ button { font-family: inherit; }
 h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: .02em; font-family: var(--font-serif); }
 
 /* ---------------- 骨架：顶部导航 + 下面两栏 ---------------- */
+/* 主体区：左紧挨着边缘放「次级导航 + 注释卡」，右边是主体（主体不要框，融进背景）。
+   顶栏是 sticky 且在流里的，所以这里不留上边距 —— 内容顶部和顶栏底边齐平。 */
 .app {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 336px;
-  gap: 24px;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: 20px;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 22px 22px 80px;
+  padding: 0 16px 80px;
   align-items: start;
 }
 .col-main { min-width: 0; }
-.col-aside { position: sticky; top: 84px; display: grid; gap: 16px; }
+/* 注释/次级信息一律靠左（order 把它挪到第一列），相对紧凑 */
+.col-aside {
+  order: -1;
+  position: sticky; top: 74px;
+  display: grid; gap: 12px;
+  align-content: start;
+}
+/* 主体里的框全部去掉，融进背景 */
+.col-main > .card,
+.col-main .card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  backdrop-filter: none;
+}
+.col-main > .card + .card,
+.col-main .card + .card {
+  margin-top: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+/* 左栏的注释卡：紧凑、淡一些，不要抢主体 */
+.col-aside .card { padding: 13px 14px; background: rgba(var(--paper-rgb), .5); }
+.col-aside .card + .card { margin-top: 0; }
+.col-aside h3 { font-size: 13.5px; letter-spacing: .04em; }
+.col-aside .list-item { padding: 9px 0; }
 
 /* ---------------- 顶部导航（半透明；下滑后变纯色） ---------------- */
 .topnav {
@@ -906,3 +934,26 @@ html[data-btn-style="wash"] .btn[disabled] { background: transparent; box-shadow
   font-size: 10.5px; font-weight: 700; vertical-align: 1px;
 }
 .chip-primary .chip-key { background: rgba(var(--ink-rgb), .14); color: var(--ink); }
+
+/* ============================================================
+   问诊页收尾：主体不套框、提示条在最上面、快捷答做大做顺
+   ============================================================ */
+#view-chat .chat-shell {
+  background: transparent; border: 0; backdrop-filter: none; border-radius: 0;
+}
+.chat-hint-top {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 8px 2px 10px; border-bottom: 1px dashed var(--line-soft);
+  font-size: 12.5px; color: var(--ink-3);
+}
+.chat-hint-top b {
+  display: inline-grid; place-items: center; min-width: 17px; height: 17px;
+  margin-right: 4px; padding: 0 4px; border-radius: var(--radius-sm);
+  background: var(--wash); color: var(--ink-2); font-size: 11px; font-weight: 700;
+}
+.chat-hint-top .hint-sep { color: var(--line-strong); }
+.chat-quick { border-top: 1px dashed var(--line-soft); padding-top: 10px; }
+.chat-quick .chip { padding: 9px 20px; font-size: 14.5px; }
+.chat-quick .chip-key { min-width: 17px; height: 17px; font-size: 11px; }
+.chat-input { border-top: 1px solid var(--line-soft); }
+.chat-scroll { padding-top: 14px; }

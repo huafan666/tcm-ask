@@ -7,7 +7,7 @@
 //       1. 内置水墨   /p/assets/ink/default/        （进仓库）
 //       2. 自己的图   platform/data/ink/            （不进仓库，多大都行）
 //       3. 本机上传                                  （存浏览器，不落盘）
-//   · 画布是深色界面，墨画要反相成白画，所以每套皮肤带一个 invert 开关
+//   · 画布是深色界面，所以内置背景用「白墨」那一组（不是把图做负片！）
 //   · 层次：html 铺底色 → html::before 叠背景图 → body（透明）在上面
 // ============================================================
 
@@ -16,7 +16,7 @@ const LS_WP = 'tcm.devWallpaper'
 const LS_WP_OP = 'tcm.devWallpaperOpacity'
 
 export const SKINS = [
-  { id: 'ink', label: '水墨 · 浓墨', desc: '黑底白墨（默认）', tokens: {}, wallpaperOpacity: 0.42, invert: 1 },
+  { id: 'ink', label: '水墨 · 浓墨', desc: '黑底白墨（默认）', tokens: {}, wallpaperOpacity: 0.5, invert: 0 },
   {
     id: 'ink-black',
     label: '水墨 · 纯黑',
@@ -25,8 +25,8 @@ export const SKINS = [
       '--bg': '#000000', '--bg-canvas': '#000000', '--panel': '#0a0a0a', '--card': '#111111',
       '--input': '#080808', '--text': '#f5f5f5', '--text-2': '#a0a0a0', '--text-3': '#808080'
     },
-    wallpaperOpacity: 0.46,
-    invert: 1
+    wallpaperOpacity: 0.52,
+    invert: 0
   },
   {
     id: 'ink-gray',
@@ -37,17 +37,17 @@ export const SKINS = [
       '--input': '#1a1a1a', '--text': '#f0f0f0', '--text-2': '#b0b0b0', '--text-3': '#8e8e8e',
       '--border': 'rgba(255,255,255,.12)', '--border-strong': 'rgba(255,255,255,.2)'
     },
-    wallpaperOpacity: 0.44,
-    invert: 1
+    wallpaperOpacity: 0.5,
+    invert: 0
   }
 ]
 
-// 内置水墨（和平台共用同一批文件，不再复制一份）
+// 内置水墨：画布是深色界面，用「白墨」那一组（墨色反过来画，不是把照片做负片）
 export const DEFAULT_BACKGROUNDS = [
-  { label: '晕染', url: '/p/assets/ink/default/' + encodeURIComponent('晕染.svg') },
-  { label: '远山', url: '/p/assets/ink/default/' + encodeURIComponent('远山.svg') },
-  { label: '泼点', url: '/p/assets/ink/default/' + encodeURIComponent('泼点.svg') },
-  { label: '兰竹', url: '/p/assets/ink/default/' + encodeURIComponent('兰竹.svg') }
+  { label: '晕染', url: '/p/assets/ink/light/' + encodeURIComponent('晕染.svg') },
+  { label: '远山', url: '/p/assets/ink/light/' + encodeURIComponent('远山.svg') },
+  { label: '泼点', url: '/p/assets/ink/light/' + encodeURIComponent('泼点.svg') },
+  { label: '兰竹', url: '/p/assets/ink/light/' + encodeURIComponent('兰竹.svg') }
 ]
 
 function read(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v } catch (_) { return d } }
@@ -113,8 +113,13 @@ export async function listBackgrounds() {
     const r = await fetch('/api/appearance/assets', { credentials: 'same-origin' })
     const j = await r.json()
     if (!j || !j.ok) return fallback
-    const defaults = (j.defaults && j.defaults.length) ? j.defaults : DEFAULT_BACKGROUNDS
-    return { defaults, user: j.user || [] }
+    // 接口给的是平台那组「黑墨」，画布要换成同一批素材的「白墨」版本
+    const toLight = u => String(u || '').replace('/assets/ink/default/', '/assets/ink/light/')
+    const base = (j.defaults && j.defaults.length) ? j.defaults : DEFAULT_BACKGROUNDS
+    return {
+      defaults: base.map(d => ({ label: d.label, url: toLight(d.url) })),
+      user: j.user || []
+    }
   } catch (_) { return fallback }
 }
 

@@ -24,17 +24,20 @@
   <main class="col-main">
     <div class="view active" id="view-chat">
       <section class="chat-shell">
+        <div class="chat-hint-top">
+          <span><b>1</b>是</span>
+          <span><b>2</b>否</span>
+          <span><b>3</b>不清楚</span>
+          <span class="hint-sep">|</span>
+          <span>直接按数字就答完，不用再点发送</span>
+          <span class="hint-sep">|</span>
+          <span>也可以口语描述症状，<b>Enter</b> 发送</span>
+        </div>
         <div class="chat-scroll" id="chat-scroll" aria-live="polite"></div>
         <div class="chat-quick" id="chat-quick"></div>
         <div class="chat-input">
-          <textarea id="chat-text" rows="1" placeholder="用口语说症状；反问时按 1 是 / 2 否 / 3 不清楚，或直接打字（Enter 发送）"></textarea>
+          <textarea id="chat-text" rows="1" placeholder="按 1 / 2 / 3 直接答；或输入症状描述（Enter 发送，Shift+Enter 换行）"></textarea>
           <button class="btn btn-primary" id="btn-send">发送</button>
-        </div>
-        <div class="chat-keys">
-          <span><b>Enter</b> 发送</span>
-          <span><b>Shift+Enter</b> 换行</span>
-          <span><b>1 / 2 / 3</b> 是 / 否 / 不清楚</span>
-          <span><b>Ctrl+R</b> 重开一次</span>
         </div>
       </section>
     </div>

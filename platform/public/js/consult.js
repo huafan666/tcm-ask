@@ -313,32 +313,12 @@ async function loadChain() {
 // ============================================================
 // 启动 / 重开
 // ============================================================
-function addExamples() {
-  const wrap = document.createElement('div')
-  wrap.className = 'msg msg-bot'
-  wrap.innerHTML = '<div class="msg-av msg-av-bot">辨</div>' +
-    '<div class="msg-body"><div class="msg-bubble msg-bubble-plain">' +
-    '<div class="tiny dim" style="margin-bottom:8px">不知道怎么说？点一个试试：</div>' +
-    '<div class="row-wrap">' +
-    ['发热、怕冷、不出汗、全身酸痛', '头晕、口苦、两胁胀、没胃口', '拉肚子、肚子隐隐作痛、手脚凉', '心烦、睡不着、口干想喝凉的']
-      .map(t => '<button class="chip chip-ghost" data-ex="' + esc(t) + '">' + esc(t) + '</button>').join('') +
-    '</div></div></div>'
-  $scroll.appendChild(wrap)
-  wrap.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => {
-    $text.value = b.dataset.ex
-    autoGrow()
-    $text.focus()
-  }))
-  scrollBottom()
-}
-
 async function boot() {
   try {
     const d = await api.consultNew()
     sid = d.id
     addMsg('sys', '开始新的问诊' + (d.hasLLM ? ' · AI 解释已开' : ' · 纯规则辨证'))
-    addMsg('bot', esc(d.intro || '你好，我在。用口语说说不舒服的地方就行，一次多说几条更容易收敛。'))
-    addExamples()
+    addMsg('bot', esc(d.intro || '你好，我在。说说哪里不舒服，或者直接按 1 / 2 / 3 答我的问题。'))
     if (d.question) askQuestion(d.question)
   } catch (e) {
     addMsg('bot', '启动失败：' + esc(e.message))
@@ -358,7 +338,6 @@ async function restart() {
     $scroll.innerHTML = ''
     addMsg('sys', '已重开一次')
     addMsg('bot', '好，从头再来。说说哪里不舒服？')
-    addExamples()
     if (r.question) askQuestion(r.question)
     else setQuick([])
   } catch (e) { toast(e.message, 'err') }
