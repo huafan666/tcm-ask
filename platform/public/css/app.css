@@ -112,15 +112,17 @@ button { font-family: inherit; }
 h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: .02em; font-family: var(--font-serif); }
 
 /* ---------------- 骨架：顶部导航 + 下面两栏 ---------------- */
-/* 主体区：左紧挨着边缘放「次级导航 + 注释卡」，右边是主体（主体不要框，融进背景）。
-   顶栏是 sticky 且在流里的，所以这里不留上边距 —— 内容顶部和顶栏底边齐平。 */
+/* 主体区：整体从左边开始铺（不居中），左列放次级导航 + 注释卡，右侧全是主体。
+   · 不再 max-width 居中 —— 内容几乎贴着左边，右边自然铺满
+   · 上边距 14px：和顶栏之间留一口气，左右两列同一条基线起步
+   · 主体不要框，融进背景 */
 .app {
   display: grid;
-  grid-template-columns: 268px minmax(0, 1fr);
-  gap: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 16px 80px;
+  grid-template-columns: 272px minmax(0, 1fr);
+  gap: 22px;
+  max-width: none;
+  margin: 0;
+  padding: 14px 20px 90px 14px;
   align-items: start;
 }
 .col-main { min-width: 0; }
@@ -706,10 +708,23 @@ html[data-btn-style="wash"] .btn[disabled] { background: transparent; box-shadow
 .page-head-main { min-width: 0; }
 
 /* 聊天外壳 */
-.consult-app { grid-template-columns: 212px minmax(0, 1fr); gap: 22px; max-width: 1460px; }
+/* 问诊页：左窄栏 + 右边整片聊天；整页高度锁死视口，输入框永远贴在最底下 */
+.consult-app {
+  grid-template-columns: 208px minmax(0, 1fr);
+  gap: 18px;
+  max-width: none;
+  margin: 0;
+  padding: 14px 18px 14px 14px;
+  height: calc(100dvh - 60px);
+  align-items: stretch;
+  overflow: hidden;
+}
+.consult-app .col-main { height: 100%; min-height: 0; display: flex; }
+.consult-app #view-chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.consult-app .consult-subnav { position: relative; top: 0; height: 100%; overflow: auto; }
 .chat-shell {
   display: flex; flex-direction: column;
-  height: calc(100vh - 158px); min-height: 480px;
+  height: 100%; min-height: 0;
   background: var(--card); backdrop-filter: blur(2px);
   border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden;
@@ -862,9 +877,9 @@ html[data-btn-style="wash"] .btn[disabled] { background: transparent; box-shadow
 
 /* 小屏：右栏往下堆 */
 @media (max-width: 900px) {
-  .consult-app { grid-template-columns: 1fr; }
-  .consult-subnav { position: static; flex-direction: row; overflow-x: auto; }
-  .chat-shell { height: calc(100vh - 250px); min-height: 400px; }
+  .consult-app { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .consult-subnav { position: static; flex-direction: row; overflow-x: auto; height: auto; }
+  .chat-shell { height: 100%; min-height: 0; }
 }
 
 /* ============================================================

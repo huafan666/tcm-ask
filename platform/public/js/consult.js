@@ -353,9 +353,16 @@ function autoGrow() {
 
 $text.addEventListener('input', autoGrow)
 $text.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+  if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return
+  if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault()
     send($text.value)
+    return
+  }
+  // 光标就在输入框里，但框是空的：1 / 2 / 3 直接当回答（不用先点按钮，也不用再点发送）
+  if (pendingQ && !finished && $text.value.trim() === '' && (e.key === '1' || e.key === '2' || e.key === '3')) {
+    e.preventDefault()
+    send(e.key === '1' ? '是' : e.key === '2' ? '否' : '不清楚')
   }
 })
 $send.addEventListener('click', () => send($text.value))
