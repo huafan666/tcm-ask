@@ -22,8 +22,8 @@ html, body { height: 100%; margin: 0; }
   --surface: #ffffff;      /* 卡片 */
   --surface-2: #f2f4f6;    /* 次级块 */
   --ink: #111111;          /* 主文字 */
-  --ink-2: #4b5563;        /* 次要文字 */
-  --ink-3: #6b7480;        /* 辅助文字（12.5px 也满足 4.5:1 对比度） */
+  --ink-2: #545454;        /* 次要文字 */
+  --ink-3: #737373;        /* 辅助文字（12.5px 也满足 4.5:1 对比度） */
   --line: #e3e3e3;         /* 分隔线 */
   --line-2: #eef0f2;
 
@@ -35,11 +35,11 @@ html, body { height: 100%; margin: 0; }
 
   --yes: #111111;
   --yes-soft: #f2f2f2;
-  --no: #b4453f;
-  --no-soft: #fdf0ef;
-  --warn: #8a5a00;
-  --warn-soft: #fff8e8;
-  --warn-line: #f0dcae;
+  --no: #5c5c5c;
+  --no-soft: #f3f3f3;
+  --warn: #5e5e5e;
+  --warn-soft: #f8f8f8;
+  --warn-line: #dddddd;
 
   --radius: 12px;
   --radius-lg: 16px;
@@ -265,13 +265,13 @@ button { font-family: inherit; cursor: pointer; }
 }
 .opt .tx { flex: 1; }
 .opt .tx small { display: block; font-size: var(--fs-meta); font-weight: 400; color: var(--ink-3); margin-top: 1px; }
-.opt:hover { border-color: #cfd6dd; background: #fcfcfd; }
+.opt:hover { border-color: #d5d5d5; background: #fcfcfd; }
 .opt:active { transform: scale(.995); }
 .opt:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
 .opt.yes:hover { border-color: var(--brand-line); background: var(--yes-soft); }
 .opt.yes:hover .ic { background: var(--yes); color: #fff; }
-.opt.no:hover { border-color: #f0c9c6; background: var(--no-soft); }
+.opt.no:hover { border-color: #d1d1d1; background: var(--no-soft); }
 .opt.no:hover .ic { background: var(--no); color: #fff; }
 
 /* 卡片底部小工具（撤回 / 重新开始） */
@@ -327,7 +327,7 @@ button { font-family: inherit; cursor: pointer; }
   white-space: nowrap;
 }
 .chip.yes { background: var(--yes-soft); border-color: var(--brand-line); color: var(--yes); }
-.chip.no { background: var(--no-soft); border-color: #f2d5d3; color: var(--no); text-decoration: line-through; }
+.chip.no { background: var(--no-soft); border-color: #dbdbdb; color: var(--no); text-decoration: line-through; }
 
 /* ===================== 答案轻排版（模型输出是纯文本） ===================== */
 .bubble.bubble-answer { white-space: normal; padding: 12px 15px 13px; }
