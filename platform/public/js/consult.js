@@ -6,7 +6,7 @@
 //   · 结论、依据、AI 解释全部留在聊天流里（不占右栏），右边空间全给对话
 // ============================================================
 import { api } from './api.js'
-import { bootShell, esc, timeAgo, toast, modal, $ } from './shell.js'
+import { bootShell, esc, timeAgo, toast, $ } from './shell.js'
 
 const shell = await bootShell('consult')
 const user = shell.user
@@ -50,14 +50,48 @@ $subnav.addEventListener('click', e => {
 // ============================================================
 // 聊天渲染
 // ============================================================
-/** 永远跟到最新一条：连发几条消息时只靠一次赋值会漏，补两帧 + 一个兜底定时 */
-function scrollBottom() {
-  const go = () => { try { $scroll.scrollTop = $scroll.scrollHeight } catch (_) {} }
-  go()
-  if (typeof requestAnimationFrame === 'function') {
-    requestAnimationFrame(() => { go(); requestAnimationFrame(go) })
+/** 缓动滚到底：不再瞬间跳，220ms 三次方缓出（消息多也不会追不上） */
+let scrollAnim = 0
+function scrollBottom(smooth) {
+  const target = () => Math.max(0, $scroll.scrollHeight - $scroll.clientHeight)
+  if (!smooth || typeof requestAnimationFrame !== 'function') {
+    $scroll.scrollTop = target()
+    return
   }
-  setTimeout(go, 120)
+  if (scrollAnim) cancelAnimationFrame(scrollAnim)
+  const from = $scroll.scrollTop
+  const t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()
+  const dur = 220
+  const ease = t => 1 - Math.pow(1 - t, 3)
+  const step = () => {
+    const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()
+    const k = Math.min(1, (now - t0) / dur)
+    $scroll.scrollTop = from + (target() - from) * ease(k)
+    if (k < 1) scrollAnim = requestAnimationFrame(step)
+    else scrollAnim = 0
+  }
+  scrollAnim = requestAnimationFrame(step)
+}
+
+/** 打字点 → 真内容：先淡出再淡入，不硬切 */
+function swapBubble(node, html) {
+  const bubble = node && node.querySelector ? node.querySelector('.msg-bubble') : null
+  if (!bubble) { if (node && node.remove) node.remove(); return addMsg('bot', html) }
+  bubble.classList.remove('is-in')
+  bubble.classList.add('is-swapping')
+  setTimeout(() => {
+    bubble.innerHTML = html
+    bubble.classList.remove('is-swapping')
+    bubble.classList.add('is-in')
+    const body = node.querySelector('.msg-body')
+    if (body && !body.querySelector('.msg-time')) {
+      const t = document.createElement('div')
+      t.className = 'msg-time'
+      t.textContent = hhmm()
+      body.appendChild(t)
+    }
+    scrollBottom(true)
+  }, 140)
 }
 function hhmm() {
   try { return new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) } catch (_) { return '' }
@@ -204,19 +238,40 @@ async function send(text) {
   try {
     if (finished) {
       const r = await api.consultChat(sid, t)
-      typing.remove()
-      addMsg('bot', esc(r.reply || '（这次没听清，再说一遍？）'))
+      swapBubble(typing, esc(r.reply || '（这次没听清，再说一遍？）'))
     } else {
       const r = await api.consultInput(sid, t)
-      typing.remove()
-      if (r.error) addMsg('bot', esc(r.error))
-      if (r.undone) addMsg('sys', '已撤回上一步')
-      if (r.note) addMsg('sys', esc(r.note))
-      if (r.state) stateLines = r.state
-      const v = r.view || {}
-      if (v.finished) await showResult(r.result || {})
-      else if (v.question) askQuestion(v.question)
-      else setQuick([])
+      if (r.error) { swapBubble(typing, esc(r.error)); }
+      else {
+        if (r.undone) addMsg('sys', '已撤回上一步')
+        if (r.note) addMsg('sys', esc(r.note))
+        if (r.state) stateLines = r.state
+        const v = r.view || {}
+        if (v.finished) {
+          swapBubble(typing, '')
+          if (typing && typing.remove) typing.remove()
+          await showResult(r.result || {})
+        } else if (v.question) {
+          const q = v.question
+          const kindTag = q.isGroup ? '部位 / 大类粗筛' : q.isSystem ? (q.systemTitle || '整体方向') : '具体症状'
+          const cand = q.candidates ? ' · 还剩 ' + q.candidates + ' 条候选' : ''
+          swapBubble(typing, '<div class="q-card">' +
+            '<div class="q-tag">' + esc(kindTag) + esc(cand) + '</div>' +
+            '<div class="q-phrase">' + esc(q.phrase || q.title || '') + '</div>' +
+            '</div>')
+          pendingQ = q
+          setQuick([
+            { label: '是', value: '是', kind: 'primary', key: '1' },
+            { label: '否', value: '否', key: '2' },
+            { label: '不清楚', value: '不清楚', key: '3' },
+            { label: '撤回', value: '撤回', kind: 'ghost' }
+          ])
+        } else {
+          swapBubble(typing, '')
+          if (typing && typing.remove) typing.remove()
+          setQuick([])
+        }
+      }
     }
   } catch (e) {
     typing.remove()
@@ -249,7 +304,7 @@ function renderRecords() {
     (h.inputText ? ' · 起手描述：' + esc(String(h.inputText).slice(0, 24)) : '') +
     ((h.contraindications || []).length ? ' · 留意 ' + h.contraindications.length + ' 条' : '') +
     '</div></button>').join('')
-  host.querySelectorAll('.record-card').forEach(b => b.addEventListener('click', () => openHistory(b.dataset.id)))
+  host.querySelectorAll('.record-card').forEach(b => b.addEventListener('click', () => toggleRecord(b)))
 }
 
 function renderStats() {
@@ -289,25 +344,36 @@ async function loadHistory(showToast) {
   if (showToast) toast('已刷新', 'ok')
 }
 
-async function openHistory(id) {
+/** 点一条记录 → 直接在这条下面展开（不开弹窗），再点一次收起 */
+async function toggleRecord(btn) {
+  const next = btn.nextElementSibling
+  if (next && next.classList && next.classList.contains('record-detail')) {
+    next.remove()
+    btn.classList.remove('open')
+    return
+  }
+  btn.parentElement.querySelectorAll('.record-detail').forEach(d => d.remove())
+  btn.parentElement.querySelectorAll('.record-card.open').forEach(b => b.classList.remove('open'))
+  btn.classList.add('open')
   try {
-    const { item } = await api.historyDetail(id)
+    const { item } = await api.historyDetail(btn.dataset.id)
     const names = (item.formulas || []).map(f => f.title).join('、')
-    modal({
-      title: '这次问诊的结论',
-      body: '<div class="stack">' +
-        '<div class="tiny dim">' + esc(timeAgo(item.createdAt)) +
-        (item.inputText ? ' · 起手描述：' + esc(item.inputText) : '') + '</div>' +
-        '<div><span class="seal-chip">' + esc(names || '未收敛到具体方剂') + '</span></div>' +
-        (((item.contraindications || []).length)
-          ? '<div><div class="tiny dim" style="margin-bottom:4px">需要留意</div><div class="row-wrap">' +
-            item.contraindications.map(c => '<span class="cond-chip">' + esc(typeof c === 'string' ? c : (c.title || c.name || '')) + '</span>').join('') +
-            '</div></div>' : '') +
-        (item.explanation ? '<div class="explain-box">' + esc(item.explanation) + '</div>' : '') +
-        '</div>',
-      buttons: [{ label: '关闭', kind: 'primary', onClick: close => close() }]
-    })
-  } catch (e) { toast(e.message, 'err') }
+    const box = document.createElement('div')
+    box.className = 'record-detail'
+    box.innerHTML =
+      '<div class="tiny dim">' + esc(timeAgo(item.createdAt)) +
+      (item.inputText ? ' · 起手描述：' + esc(item.inputText) : '') + '</div>' +
+      '<div><span class="seal-chip">' + esc(names || '未收敛到具体方剂') + '</span></div>' +
+      (((item.contraindications || []).length)
+        ? '<div><div class="tiny dim" style="margin-bottom:4px">需要留意</div><div class="row-wrap">' +
+          item.contraindications.map(c => '<span class="cond-chip">' + esc(typeof c === 'string' ? c : (c.title || c.name || '')) + '</span>').join('') +
+          '</div></div>' : '') +
+      (item.explanation ? '<div class="explain-box">' + esc(item.explanation) + '</div>' : '')
+    btn.after(box)
+  } catch (e) {
+    btn.classList.remove('open')
+    toast(e.message, 'err')
+  }
 }
 
 async function loadChain() {

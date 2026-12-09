@@ -70,23 +70,14 @@
 
 * { box-sizing: border-box; }
 
-/* ===== 层次：纸 → 水墨图 → 内容 ===== */
+/* ===== 背景图直接画在 body 上 =====
+   以前用 html::before + body z-index:1，背景确实是画上去了，但 body 形成了层叠上下文，
+   导致顶栏的 backdrop-filter（毛玻璃）采样不到它，看着像没模糊。
+   现在把图放到 body 自己的 background 上，用一层半透明纸色做「不透明度」控制：
+   内容照常在上层，毛玻璃也能真的采到背景。 */
 html {
   background-color: var(--paper);
   min-height: 100%;
-}
-html::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: var(--wallpaper);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  opacity: var(--wallpaper-opacity);
-  filter: blur(var(--wallpaper-blur)) invert(var(--wallpaper-invert));
-  pointer-events: none;
-  z-index: 0;
 }
 
 html, body {
@@ -99,12 +90,17 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* body 必须透明：一旦给它上底色，壁纸层就被整个盖住（这是之前「换了壁纸没反应」的原因） */
 body {
-  background: transparent;
-  position: relative;
-  z-index: 1;
   min-height: 100vh;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(var(--paper-rgb), calc(1 - var(--wallpaper-opacity))),
+                    rgba(var(--paper-rgb), calc(1 - var(--wallpaper-opacity)))),
+    var(--wallpaper, none);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center center, center center;
+  background-size: cover, cover;
+  background-attachment: fixed, fixed;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -922,21 +918,28 @@ html[data-btn-style="wash"] .btn[disabled] { background: transparent; box-shadow
 .result-inline summary { cursor: pointer; font-size: 12.5px; color: var(--ink-3); }
 .result-inline .ri-body { margin-top: 8px; font-size: 13px; line-height: 1.85; color: var(--ink-2); white-space: pre-wrap; max-height: 340px; overflow: auto; }
 
-/* 记录 / 统计视图的容器 */
-.big-view { background: var(--card); backdrop-filter: blur(2px); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+/* 记录 / 统计视图：和其它页面一样不套框，融进背景，只用细线分隔 */
+.big-view { background: transparent; border: 0; backdrop-filter: none; border-radius: 0; padding: 0; }
 .big-view h3 { font-size: 16px; margin-bottom: 12px; }
-.record-grid { display: grid; gap: 10px; }
+.record-grid { display: grid; gap: 0; }
 .record-card {
   display: block; width: 100%; text-align: left; cursor: pointer;
-  padding: 12px 14px; border-radius: var(--radius-sm);
-  border: 1px solid var(--line-soft); background: rgba(var(--paper-rgb), .45);
-  transition: background .15s ease, border-color .15s ease;
+  padding: 12px 2px; border-radius: 0;
+  border: 0; border-bottom: 1px solid var(--line-soft); background: transparent;
+  transition: background .16s ease, padding-left .16s ease;
 }
-.record-card:hover { background: rgba(var(--paper-rgb), .8); border-color: var(--line); }
+.record-card:hover { background: var(--wash); padding-left: 8px; }
+.record-card.open { background: var(--wash); }
+/* 展开的那一条：直接长在记录下面，不开弹窗 */
+.record-detail {
+  padding: 12px 2px 14px 12px; margin-bottom: 4px;
+  border-left: 1px solid var(--line); border-bottom: 1px solid var(--line-soft);
+  display: grid; gap: 10px;
+}
 .record-card .rc-title { font-size: 14px; font-weight: 600; color: var(--ink); }
 .record-card .rc-sub { font-size: 12px; color: var(--ink-3); margin-top: 3px; }
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-bottom: 16px; }
-.stat-cell { padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--line-soft); background: rgba(var(--paper-rgb), .45); }
+.stat-cell { padding: 12px 14px; border-radius: var(--radius-sm); border: 0; background: var(--wash); }
 .stat-cell .sc-n { font-family: var(--font-serif); font-size: 22px; }
 .stat-cell .sc-l { font-size: 11.5px; color: var(--ink-3); }
 
@@ -973,3 +976,23 @@ html[data-btn-style="wash"] .btn[disabled] { background: transparent; box-shadow
 .chat-quick .chip-key { min-width: 17px; height: 17px; font-size: 11px; }
 .chat-input { border-top: 1px solid var(--line-soft); }
 .chat-scroll { padding-top: 14px; }
+
+/* ============================================================
+   聊天动效（柔和，不跳切）
+   新消息：淡入 + 上移 6px；打字点 → 问题气泡：交叉淡换；滚动：缓动到底
+   ============================================================ */
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.msg { animation: msg-in .16s cubic-bezier(.2, .7, .3, 1) both; }
+.msg-sys { animation: msg-in .18s ease-out both; }
+
+/* 气泡交叉淡换：先淡出旧内容（打字点），再淡入新内容 */
+.msg-bubble { transition: opacity .13s ease, transform .13s ease; }
+.msg-bubble.is-swapping { opacity: 0; transform: translateY(-2px); }
+.msg-bubble.is-in { animation: msg-in .2s cubic-bezier(.2, .7, .3, 1) both; }
+.msg-time { animation: msg-in .2s ease-out both; }
+
+/* 结论卡单独给一下展开感 */
+.result-inline { animation: msg-in .24s cubic-bezier(.2, .7, .3, 1) both; }
