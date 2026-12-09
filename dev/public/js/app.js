@@ -36,6 +36,7 @@ async function boot() {
   wireList()
   wireAppearance()
   window.__devSelect = name => selectNode(name, { center: true })
+  window.__devSpot = opts => showSpotDialog(opts || {})   // 给自动化测试用：直接把落点弹窗打开
 
   // store 事件 → 界面刷新
   on('model-changed', () => {
@@ -566,7 +567,7 @@ function showSpotDialog(opts) {
     enter: false,                                       // 回车由搜索框自己处理
     body: `<div class="modal-note">
         ${fromNode
-          ? `从「<b>${esc(fromNode.title || o.from)}</b>」拖出来的线。搜到已有节点 → 直接连上（${pol === 'no' ? '<b>非</b>' : '<b>是</b>'}）；搜不到就直接输入名字按回车 → 新建并连上。`
+          ? `从「<b>${esc(fromNode.title || o.from)}</b>」拖出来的线。搜到已有节点 → 连上并<b>把它搬到这里</b>（${pol === 'no' ? '<b>非</b>' : '<b>是</b>'}）；搜不到就直接输入名字按回车 → 新建并连上。`
           : `把一个已有节点<b>搬到这里</b>，或者直接输入新名字按回车<b>新建</b>。`}
       </div>
       <div class="form-row"><div class="form-label">搜索（名字 / 触发词都行）· 回车 = 用第一个</div>
@@ -678,12 +679,19 @@ function showSpotDialog(opts) {
     const n = node(name)
     if (!n) return
     m.close()
-    if (fromNode) {                                  // 拖线模式：连上，不搬家
+    if (fromNode) {                                  // 拖线模式：连上，并且把目标节点搬到这里
       if (name === o.from) { toast('不能把节点连到自己', 'warn'); return }
       addCondition(name, o.from, pol, 0)
+      // 线是从世界坐标 world 拖出来的：目标节点如果不在那儿，就顺势搬过来，
+      // 不然会留下一条跨半个画布的长线（双击能搬，拉线确认也该能搬）
+      if (world) {
+        S.layout.nodes[name] = { x: Math.round(world.x), y: Math.round(world.y) }
+        S.layoutDirty = true
+      }
       S.sel = new Set([name])
+      S.selEdge = null
       render(); renderList(); refreshRight()
-      toast(`已连上：${fromNode.title || o.from} ${pol === 'no' ? '（非）' : '（是）'} → ${n.title || name}（未保存）`, 'ok', 5000)
+      toast(`已连上，并把「${n.title || name}」搬到这里：${fromNode.title || o.from} ${pol === 'no' ? '（非）' : '（是）'} → ${n.title || name}（未保存）`, 'ok', 5000)
       return
     }
     S.layout.nodes[name] = { x: Math.round(world.x), y: Math.round(world.y) }
