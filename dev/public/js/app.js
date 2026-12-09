@@ -1,4 +1,4 @@
-// dev/public/js/app.js
+﻿// dev/public/js/app.js
 // 开发端主控：装配画布 / 面板 / 工具栏 / 保存流程 / 快捷键
 
 import {
@@ -14,8 +14,8 @@ import { autoLayout, nodeSize } from './layout.js'
 import { isValidNodeName, NAME_MAX } from './parse-rules.js'
 import {
   SKINS, DEFAULT_BACKGROUNDS, currentSkinId, currentWallpaper, currentWallpaperOpacity,
-  applySkin, applyWallpaper, applyWallpaperOpacity, resetAppearance, fileToWallpaper, bootSkin,
-  listBackgrounds
+  currentPanelAlpha, applySkin, applyWallpaper, applyWallpaperOpacity, applyPanelAlpha,
+  resetAppearance, fileToWallpaper, bootSkin, listBackgrounds
 } from './skin.js'
 
 const KIND_LABEL = { symptom: '症状', symptom_group: '症状筛选', pulse: '脉象', summary: '证候', formula: '方剂' }
@@ -869,6 +869,7 @@ function openAppearanceDialog() {
     const cur = currentSkinId()
     const wp = currentWallpaper()
     const op = Math.round(currentWallpaperOpacity() * 100)
+    const pa = Math.round(currentPanelAlpha() * 100)
     return `<div class="stack">
       <div class="form-row"><div class="form-label">皮肤</div>
         <div class="radio-row">
@@ -883,6 +884,10 @@ function openAppearanceDialog() {
         </div></div>
       <div class="form-row"><div class="form-label">背景强度 <span class="mono" id="ap-op-val">${op}%</span></div>
         <input type="range" id="ap-op" min="0" max="100" value="${op}" style="width:100%">
+      </div>
+      <div class="form-row"><div class="form-label">面板透明度 <span class="mono" id="ap-pa-val">${pa}%</span></div>
+        <input type="range" id="ap-pa" min="8" max="100" value="${pa}" style="width:100%">
+        <div class="hint" style="margin-top:4px">越低越透（面板/工具条/卡片一起变），看不清字就往右拉；100% = 实心。</div>
       </div>
       <div class="hint">只影响观感：节点/面板的尺寸与圆角不变。设置只存本机浏览器。</div>
     </div>`
@@ -925,6 +930,12 @@ function openAppearanceDialog() {
       applyWallpaperOpacity(Number(op.value) / 100)
       const lab = b.querySelector('#ap-op-val')
       if (lab) lab.textContent = op.value + '%'
+    })
+    const pa = b.querySelector('#ap-pa')
+    if (pa) pa.addEventListener('input', () => {
+      applyPanelAlpha(Number(pa.value) / 100)
+      const lab = b.querySelector('#ap-pa-val')
+      if (lab) lab.textContent = pa.value + '%'
     })
   }
 

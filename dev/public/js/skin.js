@@ -14,31 +14,34 @@
 const LS_SKIN = 'tcm.devSkin'
 const LS_WP = 'tcm.devWallpaper'
 const LS_WP_OP = 'tcm.devWallpaperOpacity'
+const LS_PANEL = 'tcm.devPanelAlpha'
 
 export const SKINS = [
-  { id: 'ink', label: '水墨 · 浓墨', desc: '黑底白墨（默认）', tokens: {}, wallpaperOpacity: 0.6, invert: 0 },
+  { id: 'ink', label: '水墨 · 浓墨', desc: '黑底白墨（默认）', tokens: {}, wallpaperOpacity: 0.6, invert: 0, panelAlpha: 0.62 },
   {
     id: 'ink-black',
     label: '水墨 · 纯黑',
     desc: '纯黑底，最沉',
     tokens: {
-      '--bg': '#000000', '--bg-canvas': '#000000', '--bg-rgb': '0,0,0', '--panel': '#0a0a0a', '--card': '#111111',
+      '--bg': '#000000', '--bg-canvas': '#000000', '--bg-rgb': '0,0,0', '--panel-rgb': '10,10,10', '--panel': '#0a0a0a', '--card': '#111111',
       '--input': '#080808', '--text': '#f5f5f5', '--text-2': '#a0a0a0', '--text-3': '#808080'
     },
     wallpaperOpacity: 0.62,
-    invert: 0
+    invert: 0,
+    panelAlpha: 0.64
   },
   {
     id: 'ink-gray',
     label: '水墨 · 灰墨',
     desc: '稍亮一点的灰底，白天不闷',
     tokens: {
-      '--bg': '#171717', '--bg-canvas': '#131313', '--bg-rgb': '23,23,23', '--panel': '#1e1e1e', '--card': '#252525',
+      '--bg': '#171717', '--bg-canvas': '#131313', '--bg-rgb': '23,23,23', '--panel-rgb': '30,30,30', '--panel': '#1e1e1e', '--card': '#252525',
       '--input': '#1a1a1a', '--text': '#f0f0f0', '--text-2': '#b0b0b0', '--text-3': '#8e8e8e',
       '--border': 'rgba(255,255,255,.12)', '--border-strong': 'rgba(255,255,255,.2)'
     },
     wallpaperOpacity: 0.58,
-    invert: 0
+    invert: 0,
+    panelAlpha: 0.6
   }
 ]
 
@@ -81,6 +84,7 @@ export function applySkin(id) {
   el.textContent = ':root{' + Object.entries(skin.tokens).map(([k, v]) => k + ':' + v).join(';') + '}'
   document.documentElement.style.setProperty('--wallpaper-invert', skin.invert ? '1' : '0')
   if (!read(LS_WP_OP, '')) applyWallpaperOpacity(skin.wallpaperOpacity)
+  if (!read(LS_PANEL, '')) applyPanelAlpha(typeof skin.panelAlpha === 'number' ? skin.panelAlpha : 0.72)
   document.documentElement.dataset.inkSkin = skin.id
   return skin
 }
@@ -97,9 +101,25 @@ export function applyWallpaperOpacity(op) {
   document.documentElement.style.setProperty('--wallpaper-opacity', String(n))
 }
 
+/** 面板/工具条的透明度：0 = 全透（最飘），1 = 实心（最清楚） */
+export function currentPanelAlpha() {
+  const raw = read(LS_PANEL, '')
+  if (raw !== '') {
+    const n = Number(raw)
+    if (Number.isFinite(n)) return n
+  }
+  const skin = currentSkin()
+  return typeof skin.panelAlpha === 'number' ? skin.panelAlpha : 0.72
+}
+export function applyPanelAlpha(a) {
+  const n = Math.max(0.08, Math.min(1, Number(a)))
+  write(LS_PANEL, String(n))
+  document.documentElement.style.setProperty('--panel-alpha', String(n))
+}
+
 /** 恢复默认：浓墨 + 内置「晕染」 */
 export function resetAppearance() {
-  [LS_SKIN, LS_WP, LS_WP_OP].forEach(k => write(k, null))
+  [LS_SKIN, LS_WP, LS_WP_OP, LS_PANEL].forEach(k => write(k, null))
   applySkin('ink')
   applyWallpaper(DEFAULT_BACKGROUNDS[0].url)
   applyWallpaperOpacity(SKINS[0].wallpaperOpacity)
@@ -171,6 +191,7 @@ export function bootSkin() {
   const wp = currentWallpaper()
   applyWallpaper(wp)
   applyWallpaperOpacity(currentWallpaperOpacity())
+  applyPanelAlpha(currentPanelAlpha())
   verifyWallpaper(wp)
   // 有些浏览器首屏会在样式表落地前就跑到这里，隔一帧再套一次，保证一定画上去
   try { setTimeout(() => { applyWallpaper(currentWallpaper()); applyWallpaperOpacity(currentWallpaperOpacity()) }, 260) } catch (_) {}
