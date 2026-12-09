@@ -35,6 +35,8 @@ export const api = {
   register: body => req('/api/auth/register', { method: 'POST', body }),
   logout: () => req('/api/auth/logout', { method: 'POST', body: {} }),
   updateProfile: body => req('/api/auth/profile', { method: 'POST', body }),
+  setAvatar: dataUrl => req('/api/auth/avatar', { method: 'POST', body: { dataUrl } }),
+  clearAvatar: () => req('/api/auth/avatar', { method: 'DELETE', body: {} }),
 
   // 每个账号自己的大模型 API 配置
   llmConfig: () => req('/api/llm/config'),

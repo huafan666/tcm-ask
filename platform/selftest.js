@@ -147,8 +147,11 @@ console.log('\n[3] 条文画布权限')
 
 console.log('\n[4] 医生提交 → 管理员审核 → 落盘 + 归属')
 {
-  // 每次跑都用一个临时触发词，保证「有改动可提交」，跑完再还原
-  const CANON = ['头后面痛', '后脖子痛', '后脑勺痛', '风池痛']
+  // 每次跑都用一个临时触发词，保证「有改动可提交」，跑完**原样还原**
+  // （以前还原成写死的 CANON，会把后来补的词表截断，属于测试自己的 bug）
+  const before = await doctor.req('/api/graph')
+  const beforeNode = (before.data.nodes || []).find(n => n.name === '风池穴痛')
+  const CANON = (beforeNode && beforeNode.trigger) || ['头后面痛', '后脖子痛', '后脑勺痛', '风池痛']
   const token = '自测' + Date.now().toString(36)
   const payload = {
     updated: [{ name: '风池穴痛', trigger: CANON.concat([token]) }],

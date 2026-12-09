@@ -41,6 +41,14 @@ export function toast(msg, kind, ms) {
 
 let escHandler = null
 
+/** 通知外界「对话框开了/关了」（渲染测试的 DOM 垫片没有 CustomEvent，包一层容错） */
+function emitModalEvent(open) {
+  try {
+    if (typeof document.dispatchEvent !== 'function' || typeof CustomEvent === 'undefined') return
+    document.dispatchEvent(new CustomEvent('tcm-modal', { detail: { open } }))
+  } catch (_) {}
+}
+
 export function openModal(opts) {
   const host = document.getElementById('modal-host')
   const modal = document.getElementById('modal')
@@ -62,6 +70,7 @@ export function openModal(opts) {
   const close = () => {
     host.classList.add('hidden')
     if (escHandler) { document.removeEventListener('keydown', escHandler, true); escHandler = null }
+    emitModalEvent(false)
     if (o.onClose) o.onClose()
   }
 
@@ -74,6 +83,16 @@ export function openModal(opts) {
     btn.addEventListener('click', () => b.onClick && b.onClick(close, body))
     foot.appendChild(btn)
   })
+
+  // 按键提示条：每个对话框都自带一行，省得用户猜（o.hint === false 可关掉）
+  if (o.hint !== false) {
+    const nBtn = (o.buttons || []).length
+    const parts = ['<kbd>Esc</kbd> 关闭']
+    if (o.enter !== false && nBtn) parts.push('<kbd>Enter</kbd> 确定')
+    if (nBtn > 1) parts.push('<kbd>1</kbd>-<kbd>' + nBtn + '</kbd> 选按钮')
+    if (o.hint) parts.push(String(o.hint))
+    body.appendChild(el('<div class="keyhint">' + parts.join('<span class="sep">·</span>') + '</div>'))
+  }
 
   // 键盘优先：Esc 关闭、Enter = 主按钮（创建/确定/保存）、数字键 = 第 N 个按钮。
   // 原则：能用键盘就别动鼠标。o.enter === false 时交给对话框自己处理（比如搜索框回车=选中第一项）
@@ -99,6 +118,7 @@ export function openModal(opts) {
   document.addEventListener('keydown', escHandler, true)
 
   host.classList.remove('hidden')
+  emitModalEvent(true)
   return { body, foot, close, head }
 }
 

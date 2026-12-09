@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS users (
   bio           TEXT    NOT NULL DEFAULT '',
   specialty     TEXT    NOT NULL DEFAULT '',   -- 医生的科室/专长
   verified      INTEGER NOT NULL DEFAULT 0,    -- 医生认证徽标
+  avatar        TEXT    NOT NULL DEFAULT '',   -- 头像 data URL（空 = 用名字首字）
   created_at    TEXT    NOT NULL
 );
 
@@ -156,7 +157,19 @@ function open() {
   db.exec('PRAGMA journal_mode = WAL')
   db.exec('PRAGMA foreign_keys = ON')
   db.exec(SCHEMA)
+  migrate()
   return db
+}
+
+/** 极简迁移：老库缺列就补上（schema 用 CREATE TABLE IF NOT EXISTS，不会自动加列） */
+function migrate() {
+  const cols = db.prepare('PRAGMA table_info(users)').all().map(c => c.name)
+  const add = (name, ddl) => {
+    if (cols.includes(name)) return
+    db.exec(`ALTER TABLE users ADD COLUMN ${name} ${ddl}`)
+    console.log(`[db] 迁移：users 增加列 ${name}`)
+  }
+  add('avatar', "TEXT NOT NULL DEFAULT ''")   // 头像：data:image/… 的 base64，或空
 }
 
 // 极简查询封装：q.all / q.get / q.run

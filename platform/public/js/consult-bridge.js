@@ -16,17 +16,7 @@ const SRC_TAG = {
   manual: { text: '人工', color: '#d62976', bg: '#fdeef5' }
 }
 
-let panel = null
 let lastSid = null
-
-function ensurePanel() {
-  if (panel && document.body.contains(panel)) return panel
-  panel = document.createElement('div')
-  panel.id = 'tcm-chain-panel'
-  panel.innerHTML = ''
-  document.body.appendChild(panel)
-  return panel
-}
 
 function tag(srcId, label) {
   const t = SRC_TAG[srcId] || { text: '其它', color: '#475569', bg: '#f1f5f9' }
@@ -64,35 +54,42 @@ function sourceIdOf(p) {
 }
 
 function render(chain) {
-  const host = ensurePanel()
-  if (!chain || !chain.targets || !chain.targets.length) {
-    host.innerHTML = ''
-    return
-  }
+  // 不再弹浮窗：把「辨证依据」直接追加到结论卡片末尾，用小一号的灰字 + 细分隔线，
+  // 看完就跟着结论一起滚走，不需要用户再点关闭。
+  const thread = document.getElementById('thread')
+  if (!thread) return
+  thread.querySelectorAll('.tcm-chain-inline').forEach(el => el.remove())
+  if (!chain || !chain.targets || !chain.targets.length) return
+
+  const cards = thread.querySelectorAll('.resultcard')
+  const card = cards[cards.length - 1]
+  if (!card) return
+
   const blocks = chain.targets.map(t => {
     const rows = t.path.map(c => condLine(c, chain.nodes[c.name])).join('')
     const label = t.pathTotal > 1 ? `三元组 ${t.pathIndex + 1} / 共 ${t.pathTotal} 条` : '三元组'
-    return `<div style="margin-top:8px;border-top:1px dashed #e2e8f0;padding-top:6px">
-      <div style="font-weight:700;font-size:12.5px;color:#0f172a">
+    return `<div style="margin-top:7px">
+      <div style="font-weight:600;font-size:11.5px;color:#536471">
         ${esc(t.title)}
-        <span style="font-weight:400;color:#8b98a5;font-size:11px"> · ${esc(label)} · 全部满足</span>
+        <span style="font-weight:400;color:#8b98a5;font-size:10.5px"> · ${esc(label)} · 全部满足</span>
       </div>
       ${rows}
     </div>`
   }).join('')
 
-  host.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-      <b style="font-size:13px">触发链条 · 谁录入的</b>
-      <button id="tcm-chain-close" style="border:0;background:none;cursor:pointer;font-size:16px;color:#8b98a5">×</button>
+  const box = document.createElement('div')
+  box.className = 'tcm-chain-inline'
+  box.style.cssText = 'margin-top:12px;padding-top:10px;border-top:1px dashed #dbdbdb;' +
+    'font-family:inherit;color:#536471'
+  box.innerHTML = `
+    <div style="font-size:11.5px;font-weight:700;color:#536471;letter-spacing:.02em">
+      辨证依据 · 这条结论是怎么推出来的（谁录入的）
     </div>
-    <div style="font-size:11px;color:#8b98a5;line-height:1.5">
-      把结论是怎么推出来的摊开：每条三元组内部全部满足才成立；来源标签是「出自哪本书」，后面是录入人。
+    <div style="font-size:10.5px;color:#8b98a5;line-height:1.5;margin-top:2px">
+      每条三元组内部全部满足才成立；后面的标签是「出自哪本书」，再往后是录入人。
     </div>
-    ${blocks}
-    <div style="margin-top:8px;font-size:10.5px;color:#94a3b8">仅供学习参考，不能替代执业医师。</div>`
-  const btn = document.getElementById('tcm-chain-close')
-  if (btn) btn.onclick = () => { host.innerHTML = '' }
+    ${blocks}`
+  card.appendChild(box)
 }
 
 async function fetchChain(sid) {
@@ -164,16 +161,12 @@ window.fetch = async function (...args) {
   return res
 }
 
-// 面板样式（自带，不依赖问诊页的 CSS）
+// 样式（自带，不依赖问诊页的 CSS）。现在的依据块跟着结论卡片排版，只补几条微调。
 const style = document.createElement('style')
 style.textContent = `
-#tcm-chain-panel{
-  position:fixed;right:16px;bottom:16px;z-index:80;width:330px;max-height:52vh;overflow:auto;
-  background:#fff;color:#0f172a;border:1px solid #e2e8f0;border-radius:14px;
-  box-shadow:0 12px 30px rgba(15,23,42,.18);padding:12px 14px;
-  font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+.tcm-chain-inline .tcm-src-tag{ white-space:nowrap }
+@media (max-width:780px){
+  .tcm-chain-inline{ font-size:11px }
 }
-#tcm-chain-panel:empty{display:none}
-@media (max-width:780px){#tcm-chain-panel{left:12px;right:12px;width:auto;bottom:12px;max-height:44vh}}
 `
 document.head.appendChild(style)

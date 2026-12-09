@@ -66,6 +66,7 @@ function publicUser(u) {
     bio: u.bio,
     specialty: u.specialty,
     verified: !!u.verified,
+    avatar: u.avatar || '',
     createdAt: u.created_at
   }
 }

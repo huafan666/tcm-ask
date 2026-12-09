@@ -407,3 +407,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -.01em; }
   .chat-host { height: calc(100vh - 230px); }
   #tcm-attr-panel { display: none; }
 }
+
+/* ---------------- 头像图片（有就显示图片，没有就退回首字） ---------------- */
+.avatar.avatar-img { padding: 0; overflow: hidden; background: #efefef; }
+.avatar.avatar-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-edit { display: flex; align-items: center; gap: 14px; }
+.avatar-edit .avatar-tip { font-size: 12px; color: var(--ink-2); line-height: 1.7; }

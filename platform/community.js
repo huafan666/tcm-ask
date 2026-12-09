@@ -15,6 +15,7 @@ function authorOf(row) {
     displayName: row.author_name,
     role: row.author_role,
     verified: !!row.author_verified,
+    avatar: row.author_avatar || '',
     specialty: row.author_specialty || ''
   }
 }
@@ -25,7 +26,7 @@ function listPosts({ tag, keyword, viewerId, limit } = {}) {
   if (tag && tag !== '全部') { where.push('p.tag = ?'); params.push(tag) }
   if (keyword) { where.push('(p.title LIKE ? OR p.body LIKE ?)'); params.push(`%${keyword}%`, `%${keyword}%`) }
   const rows = q.all(
-    `SELECT p.*, u.display_name AS author_name, u.role AS author_role, u.verified AS author_verified,
+    `SELECT p.*, u.display_name AS author_name, u.role AS author_role, u.verified AS author_verified, u.avatar AS author_avatar,
             u.specialty AS author_specialty,
             (SELECT COUNT(*) FROM comments c WHERE c.post_id = p.id) AS comment_count,
             (SELECT COUNT(*) FROM likes l WHERE l.post_id = p.id) AS like_count
@@ -55,13 +56,13 @@ function listPosts({ tag, keyword, viewerId, limit } = {}) {
 
 function getPost(id, viewerId) {
   const r = q.get(
-    `SELECT p.*, u.display_name AS author_name, u.role AS author_role, u.verified AS author_verified,
+    `SELECT p.*, u.display_name AS author_name, u.role AS author_role, u.verified AS author_verified, u.avatar AS author_avatar,
             u.specialty AS author_specialty,
             (SELECT COUNT(*) FROM likes l WHERE l.post_id = p.id) AS like_count
        FROM posts p JOIN users u ON u.id = p.author_id WHERE p.id = ?`, Number(id))
   if (!r) throw new HttpError(404, '帖子不存在')
   const comments = q.all(
-    `SELECT c.*, u.display_name AS author_name, u.role AS author_role, u.verified AS author_verified,
+    `SELECT c.*, u.display_name AS author_name, u.role AS author_role, u.verified AS author_verified, u.avatar AS author_avatar,
             u.specialty AS author_specialty
        FROM comments c JOIN users u ON u.id = c.author_id
       WHERE c.post_id = ? ORDER BY c.id ASC`, r.id)

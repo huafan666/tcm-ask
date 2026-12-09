@@ -44,7 +44,10 @@ export function roleBadge(user) {
 export function avatar(user, cls) {
   const size = cls || ''
   const ring = user && user.role === 'doctor' && user.verified ? 'avatar-ring' : ''
-  const inner = `<div class="avatar ${size}">${esc(initials(user && user.displayName))}</div>`
+  // 有头像就用图片，没有就退回「名字首字」
+  const inner = user && user.avatar
+    ? `<div class="avatar ${size} avatar-img"><img src="${esc(user.avatar)}" alt="${esc(user.displayName || '')}"></div>`
+    : `<div class="avatar ${size}">${esc(initials(user && user.displayName))}</div>`
   return ring ? `<div class="${ring}">${inner}</div>` : inner
 }
 

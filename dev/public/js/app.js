@@ -28,6 +28,7 @@ async function boot() {
   wireTabs()
   wireKeys()
   wireList()
+  wireKeyHelp()
   window.__devSelect = name => selectNode(name, { center: true })
 
   // store 事件 → 界面刷新
@@ -575,7 +576,8 @@ function showSpotDialog(opts) {
           <button class="btn btn-ghost" data-kind="formula"><b>4</b> 方剂</button>
         </div>
       </div>`,
-    buttons: [{ label: '关闭', onClick: c => c() }]
+    buttons: [{ label: '关闭', onClick: c => c() }],
+    hint: '↑↓ 挑结果 · Enter 用选中的 · 搜不到回车改新建'
   })
 
   const q = m.body.querySelector('#sp-q')
@@ -586,6 +588,7 @@ function showSpotDialog(opts) {
   const kinds = m.body.querySelector('#sp-kinds')
   let shown = []
   let createMode = false
+  let activeIndex = 0
 
   const paintList = () => {
     const key = q.value.trim().toLowerCase()
@@ -607,12 +610,25 @@ function showSpotDialog(opts) {
       all.sort((a, b) => score(a) - score(b) || String(a.title).localeCompare(String(b.title), 'zh'))
     }
     shown = all.slice(0, LIMIT)
+    if (activeIndex >= shown.length) activeIndex = shown.length ? 0 : -1
+    paintItems()
+    hint.textContent = all.length > LIMIT
+      ? `匹配 ${all.length} 个，只显示前 ${LIMIT} 个 —— 再输点关键词缩小范围`
+      : (all.length ? `匹配 ${all.length} 个` : '')
+
+    // 搜不到东西时，直接把「新建」面板亮出来
+    if (key && !all.length) openCreateMode()
+    else if (all.length && createMode) closeCreateMode()
+  }
+
+  /** 只重画高亮，不重建整个列表（上下键移动时才不会闪） */
+  const paintItems = () => {
     list.innerHTML = shown.map((n, i) => {
       const badge = []
       if (n.needs.length > 1) badge.push(n.needs.length + '路径')
       else if (n.needs.length === 1) badge.push(n.needs[0].length + '条件')
       if (n.trigger && n.trigger.length) badge.push(n.trigger.length + '词')
-      return `<div class="node-item kind-${n.kind} ${i === 0 ? 'active' : ''}" data-name="${esc(n.name)}">
+      return `<div class="node-item kind-${n.kind} ${i === activeIndex ? 'active' : ''}" data-name="${esc(n.name)}" data-i="${i}">
         <span class="dot"></span>
         <span class="ni-title">${esc(n.title)}</span>
         <span class="ni-name">${esc(n.name)}</span>
@@ -622,18 +638,22 @@ function showSpotDialog(opts) {
         </span>
       </div>`
     }).join('') || '<div class="hint" style="padding:8px 6px">没有匹配的节点 —— 直接按回车新建</div>'
-
-    hint.textContent = all.length > LIMIT
-      ? `匹配 ${all.length} 个，只显示前 ${LIMIT} 个 —— 再输点关键词缩小范围`
-      : (all.length ? `匹配 ${all.length} 个` : '')
-
     list.querySelectorAll('.node-item').forEach(it => {
       it.addEventListener('click', () => pick(it.dataset.name))
+      it.addEventListener('mouseenter', () => {
+        activeIndex = Number(it.dataset.i)
+        list.querySelectorAll('.node-item').forEach(x => x.classList.remove('active'))
+        it.classList.add('active')
+      })
     })
+    const act = list.querySelector('.node-item.active')
+    if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest' })
+  }
 
-    // 搜不到东西时，直接把「新建」面板亮出来
-    if (key && !all.length) openCreateMode()
-    else if (all.length && createMode) closeCreateMode()
+  const moveActive = delta => {
+    if (!shown.length) return
+    activeIndex = (activeIndex + delta + shown.length) % shown.length
+    paintItems()
   }
 
   const openCreateMode = () => {
@@ -687,13 +707,17 @@ function showSpotDialog(opts) {
     toast(`已新建 ${KIND_LABEL[kind] || kind}「${name}」` + (fromNode ? ` 并连上 ${fromNode.title || o.from}` : '') + '（未保存）', 'ok', 6000)
   }
 
-  q.addEventListener('input', paintList)
+  q.addEventListener('input', () => { activeIndex = 0; paintList() })
   q.addEventListener('keydown', e => {
     if (e.key === 'Escape') return
+    // 上下键在结果里挑（不用鼠标）
+    if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); moveActive(1); return }
+    if (e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); moveActive(-1); return }
+    if (e.key === 'PageDown') { e.preventDefault(); e.stopPropagation(); moveActive(8); return }
+    if (e.key === 'PageUp') { e.preventDefault(); e.stopPropagation(); moveActive(-8); return }
     if (e.key === 'Enter') {
       e.preventDefault(); e.stopPropagation()
-      if (shown.length) pick(shown[0].name)
-      else if (createMode) createHint.innerHTML = createHint.innerHTML.replace(/（或点按钮）$/, '') // 提示保持
+      if (shown.length) pick(shown[Math.max(0, activeIndex)].name)
       else openCreateMode()
       return
     }
@@ -802,6 +826,82 @@ function showNewNodeDialog(opts) {
   }
   kindSel.addEventListener('change', sync)
   sync()
+}
+
+// ------------------------------------------------------------
+// 操作提示层：常驻左下角，像游戏里的按键提示。? 键 / 右上角按钮开关，默认开。
+// 提示跟着「当前在干什么」变：平时给画布快捷键；有节点选中时补上编辑相关；对话框里给对话框的键。
+// ------------------------------------------------------------
+const KEYHELP_ROWS = {
+  canvas: [
+    [['双击空白'], '搜索 / 新建节点'],
+    [['拖', '空白'], '平移画布'],
+    [['Shift', '拖'], '框选多个'],
+    [['拖', '圆点'], '连线到别的节点'],
+    [['滚轮'], '缩放'],
+    [['F'], '适应全图'],
+    [['Esc'], '取消选择']
+  ],
+  node: [
+    [['Delete'], '删除选中节点'],
+    [['Ctrl', 'S'], '保存（先看 diff）'],
+    [['Ctrl', 'Z'], '撤销'],
+    [['Ctrl', 'Shift', 'Z'], '重做'],
+    [['双击', '节点'], '居中并编辑']
+  ],
+  dialog: [
+    [['↑', '↓'], '在列表里挑'],
+    [['Enter'], '确认 / 主按钮'],
+    [['1', '-', '4'], '新建时选类型'],
+    [['Esc'], '关闭']
+  ]
+}
+
+function keyhelpRowsHtml(rows) {
+  return rows.map(([keys, desc]) =>
+    `<div class="keyhelp-row"><span class="k">${keys.map(k => `<kbd>${esc(k)}</kbd>`).join('')}</span>`
+    + `<span class="d">${esc(desc)}</span></div>`).join('')
+}
+
+let keyhelpOn = (() => {
+  try { return localStorage.getItem('tcm.keyhelp') !== '0' } catch (_) { return true }
+})()
+
+function renderKeyHelp() {
+  const body = document.getElementById('keyhelp-body')
+  if (!body) return
+  const hasSel = S.sel && S.sel.size > 0
+  const inDialog = !document.getElementById('modal-host').classList.contains('hidden')
+  const rows = inDialog
+    ? KEYHELP_ROWS.dialog
+    : KEYHELP_ROWS.canvas.concat(hasSel ? KEYHELP_ROWS.node : [])
+  body.innerHTML = keyhelpRowsHtml(rows)
+  const box = document.getElementById('keyhelp')
+  if (box) box.classList.toggle('hidden', !keyhelpOn)
+}
+
+function wireKeyHelp() {
+  const btn = document.getElementById('keyhelp-toggle')
+  if (btn) btn.addEventListener('click', () => toggleKeyHelp())
+  renderKeyHelp()
+  // 选中态变化 / 打开对话框时，提示内容跟着换
+  on('model-changed', () => renderKeyHelp())
+  document.addEventListener('tcm-modal', () => renderKeyHelp())
+  document.addEventListener('keydown', e => {
+    if (e.key === '?' || (e.key === '/' && e.shiftKey)) {
+      const tag = ((e.target && e.target.tagName) || '').toLowerCase()
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return
+      e.preventDefault()
+      toggleKeyHelp()
+    }
+  })
+}
+
+function toggleKeyHelp() {
+  keyhelpOn = !keyhelpOn
+  try { localStorage.setItem('tcm.keyhelp', keyhelpOn ? '1' : '0') } catch (_) {}
+  renderKeyHelp()
+  toast(keyhelpOn ? '操作提示已打开（? 键切换）' : '操作提示已隐藏（? 键切换）', 'ok', 3000)
 }
 
 // ------------------------------------------------------------

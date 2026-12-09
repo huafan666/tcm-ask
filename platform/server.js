@@ -211,6 +211,29 @@ add('POST', '/api/auth/profile', ctx => {
 })
 
 // ============================================================
+// 一·二、头像（传图片 → 存 data URL；限制类型与体积，不落单独文件）
+// ============================================================
+const AVATAR_MAX = 300 * 1024          // 300KB 左右，够一张头像了
+const AVATAR_OK = /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/;
+
+add('POST', '/api/auth/avatar', ctx => {
+  const user = auth.requireUser(ctx.req)
+  const raw = String((ctx.body && ctx.body.dataUrl) || '').trim()
+  if (!raw) throw new HttpError(400, '没有收到图片')
+  if (!AVATAR_OK.test(raw)) throw new HttpError(400, '只支持 png / jpeg / webp / gif 的图片')
+  const bytes = Math.floor(raw.length * 0.75)
+  if (bytes > AVATAR_MAX) throw new HttpError(413, `图片太大（${Math.round(bytes / 1024)}KB），请控制在 ${Math.round(AVATAR_MAX / 1024)}KB 以内`)
+  db.q.run('UPDATE users SET avatar = ? WHERE id = ?', raw, user.id)
+  return { ok: true, user: auth.publicUser(auth.findById(user.id)) }
+})
+
+add('DELETE', '/api/auth/avatar', ctx => {
+  const user = auth.requireUser(ctx.req)
+  db.q.run("UPDATE users SET avatar = '' WHERE id = ?", user.id)
+  return { ok: true, user: auth.publicUser(auth.findById(user.id)) }
+})
+
+// ============================================================
 // 一·五、每个账号自己的大模型 API 配置（默认 DeepSeek）
 //   · 明文 key 只在内存里，库里存 AES-256-GCM 密文
 //   · 接口只回掩码，任何人都读不到别人的 key
