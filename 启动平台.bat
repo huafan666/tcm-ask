@@ -2,7 +2,7 @@
 title 中医辨证助手 · 云平台
 cd /d "%~dp0"
 
-REM 平台用到 Node 24 内置的 node:sqlite，需要系统 node
+REM 平台用到 Node 内置的 node:sqlite（Node 22.5+），需要系统 node
 where node >nul 2>nul
 if errorlevel 1 goto nonode
 
@@ -50,8 +50,8 @@ exit /b 0
 
 :nonode
 echo.
-echo   没找到 node，请先安装 Node.js 24（本项目用 Node 内置的 node:sqlite）。
-echo   下载：https://nodejs.org/
+echo   没找到 node，请先安装 Node.js 22.5 以上（本项目用 Node 内置的 node:sqlite，推荐 26）。
+echo   下载：https://nodejs.org/   装完重开这个窗口再双击一次。
 pause
 exit /b 1
 

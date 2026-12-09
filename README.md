@@ -71,6 +71,44 @@ needs: [
 
 ## 快速开始
 
+### 0) 从 GitHub 拿到代码，怎么打开（三种人，三种走法）
+
+**A. 只是自己用 / 给不会命令行的人用 → 直接用免安装包**
+
+到仓库的 [Releases](https://github.com/huafan666/tcm-ask/releases) 页面下载 `辨证平台-便携版.zip`
+（如果作者还没发 Release，就按下面 B 的方式用源码跑一次 `打包.ps1` 生成）。
+解压到任意目录（中文、空格路径都行）→ 双击 `启动辨证平台.bat` → 浏览器自动打开 http://127.0.0.1:3095 。
+**这台电脑不需要装 Node**，node.exe 已经在包里。
+
+**B. 有 Node（≥ 22.5）想直接跑源码**
+
+```bash
+git clone https://github.com/huafan666/tcm-ask.git
+cd tcm-ask
+```
+
+- **Windows**：双击 `启动平台.bat`（它会先检查端口，首次运行自动建库并生成演示账号）
+- **macOS / Linux**（或想手工跑）：
+
+```bash
+node --version            # 必须 ≥ 22.5，平台用内置的 node:sqlite
+node platform/seed.js     # 只在第一次需要：建库 + 演示账号 + 示例帖子
+node platform/server.js   # 启动；等价于双击 启动平台.bat
+```
+
+然后打开 http://127.0.0.1:3095 。
+
+> 项目**零依赖**，不用 `npm install`，没有 package.json。
+> `node:sqlite` 在部分 Node 版本上会打一行 `ExperimentalWarning`，属正常现象，不影响使用。
+> 换端口：`PLATFORM_PORT=3096 node platform/server.js`（Windows cmd 用 `set PLATFORM_PORT=3096`）。
+
+**C. 只是想看看条文数据，不启动服务**
+
+`plugins/` 下就是全部 732 个条文，一个文件一个节点，纯 JS，直接读代码即可。
+
+**登录**：`admin/admin123`（管理员）、`doctor/doctor123`（医生，能进条文画布）、`patient/patient123`（患者）。
+第一次登录后请到「设置」改密码。
+
 ### 1) 配置密钥（可选）
 
 不配也能用「规则辨证」，只是没有 AI 解释。要启用 AI，**在平台里配**：
@@ -132,11 +170,14 @@ needs: [
 ### 4) 打包成免安装版给别人
 
 ```powershell
-.\打包.ps1
+powershell -ExecutionPolicy Bypass -File .\打包.ps1
 ```
 
-输出 `dist\`（含便携 `node.exe`，对方双击 `启动中医辨证.bat` 即可，无需装 Node）。`dist/` 是构建产物，不进版本库——
-仓库里不留它，需要时跑一次上面的命令即可重新生成。
+输出 `dist\`（含 95MB 便携 `node.exe`，对方双击 `启动辨证平台.bat` 即可，**无需装 Node**），并自动打一个
+`dist\辨证平台-便携版.zip`（约 38MB）—— 直接发这个 zip 给别人就行。脚本打包完会**自检一次**（起服务、访问首页和接口）。
+
+包里不含任何 `.env` / 密钥 / `platform/data`：对方第一次双击会自动建库、建演示账号。
+`dist/` 是构建产物，不进版本库——需要时跑一次上面的命令即可重新生成。
 
 演示账号：`admin/admin123`、`doctor/doctor123`、`doctor2/doctor123`（待开通）、`patient/patient123`。
 平台数据在 `platform/data/`（SQLite，已 gitignore）。参数细节见 [`platform/README.md`](platform/README.md)。
