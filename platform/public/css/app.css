@@ -717,7 +717,7 @@ html[data-btn-style="wash"] .btn[disabled] { background: transparent; box-shadow
   overflow: hidden;
 }
 .consult-app .col-main { height: 100%; min-height: 0; display: flex; }
-.consult-app #view-chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.consult-app #view-chat { flex: 1; min-height: 0; }
 .consult-app .consult-subnav { position: relative; top: 0; height: 100%; overflow: auto; }
 .chat-shell {
   display: flex; flex-direction: column;
@@ -841,10 +841,9 @@ html[data-btn-style="wash"] .btn[disabled] { background: transparent; box-shadow
 .cond-chip.ok::before { content: '✓ '; color: #5c9c72; }
 
 .explain-box {
-  margin-top: 4px; padding: 12px 13px; border-radius: var(--radius-sm);
-  background: rgba(var(--paper-rgb), .55); border: 1px solid var(--line-soft);
-  font-size: 13.5px; line-height: 1.85; white-space: pre-wrap;
-  max-height: 320px; overflow: auto;
+  margin-top: 4px; padding: 0; border: 0; background: transparent;
+  font-size: 14.5px; line-height: 1.85; white-space: pre-wrap;
+  max-height: 360px; overflow: auto;
 }
 
 /* 历史 */
@@ -902,22 +901,37 @@ html[data-btn-style="wash"] .btn[disabled] { background: transparent; box-shadow
 .consult-subnav .subitem .kbd-hint { margin-left: auto; font-size: 10.5px; color: var(--ink-4); }
 .consult-subnav-foot { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line-soft); font-size: 11.5px; color: var(--ink-3); line-height: 1.7; }
 
-/* 视图（问诊 / 记录 / 统计）切换 */
+/* 视图（问诊 / 记录 / 统计）切换
+   注意：#view-chat 不能无条件写 display（ID 优先级会压过 .view 的 display:none，
+   结果就是点了「记录」聊天还赖在那里不动） */
 .view { display: none; }
 .view.active { display: block; }
+#view-chat.view.active { display: flex; flex-direction: column; }
 
-/* 聊天里的结论卡（不放右栏了，全部留在聊天流里，右边整片都是聊天的） */
+/* 聊天里的结论：不套框，字号和聊天正文一致，只靠小标题分层 */
 .result-inline {
-  display: grid; gap: 10px;
-  border: 1px solid var(--ink); border-radius: var(--radius);
-  background: rgba(var(--paper-rgb), .72); padding: 14px 15px;
-  box-shadow: inset 0 0 0 2px rgba(var(--paper-rgb), .9), inset 0 0 0 3px rgba(var(--ink-rgb), .3);
+  display: grid; gap: 12px;
+  border: 0; background: transparent; padding: 0; box-shadow: none;
 }
 .result-inline .ri-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.result-inline .ri-title { font-family: var(--font-serif); font-size: 15px; letter-spacing: .06em; }
-.result-inline details { border-top: 1px dashed var(--line-soft); padding-top: 8px; }
-.result-inline summary { cursor: pointer; font-size: 12.5px; color: var(--ink-3); }
-.result-inline .ri-body { margin-top: 8px; font-size: 13px; line-height: 1.85; color: var(--ink-2); white-space: pre-wrap; max-height: 340px; overflow: auto; }
+.result-inline .ri-title { font-family: var(--font-serif); font-size: 16.5px; letter-spacing: .06em; }
+.ri-block { display: grid; gap: 6px; }
+.ri-label { font-size: 13px; font-weight: 600; color: var(--ink-3); letter-spacing: .06em; }
+.ri-list {
+  margin: 0; padding-left: 18px;
+  font-size: 14.5px; line-height: 1.8; color: var(--ink);
+}
+.ri-list li::marker { color: var(--ink-4); }
+.ri-explain { font-size: 14.5px; line-height: 1.85; color: var(--ink); }
+.ri-line { white-space: pre-wrap; }
+.ri-line-head { font-weight: 700; margin-top: 10px; color: var(--ink); }
+.ri-line-head:first-child { margin-top: 0; }
+.result-inline details.ri-raw { margin-top: 2px; }
+.result-inline details.ri-raw summary { cursor: pointer; font-size: 12.5px; color: var(--ink-3); }
+.result-inline .ri-body {
+  margin-top: 8px; font-size: 13px; line-height: 1.8; color: var(--ink-2);
+  white-space: pre-wrap; max-height: 320px; overflow: auto;
+}
 
 /* 记录 / 统计视图：和其它页面一样不套框，融进背景，只用细线分隔 */
 .big-view { background: transparent; border: 0; backdrop-filter: none; border-radius: 0; padding: 0; }
@@ -1002,8 +1016,7 @@ html[data-btn-style="wash"] .btn[disabled] { background: transparent; box-shadow
 .chat-hint-top .hint-llm { margin-left: auto; color: var(--ink-3); }
 .chat-hint-top .hint-llm a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .ri-note {
-  font-size: 12.5px; line-height: 1.8; color: var(--ink-3);
-  padding: 9px 11px; border-left: 2px solid var(--line-strong); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: var(--wash);
+  font-size: 14px; line-height: 1.85; color: var(--ink-2);
+  padding: 0; border: 0; background: transparent;
 }
 .ri-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }

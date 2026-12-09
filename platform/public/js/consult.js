@@ -1,4 +1,4 @@
-// platform/public/js/consult.js
+﻿// platform/public/js/consult.js
 // ============================================================
 // 问诊页：左边一列只有导航（问诊 / 记录 / 统计），右边整片都是聊天
 //   · 聊天照微信：自己说的话在右、引擎在左、带头像和时��、等待时三个跳点
@@ -169,15 +169,43 @@ function realExplain() {
   return !!s && !s.startsWith('状态:') && s.length > 30
 }
 
+/**
+ * 「需要留意」只给病人看人话：
+ * 插件里 contraindications 混着一堆内部说明（【系统闸门】/【症状筛选组】…不参与推理…），
+ * 那些是给 AI 和医生看的，病人看不懂 —— 这里只留短句，内部话术一律丢掉。
+ */
+const CONTRA_INTERNAL = /⇒|→|【|「|」|系统|筛选|粗筛|推理|维度|分组|本组|本系统|子症状|十问歌|不参与|未归入/
+function cleanContra(list) {
+  return (list || [])
+    .map(c => (typeof c === 'string' ? c : (c && (c.title || c.name)) || ''))
+    .map(s => String(s).trim())
+    .filter(s => s && s.length <= 22 && !CONTRA_INTERNAL.test(s))
+}
+
+/** 把解释排成聊天里的正文：行内小标题加粗，其它照原样，不再套边框 */
+function formatExplain(text) {
+  return String(text || '')
+    .split(/\n+/)
+    .map(line => {
+      const t = line.trim()
+      if (!t) return ''
+      const isHead = /^[一二三四五六七八九十\d]+[、.．]/.test(t) ||
+        /[：:]$/.test(t) ||
+        /^(小结|结论|说明|建议|注意|方义|主证|病机|辨证|分析|综上)/.test(t)
+      return '<div class="ri-line' + (isHead ? ' ri-line-head' : '') + '">' + esc(t) + '</div>'
+    })
+    .join('')
+}
+
 function condHtml(c) {
   return '<span class="cond-chip' + (c.satisfied ? ' ok' : '') + '">' +
     (c.negated ? '非·' : '') + esc(c.title || c.name) + '</span>'
 }
 
-/** 结论做成聊天里的一张卡：方剂 + 依据 + 解释 都能在卡里展开，不占右边 */
+/** 结论做成聊天里的一段：方剂 + 需要留意 + 依据 + 解释，全部无框、字号和聊天一致 */
 function resultCardHtml() {
   const fs = (resultData && resultData.formulas) || []
-  const cs = (resultData && resultData.contraindications) || []
+  const cs = cleanContra(resultData && resultData.contraindications)
   const targets = (chainData && chainData.targets) || []
   const yes = stateLines.filter(s => s.yes).length
   const no = stateLines.length - yes
@@ -191,23 +219,22 @@ function resultCardHtml() {
         (f.soleCandidate ? '<span class="tiny dim"> · 唯一候选</span>' : '') + '</span>').join('') + '</div>'
       : '<div class="small muted">没有收敛到具体方剂</div>') +
     (cs.length
-      ? '<div><div class="tiny dim" style="margin-bottom:4px">需要留意</div><div class="row-wrap">' +
-        cs.map(c => '<span class="cond-chip">' + esc(typeof c === 'string' ? c : (c.title || c.name || '')) + '</span>').join('') +
-        '</div></div>'
-      : '') +
-    (targets.length
-      ? '<details open><summary>依据 · 命中的推理路径（' + targets.length + ' 条）</summary><div class="ri-body">' +
-        targets.map(t => esc(t.title) + '（' + (t.kind === 'formula' ? '方剂' : '证候') + ' · 第 ' + (t.pathIndex + 1) + '/' + t.pathTotal + ' 条路径）\n' +
-          '　' + (t.path || []).map(c => (c.negated ? '非' : '') + (c.title || c.name) + (c.satisfied ? ' ✓' : '')).join(' · ')).join('\n\n') +
-        '</div></details>'
+      ? '<div class="ri-block"><div class="ri-label">需要留意</div><ul class="ri-list">' +
+        cs.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul></div>'
       : '') +
     (realExplain()
-      ? '<details open><summary>AI 解释</summary><div class="ri-body">' + esc(resultData.explanation) + '</div></details>'
+      ? '<div class="ri-block"><div class="ri-label">解释</div><div class="ri-explain">' + formatExplain(resultData.explanation) + '</div></div>'
       : '<div class="ri-note">这次没有 AI 解释：' +
         (hasLLM
           ? '大模型调用失败（网络 / Key 失效 / 超时）。到 <a href="/settings">设置</a> 点「测试连接」看看能不能通。'
           : '还没配置 Key。到 <a href="/settings">设置</a> 填一个就能连 AI 解释。') +
         '下面的「依据」是规则推出来的，照样可用。</div>') +
+    (targets.length
+      ? '<details class="ri-raw"><summary>依据 · 命中的推理路径（' + targets.length + ' 条）</summary><div class="ri-body">' +
+        targets.map(t => esc(t.title) + '（' + (t.kind === 'formula' ? '方剂' : '证候') + ' · 第 ' + (t.pathIndex + 1) + '/' + t.pathTotal + ' 条路径）\n' +
+          '　' + (t.path || []).map(c => (c.negated ? '非' : '') + (c.title || c.name) + (c.satisfied ? ' ✓' : '')).join(' · ')).join('\n\n') +
+        '</div></details>'
+      : '') +
     '</div>'
 }
 
@@ -370,17 +397,20 @@ async function toggleRecord(btn) {
   try {
     const { item } = await api.historyDetail(btn.dataset.id)
     const names = (item.formulas || []).map(f => f.title).join('、')
+    const cs = cleanContra(item.contraindications)
+    const exp = String(item.explanation || '').trim()
+    const hasRealExp = !!exp && !exp.startsWith('状态:') && exp.length > 30
     const box = document.createElement('div')
     box.className = 'record-detail'
     box.innerHTML =
       '<div class="tiny dim">' + esc(timeAgo(item.createdAt)) +
       (item.inputText ? ' · 起手描述：' + esc(item.inputText) : '') + '</div>' +
       '<div><span class="seal-chip">' + esc(names || '未收敛到具体方剂') + '</span></div>' +
-      (((item.contraindications || []).length)
-        ? '<div><div class="tiny dim" style="margin-bottom:4px">需要留意</div><div class="row-wrap">' +
-          item.contraindications.map(c => '<span class="cond-chip">' + esc(typeof c === 'string' ? c : (c.title || c.name || '')) + '</span>').join('') +
-          '</div></div>' : '') +
-      (item.explanation ? '<div class="explain-box">' + esc(item.explanation) + '</div>' : '')
+      (cs.length
+        ? '<div class="ri-block"><div class="ri-label">需要留意</div><ul class="ri-list">' +
+          cs.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul></div>'
+        : '') +
+      (hasRealExp ? '<div class="ri-explain">' + formatExplain(exp) + '</div>' : '')
     btn.after(box)
   } catch (e) {
     btn.classList.remove('open')
