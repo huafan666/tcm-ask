@@ -11,9 +11,9 @@ const esc = s => String(s === undefined || s === null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 const SRC_TAG = {
-  shanghanlun: { text: '伤寒', color: '#0f766e', bg: '#ccfbf1' },
-  jinkui: { text: '金匮', color: '#92400e', bg: '#fef3c7' },
-  manual: { text: '人工', color: '#6d28d9', bg: '#ede9fe' }
+  shanghanlun: { text: '伤寒', color: '#0074cc', bg: '#eaf5fe' },
+  jinkui: { text: '金匮', color: '#b7791f', bg: '#fff8e8' },
+  manual: { text: '人工', color: '#d62976', bg: '#fdeef5' }
 }
 
 let panel = null
@@ -36,7 +36,7 @@ function tag(srcId, label) {
 
 function condLine(c, node) {
   const mark = c.satisfied ? '✓' : (c.state === 'no' ? '✗' : '?')
-  const color = c.satisfied ? '#0a7c5a' : (c.state === 'no' ? '#b31d43' : '#8b98a5')
+  const color = c.satisfied ? '#0074cc' : (c.state === 'no' ? '#e0245e' : '#8b98a5')
   const p = node && node.provenance
   const src = p ? tag(p.sourceIdFromLabel || sourceIdOf(p), p.label) : ''
   const ref = p && p.refs && p.refs.length ? esc(String(p.refs[0]).slice(0, 26)) : ''

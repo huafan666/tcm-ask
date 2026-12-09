@@ -130,9 +130,8 @@ function wireHooks() {
   hooks.onLinkEmptyDrop = (from, world, pol, clientX, clientY) => {
     const src = node(from)
     if (!src) return
-    const guess = (src.kind === 'symptom' || src.kind === 'pulse') ? 'summary'
-      : (src.kind === 'summary' ? 'formula' : 'symptom')
-    showNewNodeDialog({ world, from, pol, kind: guess })
+    // 和双击空白一样：先搜索，搜不到就回车新建（新建时按 1-4 选类型）
+    showSpotDialog({ world, from, pol })
   }
 
   hooks.onLinkDrop = (from, to, pol) => {
@@ -550,32 +549,43 @@ async function doShowSource(name) {
 function showSpotDialog(opts) {
   const o = opts || {}
   const world = o.world || { x: 0, y: 0 }
+  const fromNode = o.from ? node(o.from) : null        // 从某个节点拖出来的连线
+  const pol = o.pol || 'yes'
   const LIMIT = 40
 
   const m = openModal({
-    title: '在这个位置…',
+    title: fromNode ? '连到哪个节点？' : '在这个位置…',
     width: 'min(720px,95vw)',
+    enter: false,                                       // 回车由搜索框自己处理
     body: `<div class="modal-note">
-        把一个已有节点<b>搬到这里</b>（只改画布位置，不动插件文件），或者在这里<b>新建</b>一个。
+        ${fromNode
+          ? `从「<b>${esc(fromNode.title || o.from)}</b>」拖出来的线。搜到已有节点 → 直接连上（${pol === 'no' ? '<b>非</b>' : '<b>是</b>'}）；搜不到就直接输入名字按回车 → 新建并连上。`
+          : `把一个已有节点<b>搬到这里</b>，或者直接输入新名字按回车<b>新建</b>。`}
       </div>
-      <div class="form-row"><div class="form-label">找已有节点（标题 / name / 触发词都行）</div>
-        <input class="input" id="sp-q" placeholder="输入关键词…" autocomplete="off"></div>
+      <div class="form-row"><div class="form-label">搜索（名字 / 触发词都行）· 回车 = 用第一个</div>
+        <input class="input" id="sp-q" placeholder="输入关键词，或直接输入新节点的名字后回车" autocomplete="off"></div>
       <div class="hint" id="sp-hint"></div>
       <div class="node-list" id="sp-list" style="max-height:min(46vh,380px);overflow:auto;margin-top:6px"></div>
-      <div class="form-row" style="margin-top:16px"><div class="form-label">或者在这里新建</div>
-        <div class="radio-row" id="sp-new">
-          <button class="btn btn-ghost" data-kind="symptom">症状</button>
-          <button class="btn btn-ghost" data-kind="pulse">脉象</button>
-          <button class="btn btn-ghost" data-kind="summary">证候</button>
-          <button class="btn btn-ghost" data-kind="formula">方剂</button>
-        </div></div>`,
+      <div id="sp-create" class="hidden" style="margin-top:10px">
+        <div class="hint" id="sp-create-hint"></div>
+        <div class="radio-row" id="sp-kinds" style="margin-top:8px">
+          <button class="btn btn-ghost" data-kind="symptom"><b>1</b> 症状</button>
+          <button class="btn btn-ghost" data-kind="pulse"><b>2</b> 脉象</button>
+          <button class="btn btn-ghost" data-kind="summary"><b>3</b> 证候</button>
+          <button class="btn btn-ghost" data-kind="formula"><b>4</b> 方剂</button>
+        </div>
+      </div>`,
     buttons: [{ label: '关闭', onClick: c => c() }]
   })
 
   const q = m.body.querySelector('#sp-q')
   const list = m.body.querySelector('#sp-list')
   const hint = m.body.querySelector('#sp-hint')
+  const createBox = m.body.querySelector('#sp-create')
+  const createHint = m.body.querySelector('#sp-create-hint')
+  const kinds = m.body.querySelector('#sp-kinds')
   let shown = []
+  let createMode = false
 
   const paintList = () => {
     const key = q.value.trim().toLowerCase()
@@ -611,44 +621,92 @@ function showSpotDialog(opts) {
           ${badge.slice(0, 2).map(b => `<span class="mini-badge">${esc(b)}</span>`).join('')}
         </span>
       </div>`
-    }).join('') || '<div class="hint" style="padding:8px 6px">没有匹配的节点</div>'
+    }).join('') || '<div class="hint" style="padding:8px 6px">没有匹配的节点 —— 直接按回车新建</div>'
 
     hint.textContent = all.length > LIMIT
       ? `匹配 ${all.length} 个，只显示前 ${LIMIT} 个 —— 再输点关键词缩小范围`
       : (all.length ? `匹配 ${all.length} 个` : '')
 
     list.querySelectorAll('.node-item').forEach(it => {
-      it.addEventListener('click', () => placeNode(it.dataset.name))
+      it.addEventListener('click', () => pick(it.dataset.name))
     })
+
+    // 搜不到东西时，直接把「新建」面板亮出来
+    if (key && !all.length) openCreateMode()
+    else if (all.length && createMode) closeCreateMode()
   }
 
-  const placeNode = name => {
+  const openCreateMode = () => {
+    const name = q.value.trim()
+    if (!name) return
+    createMode = true
+    createBox.classList.remove('hidden')
+    createHint.innerHTML = `没找到「<b>${esc(name)}</b>」。建一个：<b>1</b> 症状 · <b>2</b> 脉象 · <b>3</b> 证候 · <b>4</b> 方剂（或点按钮）`
+  }
+  const closeCreateMode = () => {
+    createMode = false
+    createBox.classList.add('hidden')
+  }
+
+  const pick = name => {
     const n = node(name)
     if (!n) return
+    m.close()
+    if (fromNode) {                                  // 拖线模式：连上，不搬家
+      if (name === o.from) { toast('不能把节点连到自己', 'warn'); return }
+      addCondition(name, o.from, pol, 0)
+      S.sel = new Set([name])
+      render(); renderList(); refreshRight()
+      toast(`已连上：${fromNode.title || o.from} ${pol === 'no' ? '（非）' : '（是）'} → ${n.title || name}（未保存）`, 'ok', 5000)
+      return
+    }
     S.layout.nodes[name] = { x: Math.round(world.x), y: Math.round(world.y) }
     S.layoutDirty = true
     S.sel = new Set([name])
     S.selEdge = null
-    m.close()
     render()
     refreshRight()
-    renderList()          // 左栏列表的选中态跟着变（这是模块级的那个 renderList）
+    renderList()
     toast(`已把「${n.title}」搬到这里（只改画布位置，Ctrl+S 才落盘）`, 'ok', 5000)
+  }
+
+  const createNode = kind => {
+    const name = q.value.trim()
+    if (!name) { toast('先输入名字', 'warn'); return }
+    if (!isValidNodeName(name)) { toast(`名字不合法：不超过 ${NAME_MAX} 字，不能含 \\ / : * ? " < > | 和 .`, 'warn', 6000); return }
+    if (node(name)) { toast('已存在同名节点：' + name, 'warn'); return }
+    m.close()
+    S.sel = new Set()
+    addNode({ name, kind, trigger: [], ask: '', contraindications: [] })
+    if (world) S.layout.nodes[name] = { x: Math.round(world.x), y: Math.round(world.y) }
+    if (fromNode) addCondition(name, o.from, pol, 0)
+    S.sel = new Set([name])
+    S.layoutDirty = true
+    render(); renderList(); refreshRight()
+    if (!world) centerOn(name)
+    toast(`已新建 ${KIND_LABEL[kind] || kind}「${name}」` + (fromNode ? ` 并连上 ${fromNode.title || o.from}` : '') + '（未保存）', 'ok', 6000)
   }
 
   q.addEventListener('input', paintList)
   q.addEventListener('keydown', e => {
+    if (e.key === 'Escape') return
     if (e.key === 'Enter') {
-      e.stopPropagation()
-      if (shown.length) placeNode(shown[0].name)
+      e.preventDefault(); e.stopPropagation()
+      if (shown.length) pick(shown[0].name)
+      else if (createMode) createHint.innerHTML = createHint.innerHTML.replace(/（或点按钮）$/, '') // 提示保持
+      else openCreateMode()
+      return
+    }
+    // 搜索框里按 1-4 也能直接建（已进入新建态时）
+    if (createMode && /^[1-4]$/.test(e.key)) {
+      const map = { 1: 'symptom', 2: 'pulse', 3: 'summary', 4: 'formula' }
+      e.preventDefault(); e.stopPropagation()
+      createNode(map[e.key])
     }
   })
 
-  m.body.querySelector('#sp-new').querySelectorAll('button[data-kind]').forEach(b => {
-    b.addEventListener('click', () => {
-      m.close()
-      showNewNodeDialog({ world, kind: b.dataset.kind })
-    })
+  kinds.querySelectorAll('button[data-kind]').forEach(b => {
+    b.addEventListener('click', () => createNode(b.dataset.kind))
   })
 
   paintList()

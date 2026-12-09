@@ -28,13 +28,13 @@ html, body { height: 100%; margin: 0; }
   --line-2: #eef0f2;
 
   /* 点缀色：单一日系青绿，只用在主按钮 / 用户气泡 / 选中态 */
-  --brand: #0c7a57;
-  --brand-ink: #0a6247;
-  --brand-soft: #e9f7f1;
-  --brand-line: #bfe6d7;
+  --brand: #0095f6;
+  --brand-ink: #0074cc;
+  --brand-soft: #eaf5fe;
+  --brand-line: #bfdffd;
 
-  --yes: #0c7a57;
-  --yes-soft: #e9f7f1;
+  --yes: #0095f6;
+  --yes-soft: #eaf5fe;
   --no: #b4453f;
   --no-soft: #fdf0ef;
   --warn: #8a5a00;
@@ -93,7 +93,7 @@ button { font-family: inherit; cursor: pointer; }
 .mark {
   width: 28px; height: 28px; flex: none;
   border-radius: 9px;
-  background: linear-gradient(150deg, #12a074, #0a6247);
+  background: linear-gradient(150deg, #4f5bd5, #d62976);
   color: #fff;
   font-size: 15px; font-weight: 600;
   display: grid; place-items: center;
@@ -513,6 +513,17 @@ button { font-family: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ============================================================
+   嵌入平台（/consult?embed=1）时的外观：
+   不要自己的顶栏、不要外边距，背景和圆角交给外层卡片 —— 看起来像平台原生的一部分。
+   ============================================================ */
+body.embed .topbar { display: none; }
+body.embed .scroller { padding-top: 8px; }
+body.embed .thread { max-width: none; padding-left: 2px; padding-right: 2px; }
+body.embed .composer { padding: 10px 2px 4px; background: transparent; border-top: 1px solid var(--line); }
+body.embed .composer-inner { max-width: none; }
+body.embed .composer-tip { max-width: none; }
 </style>
 </head>
 <body>
@@ -555,6 +566,21 @@ let lastStateKey = '';       // 状态摘要去重
 
 const $ = id => document.getElementById(id);
 const scroller = $('scroller');
+
+// 被平台以 iframe 嵌入时（/consult?embed=1）：藏掉自己的顶栏，让外层卡片接管外观。
+// 顺便把高度报给外层，避免出现「框里再滚动」的双滚动条。
+// 注意：这里要能在「无 location / 无 MutationObserver」的环境里跑（渲染测试就是这么跑的）
+const EMBED = typeof location !== 'undefined' && typeof URLSearchParams !== 'undefined'
+  && new URLSearchParams(location.search).get('embed') === '1';
+if (EMBED) {
+  if (document.body && document.body.classList) document.body.classList.add('embed');
+  const reportHeight = () => {
+    const h = Math.ceil((document.documentElement && document.documentElement.scrollHeight) || 0);
+    try { if (typeof parent !== 'undefined') parent.postMessage({ tcm: 'consult-height', h }, '*') } catch (_) {}
+  };
+  window.addEventListener('load', reportHeight);
+  if (typeof MutationObserver !== 'undefined') new MutationObserver(reportHeight).observe(document.body, { childList: true, subtree: true });
+}
 const thread = $('thread');
 const field = $('field');
 const sendBtn = $('send');

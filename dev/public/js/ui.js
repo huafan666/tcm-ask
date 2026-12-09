@@ -75,7 +75,27 @@ export function openModal(opts) {
     foot.appendChild(btn)
   })
 
-  escHandler = e => { if (e.key === 'Escape') { e.stopPropagation(); close() } }
+  // 键盘优先：Esc 关闭、Enter = 主按钮（创建/确定/保存）、数字键 = 第 N 个按钮。
+  // 原则：能用键盘就别动鼠标。o.enter === false 时交给对话框自己处理（比如搜索框回车=选中第一项）
+  const keyHandler = e => {
+    if (e.key === 'Escape') { e.stopPropagation(); close(); return }
+    const tag = ((e.target && e.target.tagName) || '').toLowerCase()
+    const isInput = tag === 'input' || tag === 'select'
+    const isTextarea = tag === 'textarea'
+    const btns = [...foot.querySelectorAll('.btn')].filter(b => !b.disabled)
+
+    if (o.enter !== false && e.key === 'Enter' && !e.shiftKey && !isTextarea) {
+      const primary = foot.querySelector('.btn-primary') || btns[btns.length - 1]
+      if (primary && !primary.disabled) { e.preventDefault(); e.stopPropagation(); primary.click() }
+      return
+    }
+    // 焦点不在输入框里时，数字键直接点对应按钮（按钮上有 1/2/3 标号时特别顺手）
+    if (!isInput && !isTextarea && /^[1-9]$/.test(e.key)) {
+      const b = btns[Number(e.key) - 1]
+      if (b) { e.preventDefault(); e.stopPropagation(); b.click() }
+    }
+  }
+  escHandler = keyHandler
   document.addEventListener('keydown', escHandler, true)
 
   host.classList.remove('hidden')
@@ -140,9 +160,7 @@ export function promptDialog(opts) {
     })
     const input = m.body.querySelector('#pd-input')
     setTimeout(() => { input.focus(); input.select() }, 30)
-    input.addEventListener('keydown', e => {
-      if (e.key === 'Enter') { e.stopPropagation(); m.foot.querySelectorAll('.btn')[1].click() }
-    })
+    // 回车已经由 openModal 统一处理（点主按钮），这里不再重复绑定
   })
 }
 

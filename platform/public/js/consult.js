@@ -88,6 +88,19 @@ if (user) {
 
 $('#btn-restart-app').onclick = () => {
   const f = $('#consult-iframe')
-  f.src = '/consult-app?t=' + Date.now()
+  f.src = '/consult-app?embed=1&t=' + Date.now()
   toast('已重开一次问诊')
 }
+
+// 问诊页在 iframe 里，收到它报上来的高度就跟着调 —— 避免「框里再出现一条滚动条」那种廉价感。
+// 高度有上限：超过视口就交给内部自己滚，不会把整页撑得老长。
+window.addEventListener('message', e => {
+  const d = e.data
+  if (!d || d.tcm !== 'consult-height') return
+  const f = $('#consult-iframe')
+  if (!f) return
+  const max = Math.round(window.innerHeight - 150)
+  f.style.height = Math.max(420, Math.min(Number(d.h) || 0, max)) + 'px'
+  const host = $('#frame-slot')
+  if (host) host.style.height = 'auto'
+})

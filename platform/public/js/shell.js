@@ -84,9 +84,28 @@ export function modal({ title, body, buttons }) {
     btnRow.appendChild(btn)
   }
   host.appendChild(box)
-  host.addEventListener('click', e => { if (e.target === host) close() })
+
+  // 键盘优先：Esc 关闭 · Enter = 主按钮 · 数字键 = 第 N 个按钮（焦点在输入框里时只认 Enter）
+  const onKey = e => {
+    if (e.key === 'Escape') { cleanup(); host.remove(); return }
+    const tag = ((e.target && e.target.tagName) || '').toLowerCase()
+    const editing = tag === 'input' || tag === 'textarea' || tag === 'select'
+    const btns = [...btnRow.querySelectorAll('.btn')]
+    if (e.key === 'Enter' && !e.shiftKey && tag !== 'textarea') {
+      const primary = btnRow.querySelector('.btn-primary') || btns[btns.length - 1]
+      if (primary) { e.preventDefault(); e.stopPropagation(); primary.click() }
+      return
+    }
+    if (!editing && /^[1-9]$/.test(e.key)) {
+      const b = btns[Number(e.key) - 1]
+      if (b) { e.preventDefault(); e.stopPropagation(); b.click() }
+    }
+  }
+  const cleanup = () => document.removeEventListener('keydown', onKey, true)
+  document.addEventListener('keydown', onKey, true)
+  host.addEventListener('click', e => { if (e.target === host) { cleanup(); host.remove() } })
   document.body.appendChild(host)
-  return { close, box }
+  return { close: () => { cleanup(); host.remove() }, box }
 }
 
 // ---------------- 图标 ----------------
