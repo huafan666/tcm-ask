@@ -71,43 +71,86 @@ needs: [
 
 ## 快速开始
 
-### 0) 从 GitHub 拿到代码，怎么打开（三种人，三种走法）
+### 0) 从 GitHub 下载以后怎么跑起来（一步一步，带常见坑）
 
-**A. 只是自己用 / 给不会命令行的人用 → 直接用免安装包**
+> **先说清楚两件事**：
+> 1. 这个项目**没有任何 npm 依赖**，没有 `package.json`，**不需要 `npm install`**。
+>    你只需要一个 Node.js 本体。看到别的教程让你装一堆包，那是别的项目。
+> 2. 不需要数据库、不需要 Docker、不需要改配置，跑起来就是一个本地网站。
 
-到仓库的 [Releases](https://github.com/huafan666/tcm-ask/releases) 页面下载 `辨证平台-便携版.zip`
-（如果作者还没发 Release，就按下面 B 的方式用源码跑一次 `打包.ps1` 生成）。
-解压到任意目录（中文、空格路径都行）→ 双击 `启动辨证平台.bat` → 浏览器自动打开 http://127.0.0.1:3095 。
-**这台电脑不需要装 Node**，node.exe 已经在包里。
+#### 第 1 步：装 Node.js（一次性，5 分钟）
 
-**B. 有 Node（≥ 22.5）想直接跑源码**
+1. 打开 <https://nodejs.org/> ，下载 **LTS** 版本（Windows 选 `Windows Installer (.msi)` 64-bit）
+2. 一路「下一步」装完，**安装选项保持默认**（默认会加进 PATH）
+3. 装完**重新打开一个命令行窗口**（旧窗口读不到新的 PATH），验证：
+
+```bash
+node -v
+```
+
+看到 `v22.5.0` 以上就行（推荐 v24 / v26）。低于 22.5 会缺 `node:sqlite`，平台起不来。
+如果提示「不是内部或外部命令」，说明没装好或没重开窗口 —— 重装一次，注意勾上 `Add to PATH`。
+
+#### 第 2 步：把代码拿到本地（选一种）
+
+- **不想用 git**：仓库页面右上角绿色 `Code` → `Download ZIP` → 解压到任意目录（中文、空格路径都行）
+- **会用 git**：
 
 ```bash
 git clone https://github.com/huafan666/tcm-ask.git
 cd tcm-ask
 ```
 
-- **Windows**：双击 `启动平台.bat`（它会先检查端口，首次运行自动建库并生成演示账号）
-- **macOS / Linux**（或想手工跑）：
+> 用 ZIP 的话，解压出来是 `tcm-ask-main\` 这种名字，进去就行，和 clone 下来的东西完全一样。
+
+#### 第 3 步：跑起来
+
+**Windows**：在项目根目录**双击 `启动平台.bat`**。
+它会自动做三件事：检查 node 在不在 → 第一次运行自动建库并生成演示账号 → 启动服务。
+浏览器打开 <http://127.0.0.1:3095> 即可。**关掉那个黑色窗口就等于停止服务。**
+
+**macOS / Linux（或想在命令行里跑）**：
 
 ```bash
-node --version            # 必须 ≥ 22.5，平台用内置的 node:sqlite
-node platform/seed.js     # 只在第一次需要：建库 + 演示账号 + 示例帖子
-node platform/server.js   # 启动；等价于双击 启动平台.bat
+node -v                   # 确认 ≥ 22.5
+node platform/seed.js     # 只跑一次：建库 + 演示账号 + 示例帖子
+node platform/server.js   # 启动；以后每次都只跑这一行
 ```
 
-然后打开 http://127.0.0.1:3095 。
+然后打开 <http://127.0.0.1:3095> 。
 
-> 项目**零依赖**，不用 `npm install`，没有 package.json。
-> `node:sqlite` 在部分 Node 版本上会打一行 `ExperimentalWarning`，属正常现象，不影响使用。
-> 换端口：`PLATFORM_PORT=3096 node platform/server.js`（Windows cmd 用 `set PLATFORM_PORT=3096`）。
-
-**C. 只是想看看条文数据，不启动服务**
-
-`plugins/` 下就是全部 732 个条文，一个文件一个节点，纯 JS，直接读代码即可。
-
-**登录**：`admin/admin123`（管理员）、`doctor/doctor123`（医生，能进条文画布）、`patient/patient123`（患者）。
+**登录**：`admin / admin123`（管理员）、`doctor / doctor123`（医生，能进条文画布）、`patient / patient123`（患者）。
 第一次登录后请到「设置」改密码。
+
+#### 第 4 步（可选）：接上 AI
+
+不接也能用 —— 结论、依据、追问全都照常，只是没有那段 AI 病情解释。
+要接：登录后点右上角「设置」→ 填自己的 DeepSeek key（<https://platform.deepseek.com>）→「测试连接」通了再「保存」。
+Key 只存你本机数据库里（AES-256-GCM 加密），不上传，也不会有别人的账号能用你的。
+
+#### 常见问题
+
+| 现象 | 原因 / 解决 |
+|---|---|
+| 双击 bat 一闪就没 | 大概率是没装 Node 或没进 PATH：先开命令行跑 `node -v` 确认；仍不行就装一遍 Node 再重开窗口 |
+| `ExperimentalWarning: SQLite is an experimental feature` | 正常提示，不用管，不影响使用 |
+| 提示端口 3095 被占用 | 已经有一个窗口在跑了：先关掉旧的；或换端口 `set PLATFORM_PORT=3096` 再启动 |
+| 页面打得开但登录不上 / 没有账号 | 第一次没建库：先跑一次 `node platform/seed.js` |
+| 条文画布点开是空白 / 403 | `/canvas` 只给医生和管理员：用 `doctor/doctor123` 或 `admin/admin123` 登录 |
+| 想重来一次，清空数据 | 删掉 `platform/data/` 整个目录，再跑一次 `seed.js` |
+| macOS / Linux 上 `启动平台.bat` 用不了 | 它是 Windows 脚本；用上面第 3 步那三行命令即可 |
+
+#### 想「免安装」发给不会用命令行的人？
+
+作者没有在 GitHub Release 里放打包产物（**带 node.exe 的便携包约 38MB，GitHub Release 对单文件体积限制让上传变得麻烦**）。
+如果你自己需要，在**有 Node 的机器**上跑一次：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\打包.ps1
+```
+
+会生成 `dist\辨证平台-便携版.zip`，对方解压双击 `启动辨证平台.bat` 就能用，**那台电脑不用装 Node**。
+详见第 4 节。
 
 ### 1) 配置密钥（可选）
 
